@@ -10,3 +10,9 @@ Environment identified the assistant as Codex based on GPT-6. Exact selectable m
 - Capabilities used: scoped directory and tool inspection, PowerShell, Git, requirements analysis and Markdown authoring.
 - Findings: empty project, no Git repository, Node 26.13.1, npm 11.20.0, Git 2.53.0. No authenticated publishing route established. No application tests yet.
 - Decision: commit small milestones, use a static app and restrict project artifacts and caches to this folder. The submission cutoff supplied by the entrant is 22 December 2026. Exact competition window and final eligibility must be confirmed by the entrant.
+
+### Build and test · calculation modules
+
+- Capabilities: TypeScript authoring, official npm dependency resolution, Node test runner, failure diagnosis, Git milestones. Project model and settings disclosure above applies.
+- First `node --test tests/*.test.ts` run had 11 passes and 3 failures. Corrected sampling, demo-zone layout and the equal-score fixture. `npm test` then passed 14/14. `npm run typecheck` and `npm run lint` passed for this milestone. `npm audit --audit-level=high` reported zero known vulnerabilities. These are local results.
+- Decision: use UTC-based annual solar terms, a convex projection clipper, sampled unions and equal weighting of the two activity areas. Candidate counts and limits must be visible to visitors.
