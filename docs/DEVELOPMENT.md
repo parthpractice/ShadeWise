@@ -13,3 +13,7 @@ Implemented solar direction, clipped projections, union coverage, editable-site 
 ## 19 December 2026 · Interactive planner
 
 Built the map in SVG, with local fonts and icons, seeded geometry, editable objects, timeline playback, fixed-offset settings, reference comparison, guided steps and an inspectable canopy suggestion. Reviewed Chromium screenshots at 1440, 1280, 390 and 320 pixels. Corrected a filled landscaping path and increased small-screen label sizes. Added a direction and length guide.
+
+## 19 December 2026 · Browser testing and packaging
+
+Built a self-contained release with embedded styles, scripts, font files and third-party notices. The build emits a restrictive content security policy for hosted and offline use. Chromium passed 12 tests including moving an object, polar night, guide reset, baseline replacement, layout at five widths and opening the HTML with networking disabled.

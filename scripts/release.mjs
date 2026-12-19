@@ -1,0 +1,68 @@
+// Produce both a hosted static bundle and a single offline HTML file from one build.
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { basename } from 'node:path'
+const read = (p) => readFileSync(p, 'utf8')
+const html = read('dist/index.html')
+const jsTag = html.match(/<script [^>]*src="\.\/assets\/([\w.-]+\.js)"[^>]*><\/script>/)
+const cssTag = html.match(/<link [^>]*href="\.\/assets\/([\w.-]+\.css)"[^>]*>/)
+if (!jsTag || !cssTag) throw Error('Unexpected build layout. Cannot package the planner.')
+const js = read('dist/assets/' + jsTag[1])
+  .replaceAll(/<\/script/gi, '<\\/script')
+  .replaceAll('\r\n', '\n')
+const css = read('dist/assets/' + cssTag[1])
+  .replace(/url\(["']?[^)'"\s]+\.woff2["']?\)/g, (match) => {
+    const file = basename(match.slice(4, -1).replaceAll(/["']/g, ''))
+    const data = readFileSync('dist/assets/' + file).toString('base64')
+    return 'url(data:font/woff2;base64,' + data + ')'
+  })
+  .replaceAll('\r\n', '\n')
+if (css.includes('.woff2') || /<\/style/i.test(css))
+  throw Error('Unexpected style resource in release.')
+const packages = ['react', 'react-dom', 'scheduler', 'lucide-react', '@fontsource-variable/dm-sans']
+const notices = packages.map((n) => n + '\n' + read('node_modules/' + n + '/LICENSE')).join('\n\n')
+const restriction =
+  "default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; img-src data:; font-src 'self' data:; "
+const hosted = restriction + "script-src 'self'; style-src 'self'"
+function withPolicy(source, policy) {
+  return source.replace(
+    '<meta charset="UTF-8" />',
+    () =>
+      '<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="' +
+      policy +
+      '" />',
+  )
+}
+const hash = (value) => "'sha256-" + createHash('sha256').update(value).digest('base64') + "'"
+const offline = withPolicy(
+  html,
+  restriction + 'script-src ' + hash(js) + '; style-src ' + hash(css),
+)
+  .replace(jsTag[0], () => '<script type="module">' + js + '</script>')
+  .replace(cssTag[0], () => '<style>' + css + '</style>')
+  .replace(
+    '</body>',
+    () =>
+      '<template id="third-party-notices">' +
+      notices.replaceAll('&', '&amp;').replaceAll('<', '&lt;') +
+      '</template></body>',
+  )
+if (!offline.includes('http-equiv="Content-Security-Policy"') || offline.includes('src="./assets/'))
+  throw Error('Missing offline security policy or unresolved assets.')
+writeFileSync('dist/index.html', withPolicy(html, hosted))
+writeFileSync('dist/THIRD-PARTY.txt', notices)
+writeFileSync(
+  'dist/_headers',
+  [
+    '/*',
+    '  X-Frame-Options: DENY',
+    '  X-Content-Type-Options: nosniff',
+    '  Referrer-Policy: no-referrer',
+    '  Permissions-Policy: geolocation=(), camera=(), microphone=()',
+    '  Content-Security-Policy: ' + hosted + "; frame-ancestors 'none'",
+    '',
+  ].join('\n'),
+)
+mkdirSync('release', { recursive: true })
+writeFileSync('release/ShadeWise.html', offline)
+console.log('Packaged dist/ and release/ShadeWise.html')

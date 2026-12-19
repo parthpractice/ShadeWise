@@ -22,3 +22,9 @@ Environment identified the assistant as Codex based on GPT-6. Exact selectable m
 - Capabilities: React, SVG and CSS implementation, local production builds, browser automation and screenshot inspection. No external design files or real site plans.
 - First full `npm run check` passed. Vite warned about the client-only directives in Lucide. This app runs entirely in the browser. An early preview attempt reached the server before the build existed and returned 404. After the build, the local Chromium preview loaded at four sizes. Found a triangular fill artifact and small map labels. Adjusted the SVG and mobile styles.
 - Browser interactions, offline packaging and publication tracked separately below.
+
+### Test and ship · local release
+
+- Capabilities: Node packaging, browser automation, offline testing, visual inspection of the corrected build. Commands `npm run build` and `npm run test:browser` succeeded. First browser suite passed 12/12. No remote requests were observed in the monitored demo and the offline test ran without a server for the HTML file.
+- Created a restrictive production meta policy, script and style hashes for the portable file, security header configuration for compatible static hosts and bundled notices. `npm audit --audit-level=moderate` returned zero known vulnerabilities. This is a package advisory check, not an independent security assessment.
+- No GitHub repository or hosted app was created in this step.
