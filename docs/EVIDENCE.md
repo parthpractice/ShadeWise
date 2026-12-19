@@ -28,3 +28,11 @@ Environment identified the assistant as Codex based on GPT-6. Exact selectable m
 - Capabilities: Node packaging, browser automation, offline testing, visual inspection of the corrected build. Commands `npm run build` and `npm run test:browser` succeeded. First browser suite passed 12/12. No remote requests were observed in the monitored demo and the offline test ran without a server for the HTML file.
 - Created a restrictive production meta policy, script and style hashes for the portable file, security header configuration for compatible static hosts and bundled notices. `npm audit --audit-level=moderate` returned zero known vulnerabilities. This is a package advisory check, not an independent security assessment.
 - No GitHub repository or hosted app was created in this step.
+
+### Review, document and automate
+
+- Capabilities: accessibility testing with axe and Playwright, visual review, documentation, dependency inspection and workflow authoring.
+- The initial scan found two accessible-name mismatches. The corrected `playwright test tests/accessibility.spec.ts` passed on the planner and settings views. This automated scan covers selected WCAG A and AA rules. Human assistive-technology testing, physical-device checks and a formal audit are not available.
+- One screenshot utility lint error was corrected. Updated lint, type checks and npm advisory checks passed. The lockfile inspection found no resolved package outside the official npm registry. The installed Prettier YAML parser accepted the workflow. GitHub-hosted execution remains unverified.
+- Local browser evidence generated with `node scripts/screenshots.mjs` using only the shipped synthetic data. See the [desktop planner](images/planner.png), [mobile planner](images/mobile.png) and [candidate preview](images/suggestion.png).
+- The [submission checklist](SUBMISSION.md) includes a short description, demo script, source and release checks. The [workflow](../.github/workflows/checks.yml) gates a manual Pages deployment on the same checks. Account sign-in, public URLs, portal fields and submission confirmation are not available.

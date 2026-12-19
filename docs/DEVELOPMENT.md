@@ -17,3 +17,7 @@ Built the map in SVG, with local fonts and icons, seeded geometry, editable obje
 ## 19 December 2026 · Browser testing and packaging
 
 Built a self-contained release with embedded styles, scripts, font files and third-party notices. The build emits a restrictive content security policy for hosted and offline use. Chromium passed 12 tests including moving an object, polar night, guide reset, baseline replacement, layout at five widths and opening the HTML with networking disabled.
+
+## 19 December 2026 · Review, documentation and automation
+
+Added automated accessibility checks with axe in Chromium. Its initial report identified two mismatches between control text and accessible names. Aligned the labels and gave the last shortcut its exact time of 11:59 PM. The repeat scan passed. Fixed a linter error in the screenshot helper. Recorded the synthetic planner, mobile and candidate views. Documented setup, testing, data flow, limits and publication. Configured verification on pushes and pull requests, with manual Pages publication from a checked main branch.

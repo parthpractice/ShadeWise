@@ -1,0 +1,62 @@
+name: Check and publish ShadeWise
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.local/browsers
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - run: npx --no-install playwright install --with-deps --only-shell chromium
+      - run: npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: ShadeWise-offline
+          path: release/ShadeWise.html
+          if-no-files-found: error
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+        with:
+          path: dist
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    concurrency:
+      group: shadewise-pages
+      cancel-in-progress: false
+    steps:
+      - name: Publish checked build to GitHub Pages
+        id: publish
+        uses: actions/deploy-pages@v4
+      - name: Confirm the published page serves ShadeWise
+        env:
+          SITE_URL: ${{ steps.publish.outputs.page_url }}
+        run: |
+          curl --fail --location --silent --show-error --retry 5 --retry-all-errors "$SITE_URL" --output public-index.html
+          grep -Fq '<title>ShadeWise' public-index.html

@@ -99,12 +99,8 @@ export function Timeline({
         />
       </div>
       <div className="ticks">
-        {['12 AM', '6 AM', 'Noon', '6 PM', '12 AM'].map((label, i) => (
-          <button
-            key={i}
-            aria-label={i === 4 ? 'End of day' : label}
-            onClick={() => manual(i === 4 ? 1439 : i * 360)}
-          >
+        {['12 AM', '6 AM', 'Noon', '6 PM', '11:59 PM'].map((label, i) => (
+          <button key={i} aria-label={label} onClick={() => manual(i === 4 ? 1439 : i * 360)}>
             {label}
           </button>
         ))}

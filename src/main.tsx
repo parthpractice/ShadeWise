@@ -527,11 +527,10 @@ function App() {
                     view(true)
                     show('objects')
                   }}
-                  aria-label={'Objects, ' + proposal.length + ' proposed'}
+                  aria-label={'Objects ' + proposal.length + ' proposed'}
                 >
                   <Layers />
-                  <span>Objects</span>
-                  <b>{proposal.length}</b>
+                  <span>Objects</span> <b>{proposal.length}</b>
                 </button>
                 <button
                   className="primary"

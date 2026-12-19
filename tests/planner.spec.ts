@@ -83,7 +83,7 @@ test('add, validate, move, edit and remove a proposal object', async ({ page }) 
 })
 test('save an independent baseline and cancel a preview', async ({ page }) => {
   await page.goto('/')
-  await button(page, 'Objects, 8 proposed').click()
+  await button(page, 'Objects 8 proposed').click()
   await button(page, 'Save proposal as baseline').click()
   await button(page, 'Replace baseline').click()
   await button(page, 'Suggest placement').click()
