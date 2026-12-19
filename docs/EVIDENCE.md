@@ -100,3 +100,7 @@ The geographic revision is recorded in `2ed6b6a` (map and solar context), `dca26
 Release captures from `node scripts/screenshots.mjs` show the [3D workspace](images/planner.png), [shade hours](images/hours.png), [placement preview](images/suggestion.png) and [phone layout](images/mobile.png). The captures use the same public Boston study. Mobile checks used Chromium viewports, without physical-device testing.
 
 The local release and source archive are separate. The repository includes an automated check and manual Pages deployment workflow. Hosted runs, public URLs and the submission receipt are **not available**. See the [pilot guide](OPERATIONS.md) for validation and handover limits.
+
+## 19 December 2026 · Atlas edition
+
+Understand and plan. The owner requested a separate copy with worldwide address search, satellite imagery without personal photo uploads, mapped buildings and moving shadows. Preserved the previous version and verified a Git bundle and source and app hashes. Began reviewing service terms and integration options. Exact model, speed, reasoning, usage, cost and duration are not available. No additional agents used.

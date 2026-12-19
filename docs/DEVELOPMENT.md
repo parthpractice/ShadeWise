@@ -46,3 +46,7 @@ The first full studio browser suite passed 15 of 17 checks. Improved the accessi
 - Ran `npm.cmd run format` and `npm.cmd run check`. Formatting, lint, strict types, all 22 model and data tests, the production build and standalone packaging passed. The final `npm.cmd run test:browser` passed all 19 Chromium tests, including drag interaction and the editable fallback for a missing WebGL context. The dependency advisory check reported zero known vulnerabilities.
 - Rebuilt from a separate local checkout using the cached packages. The generated standalone file matched the original by SHA-256. Opened the standalone study without network requests, printed a two-page report in Chromium and explicitly loaded a Bengaluru map. Captured fresh desktop and mobile screenshots with `node scripts/screenshots.mjs`.
 - Preserved the first version separately. The current release consists of the standalone HTML and a separate Git source and evidence archive. GitHub publishing and hosted workflow verification remain pending account access. No field measurements or independent security certification were obtained.
+
+## 19 December 2026 · Address and satellite edition
+
+Preserved the original planner and verified the backup HTML, source archive and Git history. Created an independent working copy at the same commit (8867b66). Scope for this edition is intentional online address lookup, co-registered satellite imagery and available mapped building geometry, moving solar shadows and live India checks. Keep the original offline workflows.
