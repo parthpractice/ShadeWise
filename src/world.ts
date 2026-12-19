@@ -85,14 +85,12 @@ export async function loadWorld(lat: number, lon: number, signal: AbortSignal): 
           continue
         const type = String(f.properties.class)
         if (name === 'building' && f.properties.hide_3d) continue
-        const paths = f
-          .loadGeometry()
-          .map((path) =>
-            path.map((p) => ({
-              x: round((x + p.x / f.extent - cx) * metres),
-              y: round((y + p.y / f.extent - cy) * metres),
-            })),
-          )
+        const paths = f.loadGeometry().map((path) =>
+          path.map((p) => ({
+            x: round((x + p.x / f.extent - cx) * metres),
+            y: round((y + p.y / f.extent - cy) * metres),
+          })),
+        )
         if (!paths.length) continue
         const path = new Path2D()
         for (const points of paths) {

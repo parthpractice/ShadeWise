@@ -1,542 +1,638 @@
-import { memo, useRef, type PointerEvent } from 'react'
-import { MapPin, Moon, Move, Scan, Shrink } from 'lucide-react'
-import { fit, names, round, zones, type Item, type Site } from './model/site.ts'
-import type { Polygon } from './model/geometry.ts'
+import { useEffect, useMemo, useRef, useState, type PointerEvent, type RefObject } from 'react'
+import {
+  Box,
+  Building2,
+  ChartNoAxesCombined,
+  Check,
+  ChevronDown,
+  Compass,
+  Focus,
+  Hand,
+  Layers3,
+  MapPin,
+  Minus,
+  MousePointer2,
+  Orbit,
+  Plus,
+  Ruler,
+  ScanLine,
+  Sun,
+  TentTree,
+  TreeDeciduous,
+  X,
+} from 'lucide-react'
+import { clamp, fit, limit, round, zones, type Item, type Kind } from './model/site.ts'
+import { sunAt, type Sun as Solar } from './model/solar.ts'
+import { corners, type Polygon, type Point } from './model/geometry.ts'
+import { exposure, type Project } from './model/project.ts'
+import {
+  Viewport,
+  frame,
+  home,
+  screen,
+  fromScreen,
+  groundFor,
+  type Frame,
+  type View,
+} from './scene.ts'
 
+type Tool = 'select' | 'orbit' | 'pan' | 'measure' | Kind
 type Props = {
-  site: Site
+  project: Project
   items: Item[]
-  polygons: Polygon[]
-  editable: boolean
-  light: boolean
-  move: (a: Item) => void
-  edit: (id: number) => void
+  shapes: Polygon[]
+  sun: Solar
   preview?: Item
-  expand: () => void
-  expanded: boolean
+  editable: boolean
+  viewPlan: (v: boolean) => void
+  changeLocation: () => void
+  edit: (a: Item) => void
+  move: (a: Item) => void
+  place: (kind: Kind, p: Point) => void
+  zone: (i: number) => void
+  canvas: RefObject<HTMLCanvasElement | null>
+  stop: () => void
+  setContext: (v: boolean) => void
+  contextOn: boolean
 }
-function Tree({ id }: { id: number }) {
-  const palette = [
-    ['#39744b', '#599450', '#76ad59', '#9ac66f', '#c8df89'],
-    ['#32755a', '#498b5d', '#60a56a', '#8bbf76', '#beda88'],
-    ['#457e45', '#679e50', '#88b454', '#a6cb6d', '#d1e98c'],
-  ][id % 3]
-  return (
-    <g transform={'rotate(' + ((id * 131) % 360) + ')'}>
-      <circle r=".98" fill={palette[0]} />
-      {Array.from({ length: 11 }, (_, i) => {
-        const t = (i * 2 * Math.PI) / 11
-        const r = 0.34 + Math.sin(i * 38 + id) * 0.055
-        return (
-          <circle
-            key={i}
-            cx={0.67 * Math.cos(t)}
-            cy={0.67 * Math.sin(t)}
-            r={r}
-            fill={palette[1]}
-            stroke={palette[0]}
-            strokeWidth=".035"
-          />
-        )
-      })}
-      <circle r=".89" fill={palette[1]} />
-      {Array.from({ length: 9 }, (_, i) => {
-        const t = (i * 2 * Math.PI) / 9
-        return (
-          <g
-            key={i}
-            transform={
-              'translate(' + (0.52 * Math.cos(t) - 0.06) + ' ' + (0.52 * Math.sin(t) - 0.06) + ')'
-            }
-          >
-            <circle r={0.35 + 0.06 * Math.cos(i * 11 + id)} fill={palette[2]} />
-            <path d="M-.27 .02 Q-.21 -.32 .09 -.24 Q-.18 -.2 -.27 .02" fill={palette[3]} />
-          </g>
-        )
-      })}
-      <circle r=".51" fill={palette[2]} />
-      <path
-        d="M-.62 -.13Q-.65 -.43 -.35 -.44Q-.21 -.76 .1 -.52Q.42 -.55 .43 -.2Q.65 .01 .38 .13Q.24 .48 -.06 .32Q-.38 .5 -.49 .17Q-.73 .15 -.62 -.13"
-        fill={palette[3]}
-      />
-      {Array.from({ length: 16 }, (_, i) => (
-        <path
-          key={i}
-          transform={'rotate(' + i * 137 + ') translate(0 ' + (0.14 + (i % 6) * 0.112) + ')'}
-          d="M-.05 .06Q-.09 -.04 .085 -.09Q.07 .06 -.05 .06"
-          fill={i % 3 === 0 ? palette[1] : palette[4]}
-          opacity=".72"
-        />
-      ))}
-    </g>
-  )
-}
-function Drawing({ a }: { a: Item }) {
-  const { w, d } = a
-  if (a.kind === 'tree')
-    return (
-      <g transform={'scale(' + w / 2 + ')'}>
-        <Tree id={a.id} />
-      </g>
-    )
-  const canopy = a.kind === 'canopy'
-  return (
-    <g transform={'translate(' + -w / 2 + ' ' + -d / 2 + ')'}>
-      <rect
-        width={w}
-        height={d}
-        rx=".15"
-        fill={canopy ? '#479995' : '#b2815d'}
-        stroke={canopy ? '#176c69' : '#976d4d'}
-        strokeWidth=".11"
-      />
-      {canopy ? (
-        <g>
-          <path d={'M0 0H' + w + ' L' + w / 2 + ' ' + d / 2 + 'Z'} fill="#abded6" />
-          <path d={'M0 0V' + d + ' L' + w / 2 + ' ' + d / 2 + 'Z'} fill="#70b6ae" />
-          <path d={'M0 ' + d + 'H' + w + ' L' + w / 2 + ' ' + d / 2 + 'Z'} fill="#539e9d" />
-          <path
-            d={'M0 0L' + w + ' ' + d + 'M0 ' + d + 'L' + w + ' 0'}
-            stroke="#e4f8ef"
-            strokeWidth=".09"
-          />
-          {[0, w].map((x) =>
-            [0, d].map((y) => (
-              <circle
-                key={x + '-' + y}
-                cx={x}
-                cy={y}
-                r=".13"
-                fill="#245450"
-                stroke="white"
-                strokeWidth=".055"
-              />
-            )),
-          )}
-        </g>
-      ) : (
-        <g>
-          <rect x=".12" y=".12" width={w - 0.24} height={d - 0.24} rx=".13" fill="#dd995e" />
-          <path
-            d={'M.1 .1 H' + (w - 0.1) + 'L' + w * 0.76 + ' ' + d / 2 + 'H' + w * 0.24 + 'Z'}
-            fill="#f1b87a"
-          />
-          <path
-            d={
-              'M.1 ' +
-              (d - 0.1) +
-              ' H' +
-              (w - 0.1) +
-              'L' +
-              w * 0.76 +
-              ' ' +
-              d / 2 +
-              'H' +
-              w * 0.24 +
-              'Z'
-            }
-            fill="#ce794d"
-          />
-          <path
-            d={
-              'M' +
-              w * 0.24 +
-              ' ' +
-              d / 2 +
-              'H' +
-              w * 0.76 +
-              'L' +
-              (w - 0.1) +
-              ' .1V' +
-              (d - 0.1) +
-              'L' +
-              w * 0.76 +
-              ' ' +
-              d / 2 +
-              ' M.1 .1L' +
-              w * 0.24 +
-              ' ' +
-              d / 2 +
-              'L.1 ' +
-              (d - 0.1)
-            }
-            fill="#d28a51"
-            stroke="#ae653d"
-            strokeWidth=".105"
-          />
-          <rect width={w} height={d} fill="url(#tile)" rx=".15" />
-          <path
-            d={'M' + w * 0.24 + ' ' + d / 2 + 'H' + w * 0.76}
-            stroke="#f6c48e"
-            strokeWidth=".19"
-            strokeLinecap="round"
-          />
-          {w > 7 &&
-            d > 4 &&
-            [0, 1].map((i) => (
-              <g key={i} transform={'translate(' + (w * 0.25 + 1.7 * i) + ' ' + d * 0.19 + ')'}>
-                <rect x=".12" y=".13" width="1.28" height=".86" rx=".08" fill="#ac6e45" />
-                <rect
-                  width="1.28"
-                  height=".86"
-                  rx=".08"
-                  fill="#9ab4b4"
-                  stroke="#fff1d9"
-                  strokeWidth=".13"
-                />
-              </g>
-            ))}
-        </g>
-      )}
-    </g>
-  )
-}
-function Bench({ x, y }: { x: number; y: number }) {
-  return (
-    <g
-      transform={'translate(' + x + ' ' + y + ')'}
-      fill="#bc8450"
-      stroke="#996337"
-      strokeWidth=".06"
-    >
-      <rect x="-1.3" y="-.55" width="2.6" height="1.1" rx=".13" fill="#e9b979" />
-      <rect x="-1.12" y="-.98" width="2.24" height=".27" rx=".05" />
-      <rect x="-1.12" y=".71" width="2.24" height=".27" rx=".05" />
-    </g>
-  )
-}
-const Ground = memo(function Ground({ width, depth }: { width: number; depth: number }) {
-  return (
-    <g transform={'scale(' + width / 48 + ' ' + depth / 30 + ')'}>
-      <rect width="48" height="30" fill="#eae6cf" />
-      <path
-        d="M0 0H22.6V11.4Q22.6 14 20 14H0ZM24.1 0H48V18.8H34Q31.5 18.8 30.5 17.5H24.1ZM0 15.8H16Q18 15.8 19 17L21 18.2H28.6V30H0ZM30.4 20.4H48V30H30.4Z"
-        fill="#d3e1ad"
-      />
-      <path d="M0 0H48V30H0Z" fill="url(#grass)" />
-      <path
-        d="M0 15H20Q23.4 15 23.4 11.2V0 M23.4 15Q23.4 19.65 28.5 19.65H48M29.45 19.65V30M9 14.5V11"
-        stroke="#fcf4dd"
-        fill="none"
-        strokeWidth="1.45"
-      />
-      <path
-        d="M2 13.35H15M17.15 1V9M1 17.15V28H6M32 1H42M46.75 10V18M31.3 28.85H42"
-        fill="none"
-        stroke="#a1bb78"
-        strokeWidth=".62"
-        strokeLinecap="round"
-      />
-      {[
-        [3, 13.3],
-        [4, 13.3],
-        [5, 13.3],
-        [6, 13.3],
-        [12, 13.3],
-        [13, 13.3],
-        [14, 13.3],
-        [1.15, 25],
-        [1.15, 26],
-        [1.15, 27],
-        [1.15, 28],
-        [2.15, 28.1],
-        [3.15, 28.1],
-        [4.15, 28.1],
-        [39, 1.2],
-        [38, 1.2],
-        [37, 1.2],
-        [36, 1.2],
-        [46.6, 11],
-        [46.6, 12],
-        [46.6, 13],
-        [46.6, 14],
-        [46.6, 15],
-        [46.6, 16],
-      ].map(([x, y], i) => (
-        <g key={i}>
-          <circle cx={x} cy={y} r=".6" fill="#89a762" />
-          <circle cx={x - 0.1} cy={y - 0.1} r=".48" fill={i % 3 ? '#abc978' : '#9bc064'} />
-        </g>
-      ))}
-      <g transform="translate(31.68 10.65)">
-        <rect x="-7.68" y="-6.9" width="15.36" height="13.8" rx=".43" fill="#e7b899" />
-        <g stroke="#fff5d9" strokeWidth=".115" fill="none">
-          <rect x="-7" y="-6.1" width="14" height="12.2" rx=".1" />
-          <circle r="2.08" />
-          <path d="M0 -6.1V6.1M-7 -2.3H-4V2.3H-7M7 -2.3H4V2.3H7M-7 -4.65A4.65 4.65 0 0 1 -7 4.65M7 -4.65A4.65 4.65 0 0 0 7 4.65" />
-        </g>
-      </g>
-      <rect x="13.92" y="19.5" width="13.92" height="8.1" rx=".55" fill="#b9d58c" />
-      <Bench x={17} y={25.7} />
-      <Bench x={24.8} y={25.7} />
-      <Bench x={24.8} y={21.35} />
-      <g fill="#d6dcb0" stroke="#b6bf91" strokeWidth=".09">
-        {Array.from({ length: 5 }, (_, i) => (
-          <rect key={i} x={30.9 + i * 1.6} y="21.15" width="1.1" height=".7" rx=".08" />
-        ))}
-      </g>
-    </g>
-  )
-})
+const modes = [
+  ['select', MousePointer2, 'Select and edit'],
+  ['pan', Hand, 'Pan map'],
+  ['orbit', Orbit, 'Rotate and tilt'],
+  ['tree', TreeDeciduous, 'Place a tree'],
+  ['building', Building2, 'Place a building'],
+  ['canopy', TentTree, 'Place a canopy'],
+  ['measure', Ruler, 'Measure distance'],
+] as const
+const coords = (p: Point) => p.x + ',' + p.y
 export function SiteMap({
-  site,
+  project: p,
   items,
-  polygons,
-  editable,
-  move,
-  edit,
-  light,
+  shapes,
+  sun,
   preview,
-  expand,
-  expanded,
+  editable,
+  viewPlan,
+  changeLocation,
+  edit,
+  move,
+  place,
+  zone,
+  canvas,
+  stop,
+  contextOn,
+  setContext,
 }: Props) {
-  const ref = useRef<SVGSVGElement>(null)
-  const drag = useRef<{ a: Item; x: number; y: number; moved: boolean } | null>(null)
-  const { width: w, depth: d } = site
-  const u = Math.max(w / 48, d / 30)
-  const unit = Math.min(w / 48, d / 30)
-  function point(e: PointerEvent) {
-    return new DOMPoint(e.clientX, e.clientY).matrixTransform(
-      ref.current!.getScreenCTM()!.inverse(),
-    )
+  const container = useRef<HTMLDivElement>(null)
+  const engine = useRef<Viewport | null>(null)
+  const [fallback, setFallback] = useState(false)
+  const [dims, resize] = useState({ w: 900, h: 600 })
+  const [camera, set] = useState<View>(home)
+  const [layers, toggle] = useState(false)
+  const [labels, mark] = useState(true)
+  const [path, pathOn] = useState(true)
+  const [duration, hours] = useState(false)
+  const [shadows, showShade] = useState(true)
+  const [mode, tool] = useState<Tool>('select')
+  const [ruler, measure] = useState<Point[]>([])
+  const [dragged, dragging] = useState<Item | null>(null)
+  const start = useRef<{
+    x: number
+    y: number
+    f: Frame
+    obj?: Item
+    moved: boolean
+    mode: Tool
+  } | null>(null)
+  const s = p.site,
+    { width: w, depth: d } = s
+  const heatKey = [s.date, s.lat, s.lon, s.width, s.depth, s.offset].join('/')
+  const heat = useMemo(
+    () =>
+      duration && !fallback
+        ? exposure(items, contextOn ? s : { ...s, blocks: undefined })
+        : undefined,
+    [items, contextOn, s.blocks, heatKey, duration, fallback],
+  )
+  useEffect(() => {
+    if (preview) {
+      hours(false)
+      showShade(true)
+    }
+  }, [preview])
+  const flat = camera.tilt === 0 || fallback
+  const f = useMemo(
+    () => frame(fallback ? { ...camera, tilt: 0 } : camera, s, dims.w, dims.h),
+    [camera, s, dims, fallback],
+  )
+  const displayed = useMemo(
+    () => (dragged ? items.map((a) => (a.id === dragged.id ? dragged : a)) : items),
+    [items, dragged],
+  )
+  useEffect(() => {
+    const el = container.current!
+    const observer = new ResizeObserver(() => resize({ w: el.clientWidth, h: el.clientHeight }))
+    observer.observe(el)
+    try {
+      engine.current = new Viewport(canvas.current!)
+    } catch {
+      setFallback(true)
+    }
+    return () => {
+      observer.disconnect()
+      engine.current?.dispose()
+      engine.current = null
+    }
+  }, [canvas])
+  useEffect(() => {
+    set(home)
+    measure([])
+    tool('select')
+  }, [s.lat, s.lon])
+  useEffect(() => {
+    if (!engine.current) return
+    engine.current.update(p, displayed, shadows ? shapes : [], sun, preview, flat, contextOn, heat)
+    if (engine.current.lastFrame) engine.current.draw(engine.current.lastFrame)
+  }, [p, displayed, shapes, shadows, sun, preview, flat, contextOn, heat])
+  useEffect(() => {
+    engine.current?.draw(f)
+  }, [f])
+  function point(x: number, y: number, height = 0) {
+    return screen(f, x - w / 2, y - d / 2, height)
   }
-  const scale = w >= 40 ? 5 : w >= 24 ? 3 : 2
+  function rect(r: { x: number; y: number; w: number; d: number }) {
+    return corners(r)
+      .map((p) => coords(point(p.x, p.y)))
+      .join(' ')
+  }
+  function choose(t: Tool) {
+    toggle(false)
+    measure([])
+    tool(t)
+    if (['tree', 'canopy', 'building'].includes(t)) viewPlan(true)
+  }
+  function press(e: PointerEvent<HTMLDivElement>) {
+    if ((e.button !== 0 && e.button !== 2) || !e.isPrimary) return
+    toggle(false)
+    stop()
+    const pos = container.current!.getBoundingClientRect(),
+      x = e.clientX - pos.x,
+      y = e.clientY - pos.y
+    const action = (e.button === 2 || e.shiftKey) && !fallback ? 'orbit' : mode
+    const hit = engine.current?.hit(x, y, f)
+    const local = fromScreen(f, x, y)
+    const obj =
+      editable && action === 'select'
+        ? items.find((a) =>
+            fallback
+              ? Math.abs(local.x + w / 2 - a.x) <= a.w / 2 &&
+                Math.abs(local.y + d / 2 - a.y) <= a.d / 2
+              : a.id === hit,
+          )
+        : undefined
+    start.current = { x, y, f, obj, moved: false, mode: action }
+    e.currentTarget.setPointerCapture(e.pointerId)
+  }
+  function motion(e: PointerEvent<HTMLDivElement>) {
+    const a = start.current
+    if (!a || !e.currentTarget.hasPointerCapture(e.pointerId)) return
+    const box = container.current!.getBoundingClientRect(),
+      x = e.clientX - box.x,
+      y = e.clientY - box.y
+    const dx = x - a.x,
+      dy = y - a.y
+    if (!a.moved && Math.hypot(dx, dy) < 4) return
+    a.moved = true
+    const origin = fromScreen(a.f, a.x, a.y),
+      current = fromScreen(a.f, x, y)
+    if (a.obj) {
+      dragging(
+        fit(
+          {
+            ...a.obj,
+            x: round(a.obj.x + current.x - origin.x),
+            y: round(a.obj.y + current.y - origin.y),
+          },
+          s,
+        ),
+      )
+    } else if (a.mode === 'orbit') {
+      set({ ...camera, yaw: a.f.yaw - dx * 0.008, tilt: clamp(a.f.tilt + dy * 0.006, 0, 1.13) })
+    } else set({ ...camera, x: a.f.x + origin.x - current.x, y: a.f.y + origin.y - current.y })
+  }
+  function release(e: PointerEvent<HTMLDivElement>) {
+    const a = start.current
+    if (!a || !e.currentTarget.hasPointerCapture(e.pointerId)) return
+    start.current = null
+    e.currentTarget.releasePointerCapture(e.pointerId)
+    const xy = fromScreen(a.f, a.x, a.y)
+    if (a.moved) {
+      if (dragged) move(dragged)
+      dragging(null)
+      return
+    }
+    if (a.obj) {
+      edit(a.obj)
+      return
+    }
+    if (a.mode === 'measure') {
+      measure(ruler.length === 1 ? [ruler[0], xy] : [xy])
+      return
+    }
+    if (a.mode === 'tree' || a.mode === 'building' || a.mode === 'canopy') {
+      place(a.mode, { x: round(xy.x + w / 2), y: round(xy.y + d / 2) })
+      choose('select')
+    }
+  }
+  const radius = Math.max(w, d) * 0.54
+  function sunPoint(v: Solar) {
+    return screen(f, v.east * radius, -v.north * radius, v.up * radius)
+  }
+  const day = useMemo(
+    () => Array.from({ length: 144 }, (_, i) => sunAt({ ...s, minute: i * 10 })),
+    [heatKey],
+  )
+  const pos = sunPoint(sun)
+  const length =
+    ruler.length === 2 ? Math.hypot(ruler[0].x - ruler[1].x, ruler[0].y - ruler[1].y) : 0
+  const bar =
+    [0.25, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500].filter((n) => n * f.scale < 92).at(-1) ?? 0.25
+  const zoom = (k: number) => set((v) => ({ ...v, zoom: clamp(v.zoom * k, 0.29, 7) }))
+  const background = groundFor(p)
+  const ground = background ? screen(f, background.x, background.y) : null
+  const source =
+    p.source === 'boston'
+      ? 'Aerial © MassGIS 2025'
+      : p.source === 'world'
+        ? 'OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors'
+        : p.source === 'photo'
+          ? 'Local orthophoto'
+          : 'Survey grid · no imagery'
+  const prompt =
+    mode === 'measure'
+      ? ruler.length === 0
+        ? 'Choose the first point'
+        : ruler.length === 1
+          ? 'Choose the second point'
+          : length.toFixed(2) + ' m · Click to measure again'
+      : mode === 'orbit'
+        ? 'Drag to rotate and tilt'
+        : mode === 'pan'
+          ? 'Drag to move the map'
+          : 'Click the site to position a ' + mode
   return (
-    <div className={'map ' + (!light ? 'night' : '')}>
-      <svg
-        className="plan"
-        ref={ref}
-        viewBox={[-3.8 * u, -2.15 * u, w + 7.6 * u, d + 4.3 * u].join(' ')}
-        aria-label="Site plan, north up. Select an object to edit it."
-        role="group"
+    <div className={'stage' + (!sun.light ? ' darkSky' : '')} ref={container}>
+      <div
+        className={'viewport ' + mode}
+        onPointerDown={press}
+        onPointerMove={motion}
+        onPointerUp={release}
+        onPointerCancel={() => {
+          dragging(null)
+          start.current = null
+        }}
+        onContextMenu={(e) => e.preventDefault()}
+        tabIndex={0}
+        role="application"
+        aria-label="Site viewport. Arrows pan, Shift with arrows rotates, plus and minus zoom. Use the Objects tab for numeric editing."
+        onWheel={(e) => zoom(e.deltaY < 0 ? 1.12 : 1 / 1.12)}
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') {
+            choose('select')
+            set(home)
+          }
+          if (e.key === '+' || e.key === '=') zoom(1.2)
+          if (e.key === '-') zoom(1 / 1.2)
+          const dx = Number(e.key === 'ArrowRight') - Number(e.key === 'ArrowLeft'),
+            dy = Number(e.key === 'ArrowDown') - Number(e.key === 'ArrowUp')
+          if (dx || dy) {
+            e.preventDefault()
+            if (e.shiftKey && !fallback)
+              set({
+                ...camera,
+                yaw: camera.yaw + dx * 0.13,
+                tilt: clamp(camera.tilt + dy * 0.13, 0, 1.13),
+              })
+            else set({ ...camera, ...fromScreen(f, f.w / 2 + dx * 30, f.h / 2 + dy * 30) })
+          }
+        }}
       >
-        <defs>
-          <pattern id="tile" width=".42" height=".42" patternUnits="userSpaceOnUse">
-            <path d="M0 0V.42" stroke="#8e4e33" opacity=".36" strokeWidth=".095" />
-          </pattern>
-          <pattern id="grass" width="2.9" height="2.7" patternUnits="userSpaceOnUse">
-            <path
-              d="M.5 .6l.12 .2 .14 -.25m1.1 1.1l.14 .2 .17 -.32"
-              fill="none"
-              stroke="#86a66c"
-              opacity=".46"
-              strokeWidth=".07"
+        <canvas className="renderer" ref={canvas} data-testid="scene" />
+        <svg className="overlay" aria-hidden="true" width="100%" height="100%">
+          {fallback && (
+            <>
+              <rect width="100%" height="100%" fill="#465658" />
+              {background && ground && (
+                <image
+                  href={background.image}
+                  x={(-background.span * f.scale) / 2}
+                  y={(-background.depth * f.scale) / 2}
+                  width={background.span * f.scale}
+                  height={background.depth * f.scale}
+                  transform={
+                    'translate(' +
+                    ground.x +
+                    ' ' +
+                    ground.y +
+                    ') rotate(' +
+                    (camera.yaw * 180) / Math.PI +
+                    ')'
+                  }
+                />
+              )}
+              {contextOn &&
+                s.blocks?.map((b, i) => (
+                  <polygon
+                    key={i}
+                    fill="#d2d7d7"
+                    points={b.points.map((a) => coords(screen(f, a.x, a.y))).join(' ')}
+                  />
+                ))}
+              {shadows && (
+                <g opacity=".64">
+                  {shapes.map((a, i) => (
+                    <polygon
+                      key={i}
+                      fill="#0a2232"
+                      points={a.map((pt) => coords(point(pt.x, pt.y))).join(' ')}
+                    />
+                  ))}
+                </g>
+              )}
+              {[...displayed, ...(preview ? [preview] : [])].map((a) =>
+                a.kind === 'tree' ? (
+                  <circle
+                    key={a.id}
+                    cx={point(a.x, a.y).x}
+                    cy={point(a.x, a.y).y}
+                    r={(a.w * f.scale) / 2}
+                    fill="#465f3d"
+                  />
+                ) : (
+                  <polygon
+                    key={a.id}
+                    points={rect(a)}
+                    fill={a.kind === 'building' ? '#b4b5af' : '#f9e8bf'}
+                    stroke="#fff"
+                  />
+                ),
+              )}
+            </>
+          )}
+          <polygon
+            points={rect({ x: w / 2, y: d / 2, w, d })}
+            stroke="#f5ffff"
+            strokeDasharray="7 5"
+            strokeWidth="1.6"
+            fill="#51bfb8"
+            fillOpacity=".045"
+            className="lot"
+          />
+          {corners({ x: w / 2, y: d / 2, w, d }).map((p, i) => (
+            <circle
+              key={i}
+              cx={point(p.x, p.y).x}
+              cy={point(p.x, p.y).y}
+              r="3.3"
+              fill="#fff"
+              stroke="#33413d"
             />
-            <circle cx=".4" cy="2.15" r=".05" fill="#9db972" />
-          </pattern>
-          <clipPath id="lot">
-            <rect width={w} height={d} rx={0.52 * unit} />
-          </clipPath>
-        </defs>
-        <rect
-          width={w}
-          height={d}
-          rx={0.52 * unit}
-          fill="#fff"
-          stroke="#fff"
-          strokeWidth={0.5 * unit}
-        />
-        <g clipPath="url(#lot)">
-          <Ground width={w} depth={d} />
-          <g fill="#2b4353" opacity=".39" data-testid="shadows">
-            {polygons.map((poly, i) => (
-              <polygon key={i} points={poly.map((p) => p.x + ',' + p.y).join(' ')} />
+          ))}
+          {labels &&
+            zones(s).map((z, i) => (
+              <polygon
+                key={i}
+                points={rect(z)}
+                fill="#84ead9"
+                fillOpacity=".16"
+                stroke="#86ffeb"
+                strokeWidth="1.6"
+              />
             ))}
-          </g>
-          {zones(site).map((z) => (
-            <rect
-              key={z.name}
-              x={z.x - z.w / 2}
-              y={z.y - z.d / 2}
-              width={z.w}
-              height={z.d}
+          {preview && (
+            <polygon
+              points={rect(preview)}
+              stroke="#ffc043"
+              strokeWidth="3"
+              strokeDasharray="6 3"
               fill="none"
-              rx={unit * 0.45}
-              stroke="#5d7152"
-              strokeWidth={unit * 0.11}
-              strokeDasharray={unit * 0.36 + ' ' + unit * 0.23}
             />
-          ))}
-        </g>
-        <rect
-          width={w}
-          height={d}
-          rx={0.52 * unit}
-          stroke="#879c75"
-          strokeWidth={0.1 * u}
-          fill="none"
-          pointerEvents="none"
-        />
-        {items.map((a) => (
-          <g
-            key={a.id}
-            transform={'translate(' + a.x + ' ' + a.y + ')'}
-            role={editable ? 'button' : 'img'}
-            aria-label={names[a.kind] + ' ' + a.id}
-            tabIndex={editable ? 0 : undefined}
-            className={editable ? 'object' : ''}
-            onPointerDown={(e) => {
-              if (!editable || e.button !== 0) return
-              const p = point(e)
-              e.currentTarget.setPointerCapture(e.pointerId)
-              drag.current = { a, x: p.x, y: p.y, moved: false }
-            }}
-            onPointerMove={(e) => {
-              const start = drag.current
-              if (!start || !e.currentTarget.hasPointerCapture(e.pointerId)) return
-              const p = point(e),
-                dx = p.x - start.x,
-                dy = p.y - start.y
-              if (!start.moved && Math.hypot(dx, dy) < 0.18 * u) return
-              start.moved = true
-              move(fit({ ...a, x: round(start.a.x + dx), y: round(start.a.y + dy) }, site))
-            }}
-            onPointerUp={(e) => {
-              if (!editable || !drag.current) return
-              if (!drag.current.moved) edit(a.id)
-              e.currentTarget.releasePointerCapture(e.pointerId)
-              drag.current = null
-            }}
-            onPointerCancel={() => {
-              drag.current = null
-            }}
-            onKeyDown={(e) => {
-              if (!editable) return
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault()
-                edit(a.id)
-              }
-              const offset: Record<string, number[]> = {
-                ArrowLeft: [-1, 0],
-                ArrowRight: [1, 0],
-                ArrowUp: [0, -1],
-                ArrowDown: [0, 1],
-              }
-              if (Object.hasOwn(offset, e.key)) {
-                e.preventDefault()
-                const [dx, dy] = offset[e.key]
-                move(fit({ ...a, x: round(a.x + dx * 0.5), y: round(a.y + dy * 0.5) }, site))
-              }
-            }}
-          >
-            <title>{names[a.kind] + ' · ' + a.h + ' m high'}</title>
-            <Drawing a={a} />
-            <rect
-              className="outline"
-              x={-a.w / 2 - 0.22 * u}
-              y={-a.d / 2 - 0.22 * u}
-              width={a.w + 0.44 * u}
-              height={a.d + 0.44 * u}
-              rx={a.kind === 'tree' ? a.w : 0.32 * u}
-              fill="transparent"
-              strokeWidth={0.15 * u}
-            />
-          </g>
-        ))}
-        {preview && (
-          <g transform={'translate(' + preview.x + ' ' + preview.y + ')'} pointerEvents="none">
-            <Drawing a={preview} />
-            <rect
-              x="-3.25"
-              y="-2.25"
-              width="6.5"
-              height="4.5"
-              fill="none"
-              stroke="#07463b"
-              strokeWidth=".19"
-              strokeDasharray=".38 .2"
-            />
-          </g>
-        )}
-        <g pointerEvents="none">
-          {zones(site).map((z, i) => (
-            <g key={z.name} transform={'translate(' + z.x + ' ' + z.y + ') scale(' + unit + ')'}>
-              <g className="zoneTag">
-                <rect
-                  x="-4.25"
-                  y="-.97"
-                  width="8.5"
-                  height="2.04"
-                  rx="1.02"
-                  fill="#354739"
-                  opacity=".12"
-                />
-                <rect
-                  x="-4.25"
-                  y="-1.06"
-                  width="8.5"
-                  height="2"
-                  rx="1"
-                  fill="#fffcf4"
-                  fillOpacity=".97"
-                />
-                <circle cx="-3.3" cy="-.06" r=".24" fill={i === 0 ? '#c16d3d' : '#6c9941'} />
-                <text
-                  x=".44"
-                  y=".28"
-                  fontSize=".93"
-                  fontWeight="700"
-                  fill="#213d33"
-                  textAnchor="middle"
-                >
-                  {z.name}
-                </text>
-              </g>
+          )}
+          {path && (
+            <g className="orbitPath">
+              {day.map((v, i) => {
+                const next = day[(i + 1) % day.length]
+                if (!v.light || !next.light) return null
+                const a = sunPoint(v),
+                  b = sunPoint(next)
+                return (
+                  <g key={i}>
+                    <line
+                      x1={a.x}
+                      y1={a.y}
+                      x2={b.x}
+                      y2={b.y}
+                      stroke="#ffcf68"
+                      strokeWidth="1.65"
+                      strokeDasharray={i * 10 > s.minute ? '4 3' : undefined}
+                    />
+                    {i % 6 === 0 && (
+                      <circle
+                        cx={a.x}
+                        cy={a.y}
+                        r="2.6"
+                        fill="#fcd47f"
+                        stroke="#6a512f"
+                        strokeWidth=".75"
+                      />
+                    )}
+                  </g>
+                )
+              })}
+              {sun.light && (
+                <g transform={'translate(' + coords(pos) + ')'}>
+                  <circle r="23" fill="#ffb53b" opacity=".22" />
+                  <circle r="14" fill="#ffca54" stroke="#fff1c8" strokeWidth="2" />
+                  <Sun x="-9" y="-9" width="18" height="18" stroke="#573910" />
+                </g>
+              )}
             </g>
+          )}
+          {ruler.length === 2 && (
+            <polyline
+              fill="none"
+              stroke="white"
+              strokeWidth="2"
+              points={ruler.map((pt) => coords(screen(f, pt.x, pt.y))).join(' ')}
+            />
+          )}
+          {ruler.map((pt, i) => (
+            <circle
+              key={i}
+              r="5"
+              cx={screen(f, pt.x, pt.y).x}
+              cy={screen(f, pt.x, pt.y).y}
+              fill="#ffc454"
+              stroke="#1b292e"
+            />
           ))}
-        </g>
-        {!light && (
-          <rect
-            width={w}
-            height={d}
-            rx={0.5 * unit}
-            fill="#142945"
-            opacity=".54"
-            pointerEvents="none"
-          />
-        )}
-        <g transform={'translate(0 ' + (d + 1.15 * u) + ')'} fill="#506359">
-          <path
-            d={'M0 ' + -0.35 * u + 'V0H' + scale + 'V' + -0.35 * u}
-            stroke="#506359"
-            strokeWidth={0.105 * u}
-            fill="none"
-          />
-          <text x={scale + 0.5 * u} y={0.2 * u} fontSize={0.93 * u} fontWeight="600">
-            {scale} m
-          </text>
-        </g>
-      </svg>
-      <div className="north" aria-label="North is up">
-        <b>N</b>
-        <svg viewBox="0 0 20 22" width="19">
-          <path fill="#244939" d="M10 0L19 21L10 16 1 21Z" />
-          <path fill="#92aa9d" d="M10 0L10 16 19 21Z" />
         </svg>
       </div>
-      <button
-        className="expand iconButton"
-        onClick={expand}
-        aria-label={expanded ? 'Exit large map' : 'Enlarge map'}
-      >
-        {expanded ? <Shrink /> : <Scan />}
-      </button>
-      {!light && (
-        <div className="nightLabel">
-          <Moon />
-          Sun below horizon
+      {labels &&
+        zones(s).map((z, i) => {
+          const a = point(z.x, z.y)
+          return (
+            <button
+              key={i}
+              className="zoneTag"
+              style={{ left: a.x, top: a.y }}
+              onClick={() => zone(i)}
+              title="Edit activity zone"
+            >
+              <i />
+              {z.name}
+            </button>
+          )
+        })}
+      <div className="mapTop">
+        <button className="glass place" onClick={changeLocation}>
+          <MapPin />
+          {p.place}
+          <ChevronDown />
+        </button>
+        <div className="glass switcher">
+          <button aria-pressed={!editable} onClick={() => viewPlan(false)}>
+            Baseline
+          </button>
+          <button aria-pressed={editable} onClick={() => viewPlan(true)}>
+            Proposed
+          </button>
+        </div>
+      </div>
+      <div className="rail glass" role="toolbar" aria-label="Map tools">
+        {modes.map(([id, Icon, title], i) => (
+          <button
+            key={id}
+            className={i === 3 || i === 6 ? 'divider' : ''}
+            aria-pressed={mode === id}
+            disabled={
+              (id === 'orbit' && fallback) || (i >= 3 && i <= 5 && p.proposal.length >= limit)
+            }
+            aria-label={title}
+            title={title}
+            onClick={() => choose(mode === id ? 'select' : id)}
+          >
+            <Icon />
+          </button>
+        ))}
+      </div>
+      <div className="mapRight">
+        <button
+          className="glass heading"
+          onClick={() => set({ ...camera, yaw: 0 })}
+          aria-label="Face north"
+          title="Face north"
+        >
+          <span style={{ transform: 'rotate(' + camera.yaw + 'rad)' }}>
+            <b>N</b>
+            <Compass />
+          </span>
+        </button>
+        <button
+          className="glass"
+          onClick={() => set({ ...camera, tilt: flat ? home.tilt : 0 })}
+          disabled={fallback}
+          aria-label={flat ? 'Switch to 3D' : 'Switch to 2D overhead plan'}
+          title={flat ? 'Switch to 3D' : 'Switch to 2D overhead plan'}
+        >
+          {flat ? <Box /> : <ScanLine />}
+          {flat ? '3D' : '2D'}
+        </button>
+        <button
+          className="glass"
+          onClick={() => toggle(!layers)}
+          title="Map layers"
+          aria-expanded={layers}
+          aria-label="Map layers"
+        >
+          <Layers3 />
+        </button>
+        <div className="glass stack">
+          <button title="Zoom in" aria-label="Zoom in" onClick={() => zoom(1.25)}>
+            <Plus />
+          </button>
+          <button title="Zoom out" aria-label="Zoom out" onClick={() => zoom(0.8)}>
+            <Minus />
+          </button>
+          <button title="Fit site" aria-label="Fit site" onClick={() => set(home)}>
+            <Focus />
+          </button>
+        </div>
+      </div>
+      {layers && (
+        <div className="layerMenu glass">
+          <h3>Map layers</h3>
+          {[
+            ['Sun path', path, pathOn],
+            ['Projected shade', shadows, showShade],
+            ['Activity zones', labels, mark],
+            ['Building context', contextOn, setContext],
+          ].map(([name, on, change]) => (
+            <button
+              key={String(name)}
+              aria-pressed={!!on}
+              onClick={() => (change as (v: boolean) => void)(!on)}
+            >
+              {String(name)}
+              {on && <Check />}
+            </button>
+          ))}
+          <small>Building context also affects the analysis.</small>
         </div>
       )}
-      <div className="mapHint">
-        {editable ? (
-          <>
-            <Move /> Drag to move · Select to edit
-          </>
-        ) : (
-          <>
-            <MapPin /> Saved baseline
-          </>
-        )}
+      {mode !== 'select' && (
+        <button className="glass toolPrompt" onClick={() => choose('select')}>
+          {prompt}
+          <X />
+        </button>
+      )}
+      {!sun.light && <span className="glass night">Sun below horizon</span>}
+      {!fallback && mode === 'select' && (
+        <button
+          aria-label="Shade hours"
+          className="glass heatToggle"
+          title="Map shade hours from 09:00 to 17:00"
+          aria-pressed={duration}
+          onClick={() => hours(!duration)}
+        >
+          <ChartNoAxesCombined />
+          <span>Shade hours</span>
+        </button>
+      )}
+      {heat && mode === 'select' && (
+        <div className="glass heatLegend">
+          {heat.samples ? (
+            <>
+              <b>09–17 · Estimated shade</b>
+              <i />
+              <div className="row">
+                <span>0 h</span>
+                <span>{heat.samples / 2} h</span>
+              </div>
+            </>
+          ) : (
+            'No daylight from 09–17'
+          )}
+        </div>
+      )}
+      <div className="mapFoot">
+        <span className="scale" style={{ width: bar * f.scale }}>
+          {bar} m
+        </span>
+        <small>
+          {fallback ? 'Plan fallback · ' : ''}
+          {source}
+        </small>
       </div>
     </div>
   )

@@ -33,3 +33,9 @@ The owner requested a professional planning workspace with real geographic conte
 ## 19 December 2026 · Geographic model and renderer
 
 Integrated a Boston aerial study from open MassGIS imagery, a compact local GeoNames catalogue and an opt-in OpenFreeMap vector loader. Added a shared orthographic camera for base photography, extruded context, tree models, shade structures and direct manipulation. Introduced a daylight series, configurable zones, project schema and export functions. Changed the test boundaries for larger sites and taller objects.
+
+## 19 December 2026 · Studio and decision workflow
+
+Replaced the original illustration with the new workspace. Added a 3D camera and overhead mode, physical ruler, numeric and direct object controls, zone editing, map and image import, a daily profile and cumulative shade layer. Added undo and redo, user-initiated browser revisions, portable JSON, comparison report, CSV and GeoJSON. Extended the candidate search to compare selected-time and workday gains.
+
+The first full studio browser suite passed 15 of 17 checks. Improved the accessible label on the overhead switch and returned to Analysis automatically when switching to Baseline. Removed a sticky mobile control that obscured the metric. The repeat suite passed 17/17. The subsequent review added context-state persistence and tests for WebGL fallback and actual pointer picking.

@@ -19,10 +19,28 @@ const css = read('dist/assets/' + cssTag[1])
   .replaceAll('\r\n', '\n')
 if (css.includes('.woff2') || /<\/style/i.test(css))
   throw Error('Unexpected style resource in release.')
-const packages = ['react', 'react-dom', 'scheduler', 'lucide-react', '@fontsource-variable/dm-sans']
-const notices = packages.map((n) => n + '\n' + read('node_modules/' + n + '/LICENSE')).join('\n\n')
+const packages = [
+  'react',
+  'react-dom',
+  'scheduler',
+  'lucide-react',
+  '@fontsource-variable/dm-sans',
+  'three',
+  '@mapbox/point-geometry',
+  'pbf',
+  'protocol-buffers-schema',
+  '@mapbox/vector-tile',
+]
+const notices = packages
+  .map(
+    (n) =>
+      n +
+      '\n' +
+      read('node_modules/' + n + (n === '@mapbox/vector-tile' ? '/LICENSE.txt' : '/LICENSE')),
+  )
+  .join('\n\n')
 const restriction =
-  "default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; img-src data:; font-src 'self' data:; "
+  "default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src https://tiles.openfreemap.org; img-src data: blob:; font-src 'self' data:; "
 const hosted = restriction + "script-src 'self'; style-src 'self'"
 function withPolicy(source, policy) {
   return source.replace(

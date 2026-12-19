@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react'
-import { Moon, Pause, Play, Sun } from 'lucide-react'
+import { CalendarDays, Moon, Pause, Play, Sun } from 'lucide-react'
 import { lightBands, type Sun as Solar } from './model/solar.ts'
 import type { Site } from './model/site.ts'
 export const clockText = (m: number) =>
@@ -16,12 +16,14 @@ export function Timeline({
   playing,
   play,
   jump,
+  settings,
 }: {
   site: Site
   sun: Solar
   playing: boolean
   play: (v: boolean) => void
   jump: (n: number) => void
+  settings: () => void
 }) {
   const { minute, lat, lon, date, offset } = site
   const bands = useMemo(
@@ -67,11 +69,25 @@ export function Timeline({
             />
           </label>
         </div>
+        <button className="date" title="Site settings and date" onClick={settings}>
+          <CalendarDays />
+          {new Date(date + 'T12:00:00Z').toLocaleDateString('en-GB', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric',
+            timeZone: 'UTC',
+          })}
+        </button>
         <div className="sunInfo">
           {sun.light ? (
             <>
               <Sun />
-              {sun.elevation.toFixed(1)}° sun elevation
+              <span>
+                Elevation <b>{sun.elevation.toFixed(1)}°</b>
+              </span>
+              <span>
+                Azimuth <b>{sun.azimuth.toFixed(1)}°</b>
+              </span>
             </>
           ) : (
             <>
@@ -99,11 +115,13 @@ export function Timeline({
         />
       </div>
       <div className="ticks">
-        {['12 AM', '6 AM', 'Noon', '6 PM', '11:59 PM'].map((label, i) => (
-          <button key={i} aria-label={label} onClick={() => manual(i === 4 ? 1439 : i * 360)}>
-            {label}
-          </button>
-        ))}
+        {['00:00', '03:00', '06:00', '09:00', 'Noon', '15:00', '18:00', '21:00', '23:59'].map(
+          (label, i) => (
+            <button key={i} aria-label={label} onClick={() => manual(i === 8 ? 1439 : i * 180)}>
+              {label}
+            </button>
+          ),
+        )}
       </div>
     </section>
   )

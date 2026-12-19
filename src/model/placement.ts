@@ -1,16 +1,32 @@
 import { createItem, limit, round, zones, type Site, type Item, type Rect } from './site.ts'
 import { coverage, shadow, contextShadows } from './geometry.ts'
-import type { Sun } from './solar.ts'
+import { sunAt, type Sun } from './solar.ts'
 
 const overlaps = (a: Rect, b: Rect) =>
   Math.abs(a.x - b.x) < (a.w + b.w) / 2 - 1e-8 && Math.abs(a.y - b.y) < (a.d + b.d) / 2 - 1e-8
-export type Suggestion = { item: Item; gain: number; tested: number }
+export type Suggestion = {
+  item: Item
+  gain: number
+  tested: number
+  samples: number
+  window: boolean
+}
 /** Compare a 6 × 4 m canopy on a 9 × 7 lattice plus zone centres.
  * Score mean gain in activity-zone coverage. Keep the first position on ties. */
-export function suggest(items: Item[], sun: Sun, s: Site, id: number): Suggestion | null {
-  if (!sun.light || items.length >= limit) return null
+export function suggest(
+  items: Item[],
+  sun: Sun,
+  s: Site,
+  id: number,
+  window = false,
+): Suggestion | null {
+  if (items.length >= limit) return null
+  const light = (
+    window ? Array.from({ length: 16 }, (_, i) => sunAt({ ...s, minute: 540 + i * 30 })) : [sun]
+  ).filter((v) => v.light)
+  if (!light.length) return null
   const base = createItem('canopy', id, s)
-  const existing = [...items.map((a) => shadow(a, sun, s)), ...contextShadows(s, sun)]
+  const areas = zones(s)
   const footprints = (s.blocks ?? []).map((b) => {
     const xs = b.points.map((p) => p.x),
       ys = b.points.map((p) => p.y)
@@ -21,8 +37,16 @@ export function suggest(items: Item[], sun: Sun, s: Site, id: number): Suggestio
       d: Math.max(...ys) - Math.min(...ys),
     }
   })
-  const areas = zones(s)
-  const original = areas.map((z) => coverage(existing, z, 96, 64))
+  // Cache each reference union once. Candidate scoring visits only newly covered cells.
+  const reference = light.map((v) => {
+    const polygons = [...items.map((a) => shadow(a, v, s)), ...contextShadows(s, v)]
+    return areas.map((z) => {
+      const cells = new Uint8Array(96 * 64)
+      coverage(polygons, z, 96, 64, cells)
+      return cells
+    })
+  })
+  const candidate = new Uint8Array(96 * 64)
   const candidates = []
   for (let j = 0; j < 7; j++)
     for (let i = 0; i < 9; i++) {
@@ -40,13 +64,30 @@ export function suggest(items: Item[], sun: Sun, s: Site, id: number): Suggestio
     if (x < 3 || y < 2 || x > s.width - 3 || y > s.depth - 2) continue
     if ([...items, ...footprints].some((a) => overlaps(a, item))) continue
     tested++
-    const shapes = [...existing, shadow(item, sun, s)]
-    const score =
-      areas.reduce((sum, z, i) => sum + coverage(shapes, z, 96, 64) - original[i], 0) / areas.length
+    let extra = 0
+    for (let t = 0; t < light.length; t++) {
+      const roof = shadow(item, light[t], s)
+      for (let i = 0; i < areas.length; i++) {
+        const z = areas[i]
+        if (
+          roof.length === 0 ||
+          roof.every((pt) => pt.x < z.x - z.w / 2) ||
+          roof.every((pt) => pt.x > z.x + z.w / 2) ||
+          roof.every((pt) => pt.y < z.y - z.d / 2) ||
+          roof.every((pt) => pt.y > z.y + z.d / 2)
+        )
+          continue
+        candidate.fill(0)
+        coverage([roof], z, 96, 64, candidate)
+        const covered = reference[t][i]
+        for (let c = 0; c < candidate.length; c++) if (candidate[c] && !covered[c]) extra++
+      }
+    }
+    const score = extra / (candidate.length * light.length * areas.length)
     if (score > gain + 1e-10) {
       best = item
       gain = score
     }
   }
-  return best ? { item: best, gain, tested } : null
+  return best ? { item: best, gain, tested, samples: light.length, window } : null
 }

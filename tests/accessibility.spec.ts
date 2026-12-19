@@ -4,7 +4,7 @@ test('no automated WCAG A/AA violations in the planner or site settings', async 
   await page.goto('/')
   await page.getByTestId('coverage').waitFor()
   for (const view of ['planner', 'settings']) {
-    if (view === 'settings') await page.getByRole('button', { name: 'Site settings' }).click()
+    if (view === 'settings') await page.locator('.date').click()
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
       .analyze()

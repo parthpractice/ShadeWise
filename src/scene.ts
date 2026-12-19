@@ -329,7 +329,7 @@ export class Viewport {
       map: this.shadeMap,
       transparent: true,
       depthWrite: false,
-      opacity: 0.67,
+      opacity: 0.64,
     })
     const shadow = new T.Mesh(new T.PlaneGeometry(1, 1), mat)
     shadow.rotation.x = -Math.PI / 2
@@ -354,6 +354,7 @@ export class Viewport {
     preview: Item | undefined,
     flat: boolean,
     contextOn: boolean,
+    heat?: { w: number; h: number; cells: Uint8Array; samples: number },
   ) {
     const s = p.site,
       prev = this.project
@@ -433,6 +434,18 @@ export class Viewport {
       for (const pt of poly) ctx.lineTo((pt.x / s.width) * 1024, (pt.y / s.depth) * 1024)
       ctx.closePath()
       ctx.fill()
+    }
+    if (heat && heat.samples) {
+      const palette = ['#f1a449', '#f5df9d', '#8dd9be', '#218c86', '#123854']
+      const small = document.createElement('canvas')
+      small.width = heat.w
+      small.height = heat.h
+      const g = small.getContext('2d')!
+      for (let i = 0; i < heat.cells.length; i++) {
+        g.fillStyle = palette[Math.round((4 * heat.cells[i]) / heat.samples)]
+        g.fillRect(i % heat.w, Math.floor(i / heat.w), 1, 1)
+      }
+      ctx.drawImage(small, 0, 0, 1024, 1024)
     }
     this.shadeMap.needsUpdate = true
     this.sun.position.set(sun.east, Math.max(0.15, sun.up), -sun.north)

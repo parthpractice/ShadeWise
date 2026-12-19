@@ -72,7 +72,13 @@ export function shadow(a: Item, sun: Sun, s: Site): Polygon {
 
 /** Sample the union at cell centres. Each convex polygon contributes a single
  * interval per row. Overlapping intervals set the same cells only once. */
-export function coverage(polys: Polygon[], r: Rect, cols = 384, rows = 240) {
+export function coverage(
+  polys: Polygon[],
+  r: Rect,
+  cols = 384,
+  rows = 240,
+  accumulation?: Uint8Array,
+) {
   const left = r.x - r.w / 2,
     top = r.y - r.d / 2
   const row = new Uint8Array(cols)
@@ -95,7 +101,10 @@ export function coverage(polys: Polygon[], r: Rect, cols = 384, rows = 240) {
       const cell = (x: number) => Math.max(0, Math.ceil(((x - left) * cols) / r.w - 0.5))
       row.fill(1, cell(lo), cell(hi))
     }
-    for (const v of row) count += v
+    for (let i = 0; i < cols; i++) {
+      count += row[i]
+      if (accumulation) accumulation[j * cols + i] += row[i]
+    }
   }
   return count / (cols * rows)
 }

@@ -17,6 +17,7 @@ import { contextShadows, coverage, shadow, corners } from './geometry.ts'
 export type Surface = { image: string; span: number; depth: number }
 export type Project = {
   version: 2
+  context?: boolean
   title: string
   place: string
   site: Site
@@ -193,9 +194,11 @@ export function validZone(z: Zone, s: Site) {
     inRange(z.y, z.d / 2 - 1e-6, s.depth - z.d / 2 + 1e-6)
   )
 }
-// eslint-disable-next-line no-control-regex
 const isText = (s: unknown, max: number) =>
-  typeof s === 'string' && !!s.trim() && s.length <= max && !/[\u0000-\u001f]/u.test(s)
+  typeof s === 'string' &&
+  !!s.trim() &&
+  s.length <= max &&
+  Array.from(s).every((ch) => ch.charCodeAt(0) >= 32)
 /** Limit all imported inputs including object counts, coordinates, polygon complexity and raster type. */
 export function parseProject(text: string): Project {
   try {
@@ -204,6 +207,7 @@ export function parseProject(text: string): Project {
     const s = p.site
     if (
       p.version !== 2 ||
+      (p.context !== undefined && typeof p.context !== 'boolean') ||
       !validSite(s) ||
       typeof s.date !== 'string' ||
       !isText(p.title, 80) ||
@@ -235,7 +239,7 @@ export function parseProject(text: string): Project {
         throw Error()
     }
     if (
-      s.blocks &&
+      s.blocks !== undefined &&
       (!Array.isArray(s.blocks) ||
         s.blocks.length > 260 ||
         !s.blocks.every(
@@ -264,6 +268,26 @@ export function parseProject(text: string): Project {
   }
 }
 
+/** One cell per ground sample. Overlapping objects contribute once per half hour. */
+export function exposure(items: Item[], site: Site) {
+  const w = 180,
+    h = 128,
+    cells = new Uint8Array(w * h)
+  let samples = 0
+  for (let minute = 540; minute < 1020; minute += 30) {
+    const sun = sunAt({ ...site, minute })
+    if (!sun.light) continue
+    samples++
+    coverage(
+      [...contextShadows(site, sun), ...items.map((a) => shadow(a, sun, site))],
+      bounds(site),
+      w,
+      h,
+      cells,
+    )
+  }
+  return { w, h, cells, samples }
+}
 export type Sample = { minute: number; elevation: number; base: number | null; plan: number | null }
 export function dayProfile(p: Project): Sample[] {
   const { site: s } = p

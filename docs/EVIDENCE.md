@@ -1,5 +1,7 @@
 # Codex evidence log
 
+The current release is **ShadeWise 2**. The first entries describe the earlier illustrated planner. The geographic revision and its validation follow the original lifecycle record. Older screenshots and instructions remain available in the earlier commits.
+
 ## 19 December 2026
 
 Environment identified the assistant as Codex based on GPT-6. Exact selectable model ID, reasoning level, service speed, cost, token counts and session duration are **not available**. No model switch is claimed. This applies to every entry below unless stated otherwise. No extra agents were used.
@@ -34,10 +36,10 @@ Environment identified the assistant as Codex based on GPT-6. Exact selectable m
 - Capabilities: accessibility testing with axe and Playwright, visual review, documentation, dependency inspection and workflow authoring.
 - The initial scan found two accessible-name mismatches. The corrected `playwright test tests/accessibility.spec.ts` passed on the planner and settings views. This automated scan covers selected WCAG A and AA rules. Human assistive-technology testing, physical-device checks and a formal audit are not available.
 - One screenshot utility lint error was corrected. Updated lint, type checks and npm advisory checks passed. The lockfile inspection found no resolved package outside the official npm registry. The installed Prettier YAML parser accepted the workflow. GitHub-hosted execution remains unverified.
-- Local browser evidence generated with `node scripts/screenshots.mjs` using only the shipped synthetic data. See the [desktop planner](images/planner.png), [mobile planner](images/mobile.png) and [candidate preview](images/suggestion.png).
+- Local browser evidence generated with `node scripts/screenshots.mjs` using only the shipped synthetic data. See the original captures at commit 40986cb. The images directory now shows the current release.
 - The [submission checklist](SUBMISSION.md) includes a short description, demo script, source and release checks. The [workflow](../.github/workflows/checks.yml) gates a manual Pages deployment on the same checks. Account sign-in, public URLs, portal fields and submission confirmation are not available.
 
-### Final local verification · 19 December 2026
+### First release local verification · 19 December 2026
 
 The following results were observed with application and workflow commit `40986cb`. The final documentation-only update records the results. The clean checkout was local and never pushed.
 
@@ -51,7 +53,7 @@ The following results were observed with application and workflow commit `40986c
 | Developer server and build comparison                       | Chromium rendered 29.4% at startup. SHA-256 file comparison matched the independently rebuilt 365,895-byte offline HTML.                                                                                                                                               |
 | Git and source review                                       | Checked diffs, 37 tracked files, history and 24 local Markdown references. No broken local references, unexpected files, flagged credential patterns, private absolute paths or unsafe app APIs found. These targeted checks cannot prove that all defects are absent. |
 
-### Lifecycle index
+### First release lifecycle index
 
 | Stage      | Evidence                                                                                                  |
 | ---------- | --------------------------------------------------------------------------------------------------------- |
@@ -73,3 +75,11 @@ The initial synthetic illustration did not meet the owner's expectations for pro
 ### Build · geodata and rendering
 
 Verified the source terms for MassGIS, GeoNames and OpenFreeMap. The former NYC map URL returned a service notice, so the local example uses the 2025 MassGIS layer. Compiled an 8 × 8 aerial tile mosaic and 34,298 entries across 244 country and territory codes. Checked a public vector tile in Bengaluru. Chose Three.js, PbfReader and the Mapbox vector tile parser after checking official npm metadata. WebGL 2 was available in the test browser. The first model run after expanding the range failed an old boundary assertion. The corrected 300 m site and 250 m object limits passed the 14 tests. TypeScript and lint passed at this stage.
+
+### Build, test and review · studio workflow
+
+- Capabilities used: interactive Three.js and SVG overlays, local geospatial transforms, browser storage, reporting, test authoring, npm advisory checks, Playwright, axe and local screenshot review.
+- Verified real vector requests after selecting Load map for Bengaluru, London and Sydney. All three city-centre studies returned map context and rendered in Chromium. The Bengaluru study was opened from the standalone file. Only public test-city tile indices were requested. These checks do not establish uniform worldwide completeness or uptime.
+- Verified that the selected-instant and 09–17 placement scores agree with independent coverage differences. The Boston preset tested 29 positions and improved mean zone shade by about 1.8 percentage points at 16:30. The all-day metric takes the mean over 16 daylight samples for this example.
+- Following the initial 15/17 browser result, aligned the visible 2D control with its accessible name, returned to the analysis panel on baseline selection and removed an overlapping mobile control. The repeat 17/17 suite passed. The app's first-party source and project file parsing were inspected separately from third-party data and package licensing.
+- Vite reports the intentional large single bundle and two Lucide client directive warnings. The bundle includes local aerial imagery, the city index and the 3D engine. Builds completed despite the warnings.
