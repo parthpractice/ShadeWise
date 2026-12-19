@@ -228,13 +228,13 @@ export function Analysis({
                 ['Offset', offsetText(s.offset)],
                 ['Dimensions', s.width + ' × ' + s.depth + ' m'],
                 ['Study area', area(size)],
-                ['Context masses', String(s.blocks?.length ?? 0)],
+                ['Mapped footprints', String(s.blocks?.length ?? 0)],
                 [
                   'Source',
                   {
                     boston: 'MassGIS · 2025',
                     photo: 'Local aerial',
-                    world: 'OpenFreeMap',
+                    world: p.satellite ? 'Esri + OpenFreeMap' : 'OpenFreeMap',
                     grid: 'Survey grid',
                   }[p.source],
                 ],
@@ -470,6 +470,12 @@ export function Report({
         <br />
         {s.date} · {localTime(s.minute)} · {offsetText(s.offset)} · {s.width} × {s.depth} m
       </p>
+      {p.satellite && (
+        <p>
+          Satellite imagery is view-only and excluded from this report. Building geometry from
+          OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors. Heights are estimates.
+        </p>
+      )}
       {image && (
         <figure>
           <img src={image} alt="Proposed three-dimensional model" />

@@ -4,37 +4,69 @@ import { catalogue, findCities, nearest } from './model/catalogue.ts'
 import { offsetOn, translate, resize, validZone, type Project } from './model/project.ts'
 import { numeric, round, validSite, zones, type Site, type Zone } from './model/site.ts'
 import { decodePhoto, loadWorld } from './world.ts'
+import { imagery, lookupAddress } from './atlas.ts'
+import { matchNotice, type Address, type Imagery } from './model/atlas.ts'
 
+type Layer = 'satellite' | 'world' | 'grid' | 'photo'
+const coordinatePair = /^\s*[-+]?\d+(\.\d+)?\s*,\s*[-+]?\d+(\.\d+)?\s*$/
 export function Location({ project: p, save }: { project: Project; save: (p: Project) => void }) {
   const [query, search] = useState('')
   const matches = useMemo(() => findCities(query), [query])
   const [lat, setLat] = useState(String(p.site.lat)),
     [lon, setLon] = useState(String(p.site.lon)),
     [place, setPlace] = useState(p.place)
-  const [zone, zoneId] = useState(p.site.zoneId ?? '')
-  const [offset, setOffset] = useState(String(p.site.offset))
+  const [zone, zoneId] = useState(p.site.zoneId ?? ''),
+    [offset, setOffset] = useState(String(p.site.offset))
   const [busy, wait] = useState(false),
     [error, fail] = useState('')
-  const [map, preview] = useState<Awaited<ReturnType<typeof loadWorld>>>()
-  const [kind, source] = useState<'world' | 'photo' | 'grid'>('world')
+  const [map, preview] = useState<Awaited<ReturnType<typeof loadWorld>> & { satellite?: Imagery }>()
+  const [kind, source] = useState<Layer>('satellite')
   const [width, setWidth] = useState('200'),
     [photo, file] = useState<File>()
-  const [keep, copy] = useState(false)
+  const [keep, copy] = useState(p.source === 'world')
   const controller = useRef<AbortController | null>(null)
-  useEffect(() => () => controller.current?.abort(), [])
+  const [remote, results] = useState<Address[]>()
+  const [looking, look] = useState(false)
+  const [notice, message] = useState('')
+  const [warning, warn] = useState('')
+  const [precision, describe] = useState('')
+  const geocoder = useRef<AbortController | null>(null)
+  const lastSearch = useRef(0)
+  useEffect(
+    () => () => {
+      geocoder.current?.abort()
+      controller.current?.abort()
+    },
+    [],
+  )
+  const mapped = kind === 'world' || kind === 'satellite'
+  const studyWidth = !keep && kind === 'satellite' ? 176 : p.site.width
+  const studyDepth = !keep && kind === 'satellite' ? 132 : p.site.depth
   const coords = { lat: numeric(lat), lon: numeric(lon) }
-  const valid =
-    Number.isFinite(coords.lat) &&
-    Number.isFinite(coords.lon) &&
-    Math.abs(coords.lat) <= 90 &&
-    Math.abs(coords.lon) <= 180
+  const valid = Math.abs(coords.lat) <= 90 && Math.abs(coords.lon) <= 180
   function reset() {
+    controller.current?.abort()
+    controller.current = null
+    wait(false)
+    warn('')
+    describe('')
     preview(undefined)
     fail('')
-    controller.current?.abort()
+  }
+  function clearSearch() {
+    geocoder.current?.abort()
+    geocoder.current = null
+    results(undefined)
+    message('')
+    look(false)
   }
   function setPoint(n: number, e: number, label = 'Custom site', timezone?: string) {
     reset()
+    clearSearch()
+    if (!Number.isFinite(n) || !Number.isFinite(e) || Math.abs(n) > 90 || Math.abs(e) > 180) {
+      fail('Coordinates are outside the valid range.')
+      return
+    }
     const tz = timezone ?? nearest(n, e, p.site.date).zoneId
     setLat(n.toFixed(6))
     setLon(e.toFixed(6))
@@ -43,32 +75,90 @@ export function Location({ project: p, save }: { project: Project; save: (p: Pro
     setOffset(String(offsetOn(p.site.date, tz) ?? 0))
     search('')
   }
-  async function load(n = coords.lat, e = coords.lon) {
-    if (!valid || Math.abs(n) > 85) {
+  async function find() {
+    const term = query.trim()
+    if (looking || !term) return
+    if (coordinatePair.test(term)) {
+      const [lat, lon] = term.split(',').map(Number)
+      setPoint(lat, lon)
+      return
+    }
+    if (term.length < 3) {
+      message('Enter at least three characters.')
+      return
+    }
+    if (Date.now() - lastSearch.current < 1100) {
+      message('Wait a moment before searching again.')
+      return
+    }
+    lastSearch.current = Date.now()
+    clearSearch()
+    look(true)
+    const c = new AbortController()
+    geocoder.current = c
+    const timer = setTimeout(() => c.abort(), 14000)
+    try {
+      const items = await lookupAddress(term, c.signal)
+      if (geocoder.current !== c) return
+      results(items)
+      if (!items.length)
+        message(
+          'No address match. Add a city and country, try a nearby landmark or enter coordinates.',
+        )
+    } catch {
+      if (geocoder.current === c)
+        message('Address search is unavailable. Retry or choose an offline city or coordinates.')
+    } finally {
+      clearTimeout(timer)
+      if (geocoder.current === c) look(false)
+    }
+  }
+  async function load(n = coords.lat, e = coords.lon, layer: Layer = kind) {
+    if (!Number.isFinite(n) || !Number.isFinite(e) || Math.abs(e) > 180 || Math.abs(n) > 85) {
       fail(
-        'Use coordinates between 85° south and 85° north for vector maps. Photo and grid studies accept the poles.',
+        'Online maps require latitude within ±85° and longitude within ±180°. The survey grid accepts the poles.',
       )
       return
     }
+    reset()
     wait(true)
-    fail('')
     const c = new AbortController()
     controller.current = c
-    const timer = setTimeout(() => c.abort(), 18000)
+    const timer = setTimeout(() => c.abort(), 25000)
     try {
-      const result = await loadWorld(n, e, c.signal)
-      if (!c.signal.aborted) preview(result)
-    } catch {
-      fail('Map unavailable. Check your connection or choose a local aerial image or survey grid.')
+      const [streets, photo] = await Promise.allSettled([
+        loadWorld(n, e, c.signal),
+        layer === 'satellite' ? imagery(n, e, c.signal) : Promise.resolve(undefined),
+      ])
+      if (controller.current !== c) return
+      if (streets.status === 'rejected') {
+        fail(
+          'Map unavailable. Building data could not load. Check the connection and retry, or select Survey grid.',
+        )
+        return
+      }
+      if (photo.status === 'rejected') {
+        warn(
+          'Satellite imagery is unavailable at this point. Showing streets instead. Retry Satellite or open the street view.',
+        )
+        source('world')
+      }
+      preview({
+        ...streets.value,
+        satellite: photo.status === 'fulfilled' ? photo.value : undefined,
+      })
     } finally {
       clearTimeout(timer)
-      wait(false)
+      if (controller.current === c) wait(false)
     }
   }
+  const display = map?.satellite ?? map?.surface
   async function apply() {
     const s: Site = {
       ...p.site,
       ...coords,
+      width: studyWidth,
+      depth: studyDepth,
       offset: numeric(offset),
       zoneId: zone || undefined,
       blocks: [],
@@ -108,7 +198,7 @@ export function Location({ project: p, save }: { project: Project; save: (p: Pro
         return
       }
     }
-    if (kind === 'world') {
+    if (mapped) {
       if (!map) {
         fail('Load the map first or choose the offline survey grid.')
         return
@@ -121,7 +211,8 @@ export function Location({ project: p, save }: { project: Project; save: (p: Pro
       title: keep ? p.title : place.split(',')[0].slice(0, 60) + ' study',
       site: s,
       place,
-      source: kind,
+      source: kind === 'satellite' ? 'world' : kind,
+      satellite: mapped ? map?.satellite : undefined,
       surface,
       proposal: keep ? p.proposal : [],
       baseline: keep ? p.baseline : [],
@@ -129,57 +220,227 @@ export function Location({ project: p, save }: { project: Project; save: (p: Pro
   }
   return (
     <div className="locationForm">
-      <div className="searchBox">
-        <Search />
-        <input
-          type="search"
-          placeholder="Search a city or paste latitude, longitude"
-          aria-label="Search cities or coordinates"
-          value={query}
-          onChange={(e) => search(e.target.value)}
-          maxLength={90}
-        />
-      </div>
+      <form
+        className="addressLine"
+        onSubmit={(e) => {
+          e.preventDefault()
+          void find()
+        }}
+      >
+        <div className="searchBox">
+          <Search />
+          <input
+            type="search"
+            placeholder="Address, landmark, city or coordinates"
+            aria-label="Search address, city or coordinates"
+            value={query}
+            onChange={(e) => {
+              clearSearch()
+              search(e.target.value)
+            }}
+            maxLength={180}
+          />
+        </div>
+        <button className="primary" disabled={looking || !query.trim()} type="submit">
+          {looking ? 'Searching…' : 'Search'}
+        </button>
+      </form>
+      <small>Search sends your query to Photon (OpenStreetMap). Typing stays on this device.</small>
       {!query && (
         <div className="quickCities">
-          {['Bengaluru', 'London', 'Sydney'].map((n) => (
-            <button
-              key={n}
-              onClick={() => {
-                const c = catalogue.find((v) => v.name === n)!
-                setPoint(c.lat, c.lon, c.name + ', ' + c.country, c.zoneId)
-              }}
-            >
-              {n}
+          {[
+            'Mahatma Gandhi Road, Bengaluru',
+            'Gateway of India, Mumbai',
+            'Connaught Place, New Delhi',
+          ].map((n) => (
+            <button key={n} onClick={() => search(n + ', India')}>
+              {n.split(',')[0]}
             </button>
           ))}
         </div>
       )}
-      {query && (
+      {notice && (
+        <p role="status" className="lookupNote">
+          {notice}
+        </p>
+      )}
+      {!!remote?.length && (
+        <>
+          <p className="resultHint">
+            Select a match to load imagery from Esri and buildings from OpenFreeMap.
+          </p>
+          <div className="matches addressHits" aria-label="Address matches">
+            {remote.map((a, i) => (
+              <button
+                key={i}
+                onClick={() => {
+                  setPoint(a.lat, a.lon, a.label)
+                  copy(false)
+                  source('satellite')
+                  void load(a.lat, a.lon, 'satellite')
+                  describe(matchNotice(a, query))
+                }}
+              >
+                <MapPin />
+                <span>
+                  <strong>{a.name}</strong>
+                  {a.type && <em>{a.streetOnly ? 'Street match' : a.type}</em>}
+                  <small>
+                    {a.detail} · {a.lat.toFixed(5)}, {a.lon.toFixed(5)}
+                  </small>
+                </span>
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+      {query && !remote?.length && !looking && (
         <div className="matches">
-          {/^\s*[-+]?\d+(\.\d+)?\s*,\s*[-+]?\d+(\.\d+)?\s*$/.test(query) ? (
+          {coordinatePair.test(query) ? (
             <button
               onClick={() => setPoint(Number(query.split(',')[0]), Number(query.split(',')[1]))}
             >
               Use {query}
             </button>
-          ) : matches.length ? (
+          ) : (
             matches.map((c, i) => (
               <button
                 key={i}
-                onClick={() => setPoint(c.lat, c.lon, c.name + ', ' + c.country, c.zoneId)}
+                onClick={() => {
+                  setPoint(c.lat, c.lon, c.name + ', ' + c.country, c.zoneId)
+                  copy(false)
+                }}
               >
                 <MapPin />
                 {c.name} · {c.country}
-                <small>
-                  {c.lat.toFixed(3)}, {c.lon.toFixed(3)}
-                </small>
+                <small>Offline city</small>
               </button>
             ))
-          ) : (
-            <p>No city found. Enter coordinates below.</p>
           )}
         </div>
+      )}
+      <div className="selectedPlace">
+        <MapPin />
+        <span>{place}</span>
+      </div>
+      <div className="choice">
+        {(
+          [
+            ['satellite', 'Satellite'],
+            ['world', 'Streets'],
+            ['photo', 'Local aerial'],
+            ['grid', 'Survey grid'],
+          ] as const
+        ).map(([key, name]) => (
+          <button
+            key={key}
+            aria-pressed={kind === key}
+            onClick={() => {
+              if (key !== kind) {
+                reset()
+                source(key)
+              }
+            }}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+      {mapped && (
+        <>
+          {!map && (
+            <button disabled={busy} className="secondary wide" onClick={() => load()}>
+              <Globe2 />
+              {busy
+                ? 'Loading neighbourhood…'
+                : kind === 'satellite'
+                  ? 'Load satellite + 3D'
+                  : 'Load map'}
+            </button>
+          )}
+          {precision && (
+            <p role="status" className="lookupNote">
+              {precision}
+            </p>
+          )}
+          {warning && (
+            <p className="lookupNote" role="status">
+              {warning}
+            </p>
+          )}
+          {error && (
+            <p className="error" role="alert">
+              {error}
+            </p>
+          )}
+          {map && display && (
+            <>
+              <button
+                disabled={busy}
+                className="locator atlasLocator"
+                title="Select a new study centre"
+                aria-label="Recenter map"
+                onClick={(e) => {
+                  if (e.detail === 0) return
+                  const box = e.currentTarget.getBoundingClientRect()
+                  const { lat, lon } = translate(
+                    coords.lat,
+                    coords.lon,
+                    ((e.clientX - box.left) / box.width - 0.5) * display.span,
+                    ((e.clientY - box.top) / box.height - 0.5) * display.depth,
+                  )
+                  setPoint(lat, lon, place, zone || undefined)
+                  void load(lat, lon)
+                }}
+              >
+                <img
+                  src={display.image}
+                  alt={
+                    map.satellite
+                      ? 'Satellite preview with study centre'
+                      : 'Street map with study centre'
+                  }
+                />
+                <span
+                  style={{
+                    width: (studyWidth / display.span) * 100 + '%',
+                    height: (studyDepth / display.depth) * 100 + '%',
+                  }}
+                />
+              </button>
+              <div className="mapResult" role="status">
+                <b>{map.blocks.length} mapped footprints</b> · {studyWidth} × {studyDepth} m · Click
+                to recenter
+              </div>
+              <small>
+                {map.satellite && <>Powered by Esri · {map.satellite.credit} · </>}OpenFreeMap · ©
+                OpenMapTiles · © OpenStreetMap contributors
+              </small>
+              {!map.blocks.length && (
+                <p className="lookupNote">
+                  No mapped buildings found. Only objects you add will cast shadows.
+                </p>
+              )}
+            </>
+          )}
+          <small className="networkNote">
+            Map requests reveal the nearby area to OpenFreeMap
+            {kind === 'satellite' ? ' and Esri' : ''}. Buildings follow mapped footprints with
+            estimated heights.{' '}
+            {kind === 'satellite' && (
+              <>
+                Satellite or aerial imagery is for on-screen viewing.{' '}
+                <a
+                  target="_blank"
+                  rel="noreferrer"
+                  href="https://www.esri.com/en-us/legal/terms/web-site-service"
+                >
+                  Esri terms
+                </a>
+              </>
+            )}
+          </small>
+        </>
       )}
       <small>
         Offline search · {catalogue.length.toLocaleString('en-US')} places · WGS84 coordinates
@@ -234,109 +495,48 @@ export function Location({ project: p, save }: { project: Project; save: (p: Pro
         </label>
       </div>
       <small>{zone || 'Manual offset'} · Verify the local time zone before analysis.</small>
-      <div className="choice">
-        {(
-          [
-            ['world', 'World map'],
-            ['photo', 'Local aerial'],
-            ['grid', 'Survey grid'],
-          ] as const
-        ).map(([key, name]) => (
-          <button
-            key={key}
-            aria-pressed={kind === key}
-            onClick={() => {
-              source(key)
-              fail('')
-            }}
-          >
-            {name}
-          </button>
+      {!mapped &&
+        (kind === 'photo' ? (
+          <>
+            <p>
+              Use a north-up orthophoto you have permission to use. Its centre will align with the
+              coordinates. Measure the full image width on the ground.
+            </p>
+            <label className="upload">
+              <ImagePlus />
+              Choose aerial image
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                onChange={(e) => file(e.target.files?.[0])}
+              />
+            </label>
+            <label>
+              Image width (m)
+              <input value={width} onChange={(e) => setWidth(e.target.value)} />
+            </label>
+          </>
+        ) : (
+          <p>
+            Start with a georeferenced, metre-scaled grid. Solar calculations and editing work fully
+            offline at all valid coordinates.
+          </p>
         ))}
-      </div>
-      {kind === 'world' ? (
-        <>
-          <p>
-            Load real streets and 3D building footprints where mapped. Only nearby tile requests go
-            to OpenFreeMap. Drawings stay local.
-          </p>
-          {!map ? (
-            <button disabled={busy} className="secondary wide" onClick={() => load()}>
-              <Globe2 />
-              {busy ? 'Loading neighbourhood…' : 'Load map'}
-            </button>
-          ) : (
-            <>
-              <button
-                disabled={busy}
-                className="locator"
-                title="Select a new study centre"
-                aria-label="Recenter map"
-                onClick={(e) => {
-                  const box = e.currentTarget.getBoundingClientRect()
-                  const { lat, lon } = translate(
-                    coords.lat,
-                    coords.lon,
-                    ((e.clientX - box.left) / box.width - 0.5) * map.surface.span,
-                    ((e.clientY - box.top) / box.height - 0.5) * map.surface.span,
-                  )
-                  if (e.detail === 0) return
-                  setPoint(lat, lon, place, zone || undefined)
-                  void load(lat, lon)
-                }}
-              >
-                <img src={map.surface.image} alt="Street map with study centre" />
-                <span
-                  style={{
-                    width: (p.site.width / map.surface.span) * 100 + '%',
-                    height: (p.site.depth / map.surface.span) * 100 + '%',
-                  }}
-                />
-              </button>
-              <small>
-                Click to recenter · {map.blocks.length} nearby masses · OpenFreeMap · © OpenMapTiles
-                · © OpenStreetMap contributors
-              </small>
-            </>
-          )}
-        </>
-      ) : kind === 'photo' ? (
-        <>
-          <p>
-            Use a north-up orthophoto you have permission to use. Its centre will align with the
-            coordinates. Measure the full image width on the ground.
-          </p>
-          <label className="upload">
-            <ImagePlus />
-            Choose aerial image
-            <input
-              type="file"
-              accept="image/png,image/jpeg,image/webp"
-              onChange={(e) => file(e.target.files?.[0])}
-            />
-          </label>
-          <label>
-            Image width (m)
-            <input value={width} onChange={(e) => setWidth(e.target.value)} />
-          </label>
-        </>
-      ) : (
-        <p>
-          Start with a georeferenced, metre-scaled grid. Solar calculations and editing work fully
-          offline at all valid coordinates.
-        </p>
-      )}
       <label className="check">
         <input type="checkbox" checked={keep} onChange={(e) => copy(e.target.checked)} />
         Copy current zones and planning objects
       </label>
       <small>Opening a site replaces the current workspace. Save any changes first.</small>
-      {error && (
+      {!mapped && error && (
         <p className="error" role="alert">
           {error}
         </p>
       )}
-      <button className="primary wide gap" disabled={busy} onClick={apply}>
+      <button
+        className="primary wide gap"
+        disabled={busy || looking || (mapped && !!query.trim())}
+        onClick={apply}
+      >
         Open site
         <ArrowRight />
       </button>

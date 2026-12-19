@@ -1,8 +1,18 @@
-# ShadeWise 2
+# ShadeWise Atlas
 
 **How much more of a public space will be shaded when people actually use it?** Compare design alternatives on a map, measure a priority area and take the results into a planning meeting.
 
 ![Three-dimensional Boston plaza study and side-by-side shade figures](docs/images/planner.png)
+
+## Search an address and watch the shadows move
+
+1. Open **release/ShadeWise.html** in a WebGL 2 browser. The bundled Boston site works offline. Connect to the internet for a new address.
+2. Choose **Search address** in the header (magnifying glass on a phone). Type a street, postcode, locality and country, or choose an Indian example. Press **Search**. Offline city matches appear while typing.
+3. Choose an online result. Check the preview and the time zone. A street match might be far from your building. Click the preview to move its centre, or enter exact coordinates, select **Use nearest city** and then **Load satellite + 3D**.
+4. Choose **Open site**. Drag to pan and Shift-drag to orbit. Use the slider or **Play day**. Under **Map layers**, switch off **Satellite imagery** to see streets or switch off **Building context** to isolate your design. The activity zones are editable examples.
+5. A project saves local street data, footprints and proposed objects. Online imagery is excluded from JSON, browser revisions and exported reports. To restore it, open **Search address** on the saved site, keep the copy checkbox selected, then choose **Load satellite + 3D** and **Open site**.
+
+The image is a satellite or aerial mosaic. Photographed shadows stay fixed. The moving shadows come from estimated 3D geometry. Building shapes follow mapped outlines. Heights may be estimates and facades are schematic. No photo upload, API key or sign-in is needed. Worldwide search does not guarantee rooftop matches or coverage at every address. Online maps cover centres between 85° S and 85° N. Review [provider terms and privacy](docs/DATA.md) before sharing, public launch or commercial use.
 
 ## Start with the Boston study
 
@@ -24,7 +34,8 @@ The **Guided study** control restores this example. The project name opens works
 
 | Layer          | What you get                                                                                                       | Data boundary                                                                 |
 | -------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
-| World map      | Nearby real streets, land use and available 3D building context from OpenStreetMap. Click the preview to recenter. | Load map or recenter contacts OpenFreeMap with tile indices. Coverage varies. |
+| Satellite      | A 410 m imagery window with a 176 × 132 m default study and available mapped buildings.                            | Esri imagery and OpenFreeMap footprints on explicit load.                     |
+| Streets        | Nearby real streets, land use and available 3D building context from OpenStreetMap. Click the preview to recenter. | Load map or recenter contacts OpenFreeMap with tile indices. Coverage varies. |
 | Local aerial   | A permitted, north-up JPEG, PNG or WebP centred on your coordinates. Enter the image's full ground width.          | Processed on the device. Images are included in saved projects.               |
 | Survey grid    | Offline geometry and solar analysis at any legal latitude and longitude, including the poles.                      | No imagery requests.                                                          |
 | Boston example | A bundled 2025 MassGIS aerial, simplified context and an illustrative intervention.                                | Available offline at startup.                                                 |
@@ -55,23 +66,26 @@ npm.cmd run test:browser
 
 On macOS or Linux use `npm` and `npx` without `.cmd`, and `export PLAYWRIGHT_BROWSERS_PATH="$PWD/.local/browsers"`. The Linux browser dependencies are listed in the [workflow](.github/workflows/checks.yml). Browser tests require port 4173 and WebGL 2. A software browser renderer is sufficient. If hardware acceleration is unavailable the app provides a simplified overhead fallback without orbit or the heatmap.
 
-| Command                            | Result                                                                                                         |
-| ---------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `npm run format`                   | Apply Prettier to code and documentation                                                                       |
-| `npm run check`                    | Check formatting, lint with zero warnings allowed, run strict TypeScript, unit tests and build                 |
-| `npm test`                         | Run pure model, project and geographic tests                                                                   |
-| `npm run build`                    | Create a hosted build in dist and a standalone release/ShadeWise.html                                          |
-| `npm run test:browser`             | Exercise the production planner, offline file, data exchange, print view, assistive rules and responsive sizes |
-| `npm run preview`                  | Serve dist locally on loopback                                                                                 |
-| `node scripts/screenshots.mjs`     | Reproduce the bundled demo screenshots after building                                                          |
-| `npm audit --audit-level=moderate` | Query known npm advisories                                                                                     |
+| Command                            | Result                                                                                                                |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `npm run format`                   | Apply Prettier to code and documentation                                                                              |
+| `npm run check`                    | Check formatting, lint with zero warnings allowed, run strict TypeScript, unit tests and build                        |
+| `npm test`                         | Run pure model, project and geographic tests                                                                          |
+| `npm run build`                    | Create a hosted build in dist and a standalone release/ShadeWise.html                                                 |
+| `npm run test:india`               | Opt-in, low-volume live checks on three public Indian locations using the built HTML. Requires Chromium and internet. |
+| `npm run test:browser`             | Exercise the production planner, offline file, data exchange, print view, assistive rules and responsive sizes        |
+| `npm run preview`                  | Serve dist locally on loopback                                                                                        |
+| `node scripts/screenshots.mjs`     | Reproduce the bundled demo screenshots after building                                                                 |
+| `npm audit --audit-level=moderate` | Query known npm advisories                                                                                            |
 
 The offline file intentionally bundles the photo, city catalogue, Three.js and fonts. Expect a larger build than a network-only web viewer. Use the standalone HTML when opening from disk. Serve dist over HTTP or HTTPS.
 
 ## Model and architecture
 
+- [Atlas services](src/atlas.ts) and [map calculations](src/model/atlas.ts) validate geocoding responses, wrap tile columns at the date line and crop a map window in Web Mercator. A fixed list of providers is used. The imagery layer can be toggled without a network request.
+
 - [Solar position](src/model/solar.ts) uses a NOAA fractional-year approximation, UTC year rollover, longitude, declination and the equation of time. Elevation and clockwise azimuth are calculated at the selected minute. Ten-minute bands approximate the timeline. Polar day and night are supported. Named city offsets are evaluated at 12:00 UTC for the chosen date. A single study day uses one offset and cannot represent a clock transition within the day.
-- [Geometry](src/model/geometry.ts) and [site rules](src/model/site.ts) use metres east and south from the northwest corner. Projection length is height divided by the tangent of elevation. A solid building includes its footprint and walls. Context shadows use a convex envelope, which can overstate shade at courtyards and recesses. Trees use an opaque crown disc at 75% of their height. The canopy calculation uses a thin horizontal roof.
+- [Geometry](src/model/geometry.ts) and [site rules](src/model/site.ts) use metres east and south from the northwest corner. Projection length is height divided by the tangent of elevation. A solid building includes its footprint and walls. For concave footprints the model combines the ground outline with projected wall faces. Interior courtyard holes are omitted. Trees use an opaque crown disc at 75% of their height. The canopy calculation uses a thin horizontal roof.
 - [Geographic context](src/world.ts) decodes up to four provider tiles on demand. [Three.js rendering](src/scene.ts) and [map interactions](src/Map.tsx) share an orthographic camera. The detailed appearance of walls, leaves and fabric is illustrative. Source photos can contain captured shadows that do not move. Only computed geometry contributes to the figures.
 - [Project calculations](src/model/project.ts) sample a union of shadow polygons once per cell. Instantaneous coverage uses a 384 × 240 grid, with 96 × 64 per zone. At least half means mostly shaded. The chart uses 144 × 96 and the heatmap 180 × 128. Night samples are blank in the CSV and excluded from the 09–17 average. The profile marker follows the nearest half hour. Ground under buildings counts towards coverage.
 - [Placement](src/model/placement.ts) checks a 9 × 7 lattice plus zone centres. It excludes overlapping object and mapped building bounds, calculates new shade after overlaps and scores the mean percentage-point increase equally across zones and selected daylight times. First tie wins. Roads, underground utilities, pedestrian safety and structural constraints are outside the model.
@@ -81,7 +95,7 @@ Limits include 64 objects per plan, eight zones, site width 16–300 m, depth 12
 
 ## Security and privacy
 
-Startup is local. No automatic geolocation, analytics, cookies, paid APIs, secrets or project upload are required. Static hosting still receives ordinary page and asset requests. The production connection policy permits the optional OpenFreeMap origin. Coordinates, site photos, saved designs and downloads may be sensitive. Keep them off public repositories. Users can delete saved revisions. A shared browser profile provides no account isolation.
+Startup is local. No automatic geolocation, analytics, cookies, paid APIs, secrets or project upload are required. Static hosting still receives ordinary page and asset requests. The production connection policy allows Photon for submitted search text, OpenFreeMap for nearby vector tiles, and Esri for imagery tiles and credit metadata. The providers receive your network address. No search is sent while typing. Avoid sensitive addresses. Coordinates, site photos, saved designs and downloads may be sensitive. Keep them off public repositories. Users can delete saved revisions. A shared browser profile provides no account isolation.
 
 Imported projects are bounded by file size, schema, counts, geometry, image data URI formats and numeric ranges. Input text renders through React. The hosted build uses a restrictive meta content security policy. The standalone file authorises its own scripts and styles by hash. The build generates licence notices and dist/_headers for compatible hosts. GitHub Pages cannot apply custom response headers from that file. Use a configurable host to enforce response-only policies such as frame restrictions.
 

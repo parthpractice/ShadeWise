@@ -2007,3 +2007,212 @@ td:first-child {
     padding-inline: 17px;
   }
 }
+
+/* Atlas search and data provenance */
+.findAddress {
+  background: #273941;
+  color: white;
+  border: 1px solid #ffffff38;
+  gap: 8px;
+  margin-right: 8px;
+}
+.nav .findAddress svg {
+  color: var(--gold);
+  width: 16px;
+}
+.place span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.projectName {
+  max-width: 25vw;
+}
+.nav {
+  flex-shrink: 0;
+}
+dialog:has(.locationForm) {
+  max-width: min(560px, 95vw);
+}
+.addressLine {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.addressLine .searchBox {
+  margin: 0;
+  min-width: 0;
+}
+.addressLine .primary {
+  min-height: 42px;
+  padding: 9px 16px;
+}
+.quickCities {
+  flex-wrap: wrap;
+}
+.selectedPlace {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #eaf4f1;
+  color: #145951;
+  padding: 9px 12px;
+  border-radius: 7px;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.selectedPlace svg {
+  flex-shrink: 0;
+}
+.locationForm .matches {
+  margin-top: 9px;
+}
+.locationForm p.resultHint,
+.locationForm p.lookupNote {
+  font-size: 12px;
+  margin: 10px 0 6px;
+}
+.locationForm p.lookupNote {
+  padding: 9px 11px;
+  background: #fff2d7;
+  color: #714610;
+  border-radius: 6px;
+}
+.addressHits {
+  max-height: 226px;
+}
+.addressHits button {
+  gap: 9px;
+  padding: 10px;
+  line-height: 1.4;
+  width: 100%;
+}
+.addressHits button svg {
+  color: var(--green);
+  flex-shrink: 0;
+}
+.addressHits button:hover {
+  background: #f2f7f6;
+}
+.addressHits span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.addressHits strong {
+  font-size: 13px;
+}
+.addressHits em {
+  margin-left: 8px;
+  font-size: 11px;
+  color: #51656c;
+  font-style: normal;
+}
+.addressHits small {
+  white-space: normal;
+  display: block;
+  margin-top: 4px;
+  font-size: 11.5px;
+}
+.atlasLocator {
+  width: min(100%, 300px);
+  border: 1px solid #526661;
+}
+.atlasLocator span {
+  border-color: #ffcd5a;
+  background: #ffc45118;
+  box-shadow:
+    0 0 0 1px #0007,
+    0 0 0 250px #09121930;
+}
+.atlasLocator:after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: #ffbd41;
+  border: 2px solid white;
+  border-radius: 100%;
+  box-shadow: 0 0 4px #111;
+  transform: translate(-50%, -50%);
+}
+.networkNote {
+  display: block;
+  line-height: 1.45;
+  margin: 10px 0;
+}
+.networkNote a {
+  color: #145951;
+}
+.mapResult {
+  font-size: 12px;
+  text-align: center;
+  margin: 7px auto;
+}
+.locationForm .primary.gap {
+  position: sticky;
+  bottom: 6px;
+  z-index: 3;
+  box-shadow: 0 0 0 5px white;
+}
+.atlasFoot small {
+  max-width: 75%;
+  line-height: 1.3;
+  text-align: right;
+  white-space: normal;
+}
+@media (max-width: 1100px) {
+  .findAddress span {
+    display: none;
+  }
+  .projectName {
+    max-width: 20vw;
+  }
+  .findAddress {
+    width: 35px;
+    padding: 7px;
+    margin-right: 1px;
+  }
+}
+@media (max-width: 760px) {
+  .atlasFoot small {
+    max-width: 68%;
+    font-size: 8.5px;
+  }
+  .projectName {
+    max-width: 24vw;
+  }
+  .mapFoot.atlasFoot {
+    gap: 7px;
+  }
+  .quickCities button {
+    padding-inline: 6px;
+    font-size: 11px;
+  }
+  .addressLine .primary {
+    padding: 7px 10px;
+  }
+  .locationForm .choice {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .appHeader .nav {
+    gap: 2px;
+  }
+}
+@media (max-width: 420px) {
+  .appHeader .nav .findAddress {
+    width: 31px;
+  }
+  .appHeader .projectName {
+    max-width: 23vw;
+  }
+  .addressLine input[type='search'] {
+    font-size: 12px;
+  }
+}

@@ -70,8 +70,8 @@ export function shadow(a: Item, sun: Sun, s: Site): Polygon {
   return clip(a.kind === 'building' ? hull([...base, ...roof]) : roof, s)
 }
 
-/** Sample the union at cell centres. Each convex polygon contributes a single
- * interval per row. Overlapping intervals set the same cells only once. */
+/** Sample the union at cell centres. Pair sorted scan-line intersections so
+ * re-entrant corners keep their gaps. Multiple surfaces set each cell only once. */
 export function coverage(
   polys: Polygon[],
   r: Rect,
@@ -82,24 +82,41 @@ export function coverage(
   const left = r.x - r.w / 2,
     top = r.y - r.d / 2
   const row = new Uint8Array(cols)
+  const bands = polys
+    .filter((poly) => poly.length >= 3)
+    .map((poly) => {
+      let low = Infinity,
+        high = -Infinity
+      for (const p of poly) {
+        low = Math.min(low, p.y)
+        high = Math.max(high, p.y)
+      }
+      return { poly, low, high }
+    })
+  const crossings: number[] = []
+  const cell = (x: number) => Math.max(0, Math.ceil(((x - left) * cols) / r.w - 0.5))
   let count = 0
   for (let j = 0; j < rows; j++) {
     const y = top + ((j + 0.5) * r.d) / rows
     row.fill(0)
-    for (const poly of polys) {
-      let lo = Infinity,
-        hi = -Infinity
+    for (const { poly, low, high } of bands) {
+      if (y < low || y >= high) continue
+      crossings.length = 0
       for (let i = 0; i < poly.length; i++) {
         const a = poly[i],
           b = poly[(i + 1) % poly.length]
         if (a.y > y === b.y > y) continue
         const x = a.x + ((y - a.y) * (b.x - a.x)) / (b.y - a.y)
-        lo = Math.min(lo, x)
-        hi = Math.max(hi, x)
+        crossings.push(x)
       }
-      if (hi <= left || lo >= left + r.w || hi <= lo) continue
-      const cell = (x: number) => Math.max(0, Math.ceil(((x - left) * cols) / r.w - 0.5))
-      row.fill(1, cell(lo), cell(hi))
+      if (crossings.length === 2) {
+        const [a, b] = crossings
+        row.fill(1, cell(Math.min(a, b)), cell(Math.max(a, b)))
+      } else {
+        crossings.sort((a, b) => a - b)
+        for (let i = 1; i < crossings.length; i += 2)
+          row.fill(1, cell(crossings[i - 1]), cell(crossings[i]))
+      }
     }
     for (let i = 0; i < cols; i++) {
       count += row[i]
@@ -108,8 +125,9 @@ export function coverage(
   }
   return count / (cols * rows)
 }
-/** Geographic footprints are relative to the site centre. A convex envelope
- * conservatively estimates shade from concave masses, omitting courtyard holes. */
+/** Geographic footprints are relative to the site centre. The footprint plus the
+ * sweep of each exterior-facing edge covers an extruded solid's ground shadow.
+ * Keep recesses of irregular buildings. Interior courtyard rings are unavailable. */
 export function contextShadows(s: Site, sun: Sun): Polygon[] {
   if (!sun.light) return []
   const out: Polygon[] = []
@@ -124,8 +142,28 @@ export function contextShadows(s: Site, sun: Sun): Polygon[] {
       p.every((a) => Math.min(a.y, a.y + v.y) > s.depth)
     )
       continue
-    const poly = clip(hull([...p, ...p.map((a) => ({ x: a.x + v.x, y: a.y + v.y }))]), s)
-    if (poly.length >= 3) out.push(poly)
+    const roof = p.map((a) => ({ x: a.x + v.x, y: a.y + v.y }))
+    function add(face: Polygon) {
+      const poly = clip(face, s)
+      if (poly.length >= 3) out.push(poly)
+    }
+    if (hull(p).length === p.length) {
+      add(hull([...p, ...roof]))
+      continue
+    }
+    add(p)
+    let area = 0
+    for (let i = 0; i < p.length; i++) {
+      const a = p[i],
+        b = p[(i + 1) % p.length]
+      area += a.x * b.y - b.x * a.y
+    }
+    for (let i = 0; i < p.length; i++) {
+      const j = (i + 1) % p.length,
+        a = p[i],
+        b = p[j]
+      if (((b.x - a.x) * v.y - (b.y - a.y) * v.x) * area < 0) add([a, b, roof[j], roof[i]])
+    }
   }
   return out
 }

@@ -12,3 +12,7 @@
 | Automate   | Run checks for pushes and pull requests. Permit Pages deployment only from the main branch after checks.     |
 
 The second iteration adds a georeferenced 3D workspace, local revisions, an image importer and GIS export. Hosted accounts, collaboration and weather modelling remain outside this local edition. Record progress in DEVELOPMENT.md and evidence in EVIDENCE.md.
+
+## Atlas extension
+
+Understand and plan around the missing address workflow. Build an explicit geocoder, imagery and mapped geometry overlay. Test Indian locations and precision, date-line, polar and outage cases. Review provider terms and prevent image retention. Document the mapping limits and ship a second, independent build. Keep automated fixtures deterministic and run public-service checks only on request.

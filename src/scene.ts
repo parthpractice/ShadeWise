@@ -3,7 +3,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import photo from './data/boston.jpg?inline'
 import { groundWidth, type Project } from './model/project.ts'
 import type { Block, Item, Site } from './model/site.ts'
-import type { Polygon } from './model/geometry.ts'
+import { contextShadows, type Polygon } from './model/geometry.ts'
 import type { Sun } from './model/solar.ts'
 
 export type View = { yaw: number; tilt: number; zoom: number; x: number; y: number }
@@ -34,9 +34,11 @@ export function fromScreen(f: Frame, x: number, y: number) {
 export const groundFor = (p: Project) =>
   p.source === 'boston'
     ? { image: photo, span: groundWidth, depth: groundWidth, x: 25.15, y: -15.89 }
-    : p.surface
-      ? { ...p.surface, x: 0, y: 0 }
-      : undefined
+    : p.satellite
+      ? { ...p.satellite, x: 0, y: 0 }
+      : p.surface
+        ? { ...p.surface, x: 0, y: 0 }
+        : undefined
 
 function texture(canvas: HTMLCanvasElement) {
   const t = new T.CanvasTexture(canvas)
@@ -77,7 +79,12 @@ function baseMesh(map: T.Texture | undefined, span: number, depth: number, x: nu
   mesh.position.set(x, -0.065, y)
   return mesh
 }
-function massing(blocks: Block[], aerial: T.Texture | undefined, plan: boolean) {
+function massing(
+  blocks: Block[],
+  aerial: T.Texture | undefined,
+  plan: boolean,
+  satellite?: Project['satellite'],
+) {
   const result = new T.Group()
   const wallPositions: number[] = [],
     wallUV: number[] = [],
@@ -117,7 +124,8 @@ function massing(blocks: Block[], aerial: T.Texture | undefined, plan: boolean) 
       for (const j of tri) {
         const p = pts[j]
         roofs.push(p.x, h, p.y)
-        uv.push((p.x - 25.15) / groundWidth + 0.5, 0.5 - (p.y + 15.89) / groundWidth)
+        if (satellite) uv.push(0.5 + p.x / satellite.span, 0.5 - p.y / satellite.depth)
+        else uv.push((p.x - 25.15) / groundWidth + 0.5, 0.5 - (p.y + 15.89) / groundWidth)
       }
   }
   const geometry = (pos: number[], tex: number[]) => {
@@ -131,7 +139,11 @@ function massing(blocks: Block[], aerial: T.Texture | undefined, plan: boolean) 
     result.add(
       new T.Mesh(
         geometry(wallPositions, wallUV),
-        new T.MeshLambertMaterial({ map: facade(), side: T.DoubleSide, color: 0xe1e1de }),
+        new T.MeshLambertMaterial({
+          map: satellite ? null : facade(),
+          side: T.DoubleSide,
+          color: satellite ? 0xb6bab9 : 0xe1e1de,
+        }),
       ),
     )
   if (roofs.length)
@@ -341,8 +353,9 @@ export class Viewport {
       this.context.add(
         massing(
           this.project.site.blocks ?? [],
-          this.project.source === 'boston' ? this.map : undefined,
+          this.project.source === 'boston' || this.project.satellite ? this.map : undefined,
           this.plan,
+          this.project.satellite,
         ),
       )
   }
@@ -354,11 +367,16 @@ export class Viewport {
     preview: Item | undefined,
     flat: boolean,
     contextOn: boolean,
+    shadeEnabled: boolean,
     heat?: { w: number; h: number; cells: Uint8Array; samples: number },
   ) {
     const s = p.site,
       prev = this.project
-    const reset = !prev || p.source !== prev.source || p.surface !== prev.surface
+    const reset =
+      !prev ||
+      p.source !== prev.source ||
+      p.surface !== prev.surface ||
+      p.satellite !== prev.satellite
     this.project = p
     if (reset) {
       disposeGroup(this.ground)
@@ -425,16 +443,24 @@ export class Viewport {
       }
       entry.node.position.set(a.x - s.width / 2, 0, a.y - s.depth / 2)
     }
-    this.shade.children[0].scale.set(s.width, s.depth, 1)
+    // Extend visual shadows into the neighbourhood. Numerical coverage remains clipped to the site.
+    const span = p.satellite && !heat ? p.satellite.span : 0
+    const width = span || s.width,
+      depth = span || s.depth
+    this.shade.children[0].scale.set(width, depth, 1)
     const ctx = this.shadePaint.getContext('2d')!
     ctx.clearRect(0, 0, 1024, 1024)
     ctx.fillStyle = '#09243a'
-    for (const poly of shapes) {
+    const paint = (poly: Polygon, dx: number, dy: number) => {
       ctx.beginPath()
-      for (const pt of poly) ctx.lineTo((pt.x / s.width) * 1024, (pt.y / s.depth) * 1024)
+      for (const pt of poly) ctx.lineTo(((pt.x + dx) / width) * 1024, ((pt.y + dy) / depth) * 1024)
       ctx.closePath()
       ctx.fill()
     }
+    if (span && contextOn && shadeEnabled && sun.light) {
+      for (const poly of contextShadows({ ...s, width, depth }, sun)) paint(poly, 0, 0)
+    }
+    for (const poly of shapes) paint(poly, (width - s.width) / 2, (depth - s.depth) / 2)
     if (heat && heat.samples) {
       const palette = ['#f1a449', '#f5df9d', '#8dd9be', '#218c86', '#123854']
       const small = document.createElement('canvas')

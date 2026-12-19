@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, Download, FileJson, FolderOpen, Save, Trash2 } from 'lucide-react'
-import { parseProject, type Project } from './model/project.ts'
+import { serializeProject, parseProject, type Project } from './model/project.ts'
 
 export function download(name: string, text: string, type: string) {
   const link = document.createElement('a')
@@ -60,7 +60,7 @@ export function Files({
   async function save() {
     try {
       await library('readwrite', (s) =>
-        s.add({ stamp: new Date().toISOString(), title: p.title, content: JSON.stringify(p) }),
+        s.add({ stamp: new Date().toISOString(), title: p.title, content: serializeProject(p) }),
       )
       await refresh()
       say('Saved on this device.')
@@ -87,7 +87,8 @@ export function Files({
     <div className="files">
       <p>
         Save a revision in this browser, or transfer a project file between devices. Files can
-        include coordinates, map context and images. Opening replaces the workspace.
+        include coordinates, street maps, building geometry and local photos. Satellite imagery is
+        view-only. Reopen the address menu to reload imagery. Opening replaces the workspace.
       </p>
       <button className="primary wide" onClick={save}>
         <Save />
@@ -97,7 +98,7 @@ export function Files({
         <button
           className="secondary"
           onClick={() => {
-            download('ShadeWise-project.json', JSON.stringify(p), 'application/json')
+            download('ShadeWise-project.json', serializeProject(p), 'application/json')
             say('Project download requested.')
           }}
         >

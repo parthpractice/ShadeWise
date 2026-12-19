@@ -40,7 +40,7 @@ const notices = packages
   )
   .join('\n\n')
 const restriction =
-  "default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src https://tiles.openfreemap.org; img-src data: blob:; font-src 'self' data:; "
+  "default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src https://tiles.openfreemap.org https://photon.komoot.io https://server.arcgisonline.com https://static.arcgis.com; img-src data: blob:; font-src 'self' data:; "
 const hosted = restriction + "script-src 'self'; style-src 'self'"
 function withPolicy(source, policy) {
   return source.replace(

@@ -177,23 +177,26 @@ export function Help() {
       <p>
         NOAA’s approximate solar method uses the selected date and one UTC offset per study day. For
         coordinates, check the nearby city’s time zone. A day with a clock change needs special
-        care. Buildings include their footprint. Mapped walls use a convex envelope. Trees use an
-        opaque crown at 75% height and canopies use a thin roof. No terrain, weather, foliage
-        transmission or reflected radiation is modelled.
+        care. Buildings include their footprint. Mapped shadows follow the outer building outline.
+        Inner courtyards may be missed. Trees use an opaque crown at 75% height and canopies use a
+        thin roof. No terrain, weather, foliage transmission or reflected radiation is modelled.
       </p>
       <h3>Placement and privacy</h3>
       <p>
         We compare a 6 × 4 m canopy at a 9 × 7 grid and zone centres. Choose one time or the 09–17
         daylight average. We skip object bounds and select the first highest mean zone gain. You may
-        find better positions elsewhere. Only Load map contacts OpenFreeMap, revealing nearby map
-        tile indices and your network address. No drawing is uploaded. Local files, saved revisions
-        and exports can include sensitive coordinates. Save before reloading.
+        find better positions elsewhere. Submitting a search sends the query to Photon. Opening a
+        result or loading a map reveals nearby tile indices to OpenFreeMap and, for satellite views,
+        Esri. These providers receive your network address. No drawing is uploaded. Local files,
+        saved revisions and exports can include sensitive coordinates. Save before reloading.
       </p>
       <h3>Sources</h3>
       <p>
         Aerial imagery from the Bureau of Geographic Information (MassGIS), Commonwealth of
         Massachusetts, Executive Office of Technology and Security Services, 2025. Place index from
         GeoNames under CC BY 4.0. OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors, ODbL.
+        Address search by Photon. Satellite and aerial mosaic imagery from Esri World Imagery and
+        contributors. Photographed shadows stay fixed. Only the simulated layer changes with time.
         Details and licences in the project documentation.
       </p>
     </div>

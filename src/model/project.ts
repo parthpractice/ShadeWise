@@ -15,7 +15,12 @@ import { inRange, sunAt } from './solar.ts'
 import { contextShadows, coverage, shadow, corners } from './geometry.ts'
 
 export type Surface = { image: string; span: number; depth: number }
+/** Imagery is session-only. Project files retain the alternative street layer and footprints. */
+export function serializeProject(project: Project) {
+  return JSON.stringify({ ...project, satellite: undefined })
+}
 export type Project = {
+  satellite?: import('./atlas.ts').Imagery
   version: 2
   context?: boolean
   title: string
@@ -207,6 +212,7 @@ export function parseProject(text: string): Project {
     const s = p.site
     if (
       p.version !== 2 ||
+      p.satellite !== undefined ||
       (p.context !== undefined && typeof p.context !== 'boolean') ||
       !validSite(s) ||
       typeof s.date !== 'string' ||

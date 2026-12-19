@@ -66,7 +66,7 @@ const modes = [
 ] as const
 const coords = (p: Point) => p.x + ',' + p.y
 export function SiteMap({
-  project: p,
+  project: original,
   items,
   shapes,
   sun,
@@ -83,6 +83,14 @@ export function SiteMap({
   contextOn,
   setContext,
 }: Props) {
+  const [streets, displayStreets] = useState<Project['satellite']>()
+  const p = useMemo(
+    () =>
+      original.satellite && streets === original.satellite
+        ? { ...original, satellite: undefined }
+        : original,
+    [original, streets],
+  )
   const container = useRef<HTMLDivElement>(null)
   const engine = useRef<Viewport | null>(null)
   const [fallback, setFallback] = useState(false)
@@ -151,7 +159,17 @@ export function SiteMap({
   }, [s.lat, s.lon])
   useEffect(() => {
     if (!engine.current) return
-    engine.current.update(p, displayed, shadows ? shapes : [], sun, preview, flat, contextOn, heat)
+    engine.current.update(
+      p,
+      displayed,
+      shadows ? shapes : [],
+      sun,
+      preview,
+      flat,
+      contextOn,
+      shadows,
+      heat,
+    )
     if (engine.current.lastFrame) engine.current.draw(engine.current.lastFrame)
   }, [p, displayed, shapes, shadows, sun, preview, flat, contextOn, heat])
   useEffect(() => {
@@ -264,7 +282,8 @@ export function SiteMap({
     p.source === 'boston'
       ? 'Aerial © MassGIS 2025'
       : p.source === 'world'
-        ? 'OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors'
+        ? (p.satellite ? 'Powered by Esri · ' + p.satellite.credit + ' · ' : '') +
+          'OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors'
         : p.source === 'photo'
           ? 'Local orthophoto'
           : 'Survey grid · no imagery'
@@ -495,9 +514,9 @@ export function SiteMap({
           )
         })}
       <div className="mapTop">
-        <button className="glass place" onClick={changeLocation}>
+        <button className="glass place" title={p.place} onClick={changeLocation}>
           <MapPin />
-          {p.place}
+          <span>{p.place}</span>
           <ChevronDown />
         </button>
         <div className="glass switcher">
@@ -572,6 +591,14 @@ export function SiteMap({
       {layers && (
         <div className="layerMenu glass">
           <h3>Map layers</h3>
+          {original.satellite && (
+            <button
+              aria-pressed={!!p.satellite}
+              onClick={() => displayStreets(p.satellite ? original.satellite : undefined)}
+            >
+              Satellite imagery {p.satellite && <Check />}
+            </button>
+          )}
           {[
             ['Sun path', path, pathOn],
             ['Projected shade', shadows, showShade],
@@ -625,7 +652,7 @@ export function SiteMap({
           )}
         </div>
       )}
-      <div className="mapFoot">
+      <div className={'mapFoot' + (p.satellite ? ' atlasFoot' : '')}>
         <span className="scale" style={{ width: bar * f.scale }}>
           {bar} m
         </span>

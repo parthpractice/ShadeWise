@@ -129,6 +129,7 @@ test('map provider failure preserves the local plan and supports an aerial uploa
   await page.route('https://tiles.openfreemap.org/**', (route) => route.abort())
   await launch(page)
   await page.locator('.place').click()
+  await button(page, 'Streets').click()
   await button(page, 'Load map').click()
   await expect(page.getByRole('alert')).toContainText('Map unavailable')
   await button(page, 'Local aerial').click()

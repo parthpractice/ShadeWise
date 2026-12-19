@@ -13,6 +13,7 @@ import {
   RotateCcw,
   Save,
   Settings2,
+  Search,
   Undo2,
   X,
 } from 'lucide-react'
@@ -33,7 +34,7 @@ import './style.css'
 const titles = {
   settings: 'Site settings',
   help: 'How it works',
-  location: 'Choose location',
+  location: 'Find an address',
   files: 'Project library',
   report: 'Export report',
   add: 'Add object',
@@ -166,7 +167,7 @@ function App() {
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
         const c = canvas.current
-        if (c && c.width && c.height && c.getContext('webgl2'))
+        if (!p.satellite && c && c.width && c.height && c.getContext('webgl2'))
           snapshot(c.toDataURL('image/jpeg', 0.91))
         show('report')
       }),
@@ -200,6 +201,15 @@ function App() {
           <ChevronDown />
         </button>
         <div className="nav">
+          <button
+            className="findAddress"
+            aria-label="Search address"
+            title="Search address"
+            onClick={() => show('location')}
+          >
+            <Search />
+            <span>Search address</span>
+          </button>
           <button
             className="undo"
             title="Undo (Ctrl+Z)"
@@ -346,7 +356,10 @@ function App() {
             {p.source === 'boston'
               ? 'MassGIS aerial · Illustrative design'
               : p.source === 'world'
-                ? 'OpenStreetMap · Estimated heights'
+                ? (p.satellite ? 'Satellite' : 'Streets') +
+                  ' · ' +
+                  (s.blocks?.length ?? 0) +
+                  ' mapped footprints · Estimated heights'
                 : p.source === 'photo'
                   ? 'Local aerial · Verify scale'
                   : 'Survey grid · Offline'}

@@ -1,11 +1,11 @@
-# ShadeWise 2 · Product requirements
+# ShadeWise Atlas · Product requirements
 
 A facilities manager or landscape planner needs to prioritise where a canopy or planting could improve a courtyard, school or civic space. The planner must be able to explain the trade-off to another stakeholder and keep a version of the assumptions behind the numbers.
 
 ## Accepted workflow
 
 1. Open an offline aerial study of a real place. Keep actual photography visually and verbally distinct from estimated building geometry and proposed landscaping.
-2. Start another study using a city index, exact coordinates, an optional geographic map or local aerial imagery. Show the source, bounds, local-date offset and privacy implications.
+2. Start another study using an online address, city index, exact coordinates, optional satellite imagery, mapped streets or local aerial imagery. A selected address should load imagery and mapped geometry without requiring photos. Surface approximate matches and missing data. Show the source, bounds, local-date offset and privacy implications.
 3. Orbit a three-dimensional model, switch overhead, measure clearance, place and edit up to 64 planning objects, and define one to eight named evaluation zones. Allow manual dimensions and keyboard-accessible editing. Undo and redo preserve alternative layouts.
 4. Move through the day. Compare a shared baseline and proposal with total and zone-specific shade, a half-hourly profile and a cumulative daytime heatmap. Treat nighttime as unavailable.
 5. Preview a repeatable canopy search, showing candidates tested and the expected improvement in percentage points at the chosen time. Keep the user in control of acceptance.

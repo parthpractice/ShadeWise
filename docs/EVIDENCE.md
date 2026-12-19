@@ -104,3 +104,7 @@ The local release and source archive are separate. The repository includes an au
 ## 19 December 2026 · Atlas edition
 
 Understand and plan. The owner requested a separate copy with worldwide address search, satellite imagery without personal photo uploads, mapped buildings and moving shadows. Preserved the previous version and verified a Git bundle and source and app hashes. Began reviewing service terms and integration options. Exact model, speed, reasoning, usage, cost and duration are not available. No additional agents used.
+
+### Build and review · Atlas
+
+Checked service terms and live endpoints. Used TypeScript, React, Three.js, Canvas, local Git, Playwright, provider metadata and source review. Tested the built file on Bengaluru, Mumbai and New Delhi locations, including a phone-sized viewport. Observed image variations, loaded footprints, correct UTC+05:30 and changing calculated coverage. Reworked shadow sweeps for concave outlines after checking the rendering. Added a street precision notice after a public Safdarjung Road test produced only a street match. No private addresses were used. The public-service test is opt-in and outside routine CI.

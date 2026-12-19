@@ -50,3 +50,7 @@ The first full studio browser suite passed 15 of 17 checks. Improved the accessi
 ## 19 December 2026 · Address and satellite edition
 
 Preserved the original planner and verified the backup HTML, source archive and Git history. Created an independent working copy at the same commit (8867b66). Scope for this edition is intentional online address lookup, co-registered satellite imagery and available mapped building geometry, moving solar shadows and live India checks. Keep the original offline workflows.
+
+### Atlas implementation and first review
+
+Integrated Photon query submission, OpenFreeMap vector context and Esri World Imagery at matching metre scale. Reused the 3D engine with roof texture coordinates relative to the new centre and a wider animated shadow overlay. Protected projects and reports from persisting online imagery. The first end-to-end tests loaded three Indian studies. A visual review of the Delhi result exposed overfilled recesses in concave buildings. Replaced the convex envelope for irregular outlines with projected wall faces and an even-odd coverage test. An additional public street-number query returned only the street, so the selector now flags that ambiguity.
