@@ -7,7 +7,7 @@ export function displacement(sun: Sun, height: number) {
   if (!sun.light || sun.up <= 0 || height <= 0 || !Number.isFinite(height)) return null
   return { x: (-sun.east * height) / sun.up, y: (sun.north * height) / sun.up }
 }
-function corners(r: Rect): Polygon {
+export function corners(r: Rect): Polygon {
   return [
     [-1, -1],
     [1, -1],
@@ -15,7 +15,7 @@ function corners(r: Rect): Polygon {
     [-1, 1],
   ].map(([i, j]) => ({ x: r.x + (i * r.w) / 2, y: r.y + (j * r.d) / 2 }))
 }
-function hull(points: Polygon) {
+export function hull(points: Polygon) {
   const sorted = [...points].sort((a, b) => a.x - b.x || a.y - b.y)
   function half(list: Polygon) {
     const out: Polygon = []
@@ -99,8 +99,30 @@ export function coverage(polys: Polygon[], r: Rect, cols = 384, rows = 240) {
   }
   return count / (cols * rows)
 }
+/** Geographic footprints are relative to the site centre. A convex envelope
+ * conservatively estimates shade from concave masses, omitting courtyard holes. */
+export function contextShadows(s: Site, sun: Sun): Polygon[] {
+  if (!sun.light) return []
+  const out: Polygon[] = []
+  for (const block of s.blocks ?? []) {
+    const v = displacement(sun, block.h)
+    if (!v) continue
+    const p = block.points.map((a) => ({ x: a.x + s.width / 2, y: a.y + s.depth / 2 }))
+    if (
+      p.every((a) => Math.max(a.x, a.x + v.x) < 0) ||
+      p.every((a) => Math.min(a.x, a.x + v.x) > s.width) ||
+      p.every((a) => Math.max(a.y, a.y + v.y) < 0) ||
+      p.every((a) => Math.min(a.y, a.y + v.y) > s.depth)
+    )
+      continue
+    const poly = clip(hull([...p, ...p.map((a) => ({ x: a.x + v.x, y: a.y + v.y }))]), s)
+    if (poly.length >= 3) out.push(poly)
+  }
+  return out
+}
 export function measure(items: Item[], sun: Sun, s: Site) {
   const shapes = items.map((a) => shadow(a, sun, s)).filter((poly) => poly.length > 2)
+  shapes.push(...contextShadows(s, sun))
   return {
     shapes,
     fraction: coverage(shapes, bounds(s)),

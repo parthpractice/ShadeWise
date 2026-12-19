@@ -25,3 +25,11 @@ Added automated accessibility checks with axe in Chromium. Its initial report id
 ## 19 December 2026 · Clean release verification
 
 Checked out the tracked project into an isolated local copy. A lockfile install with lifecycle scripts disabled, formatting, lint, strict type checks, 14 model tests, production packaging and 13 Chromium tests succeeded. The clean copy produced a byte-identical portable file. Reviewed the tracked file list, history, local links, dependency origins and browser data flow. The developer server also displayed the expected 29.4% initial result. No external publication was attempted without an authenticated destination. The owner still needs to publish, verify the public URLs and submit.
+
+## 19 December 2026 · Geospatial revision
+
+The owner requested a professional planning workspace with real geographic context and worldwide use. Preserve the tested first release. Prioritise a georeferenced scene, actual map and city data, inspectable 3D geometry, repeatable project files and decision reports. Distinguish mapped context from measured heights and planned assets.
+
+## 19 December 2026 · Geographic model and renderer
+
+Integrated a Boston aerial study from open MassGIS imagery, a compact local GeoNames catalogue and an opt-in OpenFreeMap vector loader. Added a shared orthographic camera for base photography, extruded context, tree models, shade structures and direct manipulation. Introduced a daylight series, configurable zones, project schema and export functions. Changed the test boundaries for larger sites and taller objects.

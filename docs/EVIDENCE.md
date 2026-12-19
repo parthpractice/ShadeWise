@@ -65,3 +65,11 @@ The following results were observed with application and workflow commit `40986c
 | Automate   | `40986cb` · GitHub verification workflow and manually triggered Pages job. Hosted run unavailable.        |
 
 The project-only commit identity is a placeholder. Confirm account requirements before submission. No competition receipt, external security certification, public repository or deployment is claimed.
+
+### Understand and plan · geographic revision · 19 December 2026
+
+The initial synthetic illustration did not meet the owner's expectations for professional use. Reviewed the existing local code, privacy boundary and imagery licences. Preserve the first release and carry forward tested solar and geometry functions. Evaluate public mapping and independently usable offline workflows. Settings and usage details remain as disclosed above.
+
+### Build · geodata and rendering
+
+Verified the source terms for MassGIS, GeoNames and OpenFreeMap. The former NYC map URL returned a service notice, so the local example uses the 2025 MassGIS layer. Compiled an 8 × 8 aerial tile mosaic and 34,298 entries across 244 country and territory codes. Checked a public vector tile in Bengaluru. Chose Three.js, PbfReader and the Mapbox vector tile parser after checking official npm metadata. WebGL 2 was available in the test browser. The first model run after expanding the range failed an old boundary assertion. The corrected 300 m site and 250 m object limits passed the 14 tests. TypeScript and lint passed at this stage.

@@ -1,9 +1,9 @@
 {
   "name": "shadewise",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Explore how shade moves across an illustrative outdoor space.",
+  "description": "Geospatial planning and comparative solar shade analysis.",
   "engines": {
     "node": ">=24.0.0"
   },
@@ -22,9 +22,12 @@
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.1",
+    "@mapbox/vector-tile": "3.0.0",
     "lucide-react": "1.94.0",
+    "pbf": "5.2.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
@@ -33,6 +36,7 @@
     "@types/node": "24.19.5",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
     "eslint": "10.17.0",
     "prettier": "3.10.3",
     "typescript": "5.9.3",

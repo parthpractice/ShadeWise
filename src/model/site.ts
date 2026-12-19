@@ -2,10 +2,17 @@ import { inRange, validClock, type Clock } from './solar.ts'
 export type Kind = 'tree' | 'building' | 'canopy'
 export type Rect = { x: number; y: number; w: number; d: number }
 export type Item = Rect & { id: number; kind: Kind; h: number }
-export type Site = Clock & { width: number; depth: number }
+export type Block = { points: { x: number; y: number }[]; h: number }
+export type Site = Clock & {
+  width: number
+  depth: number
+  regions?: Zone[]
+  blocks?: Block[]
+  zoneId?: string
+}
 export type Zone = Rect & { name: string }
 export const names = { tree: 'Tree', building: 'Building', canopy: 'Canopy' }
-export const limit = 18
+export const limit = 64
 export const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x))
 export const round = (x: number) => Math.round(x * 100) / 100
 export const locations = [
@@ -40,6 +47,7 @@ export function demo(i = 0) {
   return { site, baseline, proposal }
 }
 export function zones(s: Site): Zone[] {
+  if (s.regions?.length) return s.regions
   return [
     {
       name: 'Play court',
@@ -64,12 +72,12 @@ export const bounds = (s: Site): Rect => ({
   d: s.depth,
 })
 export const validSite = (s: Site) =>
-  validClock(s) && inRange(s.width, 16, 120) && inRange(s.depth, 12, 100)
+  validClock(s) && inRange(s.width, 16, 300) && inRange(s.depth, 12, 300)
 export const validItem = (a: Item, s: Site) =>
   Object.hasOwn(names, a.kind) &&
   Number.isSafeInteger(a.id) &&
   a.id > 0 &&
-  inRange(a.h, 0.5, 40) &&
+  inRange(a.h, 0.5, 250) &&
   inRange(a.w, 1, s.width) &&
   inRange(a.d, 1, s.depth) &&
   (a.kind !== 'tree' || a.w === a.d) &&

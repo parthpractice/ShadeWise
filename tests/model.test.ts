@@ -185,8 +185,8 @@ test('date validity, malformed numbers and coordinate boundaries', () => {
 })
 test('reject invalid dimensions and keep resized objects on the site', () => {
   assert.ok(!validSite({ ...site, width: 0 }))
-  assert.ok(!validSite({ ...site, depth: 101 }))
-  for (const h of [NaN, 0, 41]) assert.ok(!validItem({ ...canopy, h }, site))
+  assert.ok(!validSite({ ...site, depth: 301 }))
+  for (const h of [NaN, 0, 251]) assert.ok(!validItem({ ...canopy, h }, site))
   assert.ok(!validItem({ ...canopy, x: 0 }, site))
   const small = { ...site, width: 16, depth: 12 }
   for (const a of proposal) assert.ok(validItem(fit(a, small), small))
