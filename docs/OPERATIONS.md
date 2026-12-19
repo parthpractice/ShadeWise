@@ -9,7 +9,7 @@ ShadeWise 2 supports a local, single-planner workflow. A facilities team can pas
 1. Record the owner, intended use, site width, depth, local study date and target hours in the project brief. Confirm the site centre and UTC offset for that date.
 2. Confirm imagery rights. Use a north-up image and compare two known distances with the ground ruler. Disable building context when substituting manually measured buildings so that the same obstruction is not counted twice.
 3. Define the activity zones and verify heights and offsets. Review overlap with routes and building footprints. Save the existing layout as baseline and download a JSON checkpoint.
-4. Test the proposed layout at critical times. Review shade hours and the half-hourly comparison, including mornings and afternoons. The placement candidate only optimises mean gain at the selected instant.
+4. Test the proposed layout at critical times. Review shade hours and the half-hourly comparison, including mornings and afternoons. Compare candidate rankings for the selected time and the 09–17 daylight average. Check the gain for each zone before accepting a placement.
 5. Save each revision separately and export a report and CSV. Have a second person check the measured dimensions and compare predicted shadow directions and lengths with observations. Retain the dated files in the approved project store.
 
 ## Before offering a commercial service
