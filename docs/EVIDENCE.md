@@ -16,3 +16,9 @@ Environment identified the assistant as Codex based on GPT-6. Exact selectable m
 - Capabilities: TypeScript authoring, official npm dependency resolution, Node test runner, failure diagnosis, Git milestones. Project model and settings disclosure above applies.
 - First `node --test tests/*.test.ts` run had 11 passes and 3 failures. Corrected sampling, demo-zone layout and the equal-score fixture. `npm test` then passed 14/14. `npm run typecheck` and `npm run lint` passed for this milestone. `npm audit --audit-level=high` reported zero known vulnerabilities. These are local results.
 - Decision: use UTC-based annual solar terms, a convex projection clipper, sampled unions and equal weighting of the two activity areas. Candidate counts and limits must be visible to visitors.
+
+### Build and review · interface
+
+- Capabilities: React, SVG and CSS implementation, local production builds, browser automation and screenshot inspection. No external design files or real site plans.
+- First full `npm run check` passed. Vite warned about the client-only directives in Lucide. This app runs entirely in the browser. An early preview attempt reached the server before the build existed and returned 404. After the build, the local Chromium preview loaded at four sizes. Found a triangular fill artifact and small map labels. Adjusted the SVG and mobile styles.
+- Browser interactions, offline packaging and publication tracked separately below.
