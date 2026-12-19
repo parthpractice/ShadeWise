@@ -1,0 +1,8 @@
+# Working on ShadeWise
+
+- Keep all work and temporary caches in this repository. Preserve existing user changes. Never add secrets, personal information, real site drawings or unrelated files.
+- Use strict TypeScript. Keep solar math, geometry, validation and scoring pure and separate from React. Coordinates are metres east and south of the north-west corner. Document conventions and bounds at the calculation.
+- Use fictional local data. No tracking, account, API key, remote fonts or location request. Keep numerical limitations and night states visible.
+- Use native controls, visible keyboard focus, a keyboard equivalent for dragging, and reduced motion. Check desktop and small screens.
+- Use the official npm registry, lock dependencies and review changes. Run `npm run check` and `npm run test:browser` before release. Record actual outcomes including any gaps.
+- Update docs/DEVELOPMENT.md and docs/EVIDENCE.md for substantive changes. Never guess settings or results. Commit coherent milestones. Publish only reviewed content with the owner's approval.
