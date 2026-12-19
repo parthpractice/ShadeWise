@@ -36,3 +36,32 @@ Environment identified the assistant as Codex based on GPT-6. Exact selectable m
 - One screenshot utility lint error was corrected. Updated lint, type checks and npm advisory checks passed. The lockfile inspection found no resolved package outside the official npm registry. The installed Prettier YAML parser accepted the workflow. GitHub-hosted execution remains unverified.
 - Local browser evidence generated with `node scripts/screenshots.mjs` using only the shipped synthetic data. See the [desktop planner](images/planner.png), [mobile planner](images/mobile.png) and [candidate preview](images/suggestion.png).
 - The [submission checklist](SUBMISSION.md) includes a short description, demo script, source and release checks. The [workflow](../.github/workflows/checks.yml) gates a manual Pages deployment on the same checks. Account sign-in, public URLs, portal fields and submission confirmation are not available.
+
+### Final local verification · 19 December 2026
+
+The following results were observed with application and workflow commit `40986cb`. The final documentation-only update records the results. The clean checkout was local and never pushed.
+
+| Command or check                                            | Observed outcome                                                                                                                                                                                                                                                       |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm ci --ignore-scripts`                                   | Clean install succeeded from the lockfile.                                                                                                                                                                                                                             |
+| `npm run check`                                             | Prettier, ESLint with zero warnings allowed, TypeScript, 14 model tests and the production build passed. Vite reported two non-blocking Lucide client directive warnings.                                                                                              |
+| `npx --no-install playwright install chromium --only-shell` | The project-local browser was available.                                                                                                                                                                                                                               |
+| `npm run test:browser`                                      | 13/13 passed in Chromium, including offline HTML, guided flow, accessibility checks and layouts at 320, 390, 768, 1024 and 1440 pixels.                                                                                                                                |
+| `npm audit --audit-level=moderate`                          | Zero known vulnerabilities reported by npm at review time.                                                                                                                                                                                                             |
+| Developer server and build comparison                       | Chromium rendered 29.4% at startup. SHA-256 file comparison matched the independently rebuilt 365,895-byte offline HTML.                                                                                                                                               |
+| Git and source review                                       | Checked diffs, 37 tracked files, history and 24 local Markdown references. No broken local references, unexpected files, flagged credential patterns, private absolute paths or unsafe app APIs found. These targeted checks cannot prove that all defects are absent. |
+
+### Lifecycle index
+
+| Stage      | Evidence                                                                                                  |
+| ---------- | --------------------------------------------------------------------------------------------------------- |
+| Understand | `a587ae1` · planner needs, synthetic data boundary and acceptance requirements                            |
+| Plan       | `a587ae1` · scope, eight stages and repository standards                                                  |
+| Build      | `c8690cf` and `d734086` · model, interactive map and comparison                                           |
+| Test       | `c8690cf`, `96490d7` and `40986cb` · model, browser and accessibility cases                               |
+| Review     | Visual fixes, keyboard checks, bounded inputs, local-only data path and advisory review                   |
+| Document   | `40986cb` · running instructions, assumptions, release steps and screenshots                              |
+| Ship       | `96490d7` · standalone packaging, verified again on the final application build. Public URLs unavailable. |
+| Automate   | `40986cb` · GitHub verification workflow and manually triggered Pages job. Hosted run unavailable.        |
+
+The project-only commit identity is a placeholder. Confirm account requirements before submission. No competition receipt, external security certification, public repository or deployment is claimed.

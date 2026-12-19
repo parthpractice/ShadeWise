@@ -21,3 +21,7 @@ Built a self-contained release with embedded styles, scripts, font files and thi
 ## 19 December 2026 · Review, documentation and automation
 
 Added automated accessibility checks with axe in Chromium. Its initial report identified two mismatches between control text and accessible names. Aligned the labels and gave the last shortcut its exact time of 11:59 PM. The repeat scan passed. Fixed a linter error in the screenshot helper. Recorded the synthetic planner, mobile and candidate views. Documented setup, testing, data flow, limits and publication. Configured verification on pushes and pull requests, with manual Pages publication from a checked main branch.
+
+## 19 December 2026 · Clean release verification
+
+Checked out the tracked project into an isolated local copy. A lockfile install with lifecycle scripts disabled, formatting, lint, strict type checks, 14 model tests, production packaging and 13 Chromium tests succeeded. The clean copy produced a byte-identical portable file. Reviewed the tracked file list, history, local links, dependency origins and browser data flow. The developer server also displayed the expected 29.4% initial result. No external publication was attempted without an authenticated destination. The owner still needs to publish, verify the public URLs and submit.

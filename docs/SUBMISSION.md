@@ -28,7 +28,7 @@ ShadeWise helps schools and community planners see where shade falls during the 
 From the project root after building and committing, create an archive from tracked files only.
 
 ```powershell
-git archive --format=zip --output=release/ShadeWise-evidence.zip HEAD README.md AGENTS.md docs tests .github/workflows/checks.yml
+git archive --format=zip --output=release/ShadeWise-evidence.zip HEAD
 ```
 
-The source repository contains the runnable code. The archive contains the documentation, screenshots, automated tests and CI configuration.
+The archive contains a source snapshot, documentation, screenshots, tests and the workflow. Use the public Git repository to inspect commit history. The runnable offline HTML is a separate file.
