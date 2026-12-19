@@ -4,14 +4,14 @@ The entrant supplied **22 December 2026** as the deadline. Confirm the official 
 
 ## Paste-ready description
 
-ShadeWise helps schools and community planners see where shade falls during the day. Move trees, buildings and canopies on a synthetic site, compare a proposal with a baseline, and measure shade over a play court and picnic lawn. A transparent search tests possible canopy locations and explains the improvement at the selected time. The app runs entirely in the browser, including offline, without sign-in or API keys.
+ShadeWise is a 3D solar planning workspace for campuses and public spaces. Start from an aerial photograph, search 34,298 places, or enter exact coordinates. Model trees, canopies and buildings, compare shade across activity zones and map accumulated hours of shade. Evaluate canopy placements for a single time or across the working day. Save local revisions and share a report, CSV or GeoJSON. Core analysis works offline without an account.
 
 ## Short demo
 
-1. Open the Bengaluru schoolyard. At 3:30 PM compare 26.7% baseline shade with 29.4% proposed shade.
-2. Press play or scrub to morning. Watch the direction change. Return to 3:30 PM.
-3. Choose **Suggest placement**. In the default proposal, 23 clear positions are evaluated and the best tested addition increases average zone shade by about 6.3 percentage points.
-4. Apply the result, drag the canopy, then reset. Explain that these are synthetic estimates.
+1. Open Boston City Hall Plaza. Explain that MassGIS supplied the aerial, while heights and design objects are estimates. At 4:30 PM, compare 16.9% baseline with 28.5% proposed shade.
+2. Shift-drag to orbit, scrub to morning, then turn on Shade hours. Compare the daytime pattern against the current instant. Return to 4:30 PM.
+3. Choose **Suggest placement**. In the default proposal, 29 clear positions are evaluated. The best tested addition improves mean zone shade by about 1.8 percentage points. Switch the scoring window to 09–17.
+4. Apply the result and open Export report. Download a CSV or GeoJSON and show the report. Finish by opening the location picker and loading a real map of a second city.
 
 ## Before submitting
 

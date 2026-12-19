@@ -1,11 +1,18 @@
-# ShadeWise requirements and assumptions
+# ShadeWise 2 · Product requirements
 
-A school or community planner wants to decide where one extra tree or canopy might improve shade during a particular activity. The planner needs a result they can explain to a colleague, without an account or a surveyed map.
+A facilities manager or landscape planner needs to prioritise where a canopy or planting could improve a courtyard, school or civic space. The planner must be able to explain the trade-off to another stakeholder and keep a version of the assumptions behind the numbers.
 
-1. Open a labelled synthetic site with an immediately readable shade result. Choose a demo or supply coordinates, local date, time and UTC offset.
-2. Set rectangular dimensions, add and edit trees, buildings and canopies, move them visually or numerically, and remove them. Keep objects within bounds.
-3. Track moving shadows, usable daylight, total site shade and coverage of marked activity areas. Compare the proposal with a baseline under the same sun and site settings.
-4. Try a repeatable placement search and explain what it tested. Allow inspection before accepting. Guide a visitor through a resettable demonstration.
-5. Keep all data in memory, accessible on a narrow screen and operable with keyboard controls. Deliver code, tests, documented limitations and a static release.
+## Accepted workflow
 
-These are illustrative, flat-ground plans. The location controls sunlight only. Synthetic objects and zones are not local survey data. A geometric shadow does not predict UV exposure, temperature, tree health, accessibility, safety or construction suitability. Seek site-specific advice before building.
+1. Open an offline aerial study of a real place. Keep actual photography visually and verbally distinct from estimated building geometry and proposed landscaping.
+2. Start another study using a city index, exact coordinates, an optional geographic map or local aerial imagery. Show the source, bounds, local-date offset and privacy implications.
+3. Orbit a three-dimensional model, switch overhead, measure clearance, place and edit up to 64 planning objects, and define one to eight named evaluation zones. Allow manual dimensions and keyboard-accessible editing. Undo and redo preserve alternative layouts.
+4. Move through the day. Compare a shared baseline and proposal with total and zone-specific shade, a half-hourly profile and a cumulative daytime heatmap. Treat nighttime as unavailable.
+5. Preview a repeatable canopy search, showing candidates tested and the expected improvement in percentage points at the chosen time. Keep the user in control of acceptance.
+6. Save a browser revision, transfer a validated project file and export a report, CSV and footprint bounds for GIS. The default case and core calculations must work without network access.
+
+## Operating limits
+
+- One local planner at a time. The workspace has no identity service, shared database, organisational roles or background synchronization. A saved revision is a convenience on the same browser and origin.
+- Meshes and map heights are planning estimates. The study assumes horizontal ground. It does not model heat stress, safety, structural load, utility locations, moving shadows in photographic pixels or regulatory compliance.
+- Do not approve construction from this output alone. Check the [data sources](DATA.md), obtain surveyed dimensions and compare against real field observations. The commercial pilot checklist is in [OPERATIONS.md](OPERATIONS.md).

@@ -1,103 +1,106 @@
-# ShadeWise
+# ShadeWise 2
 
-See how a schoolyard changes from morning to afternoon. Compare shade over a play court and a picnic lawn, then test where one extra canopy might help. ShadeWise runs locally, without an account or API key.
+**How much more of a public space will be shaded when people actually use it?** Compare design alternatives on a map, measure a priority area and take the results into a planning meeting.
 
-![The synthetic Bengaluru schoolyard with the proposed canopy and shade summary](docs/images/planner.png)
+![Three-dimensional Boston plaza study and side-by-side shade figures](docs/images/planner.png)
 
-## Try it in a minute
+## Start with the Boston study
 
-1. Open **ShadeWise.html** from the offline release in a modern browser. If you have only the source, build it using the steps below. No web server is needed for the single file.
-2. At 3:30 PM in the synthetic Bengaluru schoolyard, switch from **Baseline** to **Proposed**. Estimated shade changes from 26.7% to 29.4%, about 40 m² more.
-3. Drag the timeline, select a time, or press play. Watch where the tree shadows fall. At night, shade statistics are unavailable because there is no direct sunlight.
-4. Choose **Suggest placement**. Review the outlined canopy and average activity-zone gain before selecting **Apply** or **Cancel**. A suggestion is specific to the selected time.
-5. Select an object to edit or remove it. Drag it, or focus it and use arrow keys to move by 0.5 m. **Objects** opens a keyboard-accessible list and lets you save the current proposal as a new baseline.
-6. Use the location menu or **Site settings** to change coordinates, date, UTC offset and dimensions. **Guided demo** starts a fresh three-step walkthrough. **Reset** restores the selected example.
+1. Double-click **ShadeWise.html** from the offline release in a modern browser with WebGL 2 enabled. If you downloaded the source repository, build it using the instructions below. No sign-in or API key is needed.
+2. The example opens at **City Hall Plaza, Boston**, on 21 June 2026 at 4:30 PM. The MassGIS aerial is real. The modelled trees, canopies, activity areas and heights are illustrative design assumptions.
+3. Switch between **Baseline** and **Proposed**. Shaded ground rises from **16.9% to 28.5%**, a difference of roughly **726 m²** across the 92 × 68 m study area. This is a model comparison, not a field measurement.
+4. Drag the ground to pan, Shift-drag to orbit, or use the toolbar to rotate, zoom, measure and switch to 2D. On a keyboard, focus the viewport, use arrows to pan, Shift with arrows to orbit and plus or minus to zoom. Escape restores the home view.
+5. Scrub the timeline or press play. The gold path shows solar movement. The blue overlay indicates projected shade. The **Shade hours** layer maps accumulated shade from 09:00 through 16:30 at 30-minute intervals. The right panel retains the selected-time figures.
+6. Choose **Suggest placement**. Inspect the extra 6 × 4 m canopy and the expected mean zone gain. Switch between the selected time and the 09–17 daylight average, then **Apply** or **Cancel**. The search ranks a finite set of candidates. It cannot establish a global optimum.
+7. Choose **Export report** to print or save a PDF, download 48 half-hour readings as CSV or export site, zone and object bounds as GeoJSON. The report contains the proposed model and the comparison table.
 
-**Edits live in this tab.** Reloading or closing the page clears them. Reset and demo changes ask before replacing the plans.
+The **Guided study** control restores this example. The project name opens workspace commands, including undo, redo and reset.
+
+## Start a real site
+
+1. Select the location at the upper left of the map. Search the local GeoNames catalogue or paste a latitude and longitude. City results are approximate centres. For a specific school or parcel use the actual centre coordinates.
+2. Check the time zone and UTC offset. Named cities use an IANA zone. For manual coordinates choose **Use nearest city** and verify its zone, or enter the correct offset. Click the date or open **Site → Edit site settings** to change the study date and dimensions.
+3. Choose a base layer.
+
+| Layer          | What you get                                                                                                       | Data boundary                                                                 |
+| -------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
+| World map      | Nearby real streets, land use and available 3D building context from OpenStreetMap. Click the preview to recenter. | Load map or recenter contacts OpenFreeMap with tile indices. Coverage varies. |
+| Local aerial   | A permitted, north-up JPEG, PNG or WebP centred on your coordinates. Enter the image's full ground width.          | Processed on the device. Images are included in saved projects.               |
+| Survey grid    | Offline geometry and solar analysis at any legal latitude and longitude, including the poles.                      | No imagery requests.                                                          |
+| Boston example | A bundled 2025 MassGIS aerial, simplified context and an illustrative intervention.                                | Available offline at startup.                                                 |
+
+4. **Open site** starts a new plan. Check the copy option to transfer the current zones and objects. Otherwise the two starter zones are placeholders for you to edit. Select a zone to rename it, change dimensions or reposition it. The plus control adds a zone.
+5. Place a tree, building or canopy using the left toolbar. Drag proposed objects or edit their numeric coordinates from **Objects**. Use **Save proposal as baseline** before testing alternatives. The context layer is shared by both plans. Turning it off in Map layers also removes its contribution to analysis.
+6. Choose **Save project** to store a local revision or download JSON. Save before closing or reloading. Revisions belong to that browser and origin. Use JSON for durable handover. There is no cloud account, server backup or concurrent editing.
+
+See [data provenance and licences](docs/DATA.md) and the [pilot guide](docs/OPERATIONS.md) before using project data from a client.
 
 ## Run from source
 
-Use Node.js 24 or later, npm and a modern browser. The repository includes the lockfile. The first install requires internet access. Windows PowerShell commands follow.
+Use Node.js 24 or later and npm. The first install needs internet access. From the repository root in Windows PowerShell run the following.
 
-1. In the project root, install the pinned dependencies and start development.
+```powershell
+npm.cmd ci --ignore-scripts
+npm.cmd run dev
+```
 
-   ```powershell
-   npm.cmd ci --ignore-scripts
-   npm.cmd run dev
-   ```
+Open the loopback URL printed by Vite. Press Ctrl+C to stop. To verify and package the release run these commands in the same folder.
 
-2. Open the loopback address printed by Vite. Press Ctrl+C in the terminal to stop it.
-3. Build and check the release.
+```powershell
+npm.cmd run check
+$env:PLAYWRIGHT_BROWSERS_PATH = "$PWD\.local\browsers"
+npx.cmd --no-install playwright install chromium --only-shell
+npm.cmd run test:browser
+```
 
-   ```powershell
-   npm.cmd run check
-   ```
+On macOS or Linux use `npm` and `npx` without `.cmd`, and `export PLAYWRIGHT_BROWSERS_PATH="$PWD/.local/browsers"`. The Linux browser dependencies are listed in the [workflow](.github/workflows/checks.yml). Browser tests require port 4173 and WebGL 2. A software browser renderer is sufficient. If hardware acceleration is unavailable the app provides a simplified overhead fallback without orbit or the heatmap.
 
-   This runs Prettier, ESLint, TypeScript, the Node tests and a production build. Open `release/ShadeWise.html` directly, or use `npm.cmd run preview` to serve the hosted version in `dist/`. Opening `dist/index.html` directly may fail because browsers restrict file-based modules.
+| Command                            | Result                                                                                                         |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `npm run format`                   | Apply Prettier to code and documentation                                                                       |
+| `npm run check`                    | Check formatting, lint with zero warnings allowed, run strict TypeScript, unit tests and build                 |
+| `npm test`                         | Run pure model, project and geographic tests                                                                   |
+| `npm run build`                    | Create a hosted build in dist and a standalone release/ShadeWise.html                                          |
+| `npm run test:browser`             | Exercise the production planner, offline file, data exchange, print view, assistive rules and responsive sizes |
+| `npm run preview`                  | Serve dist locally on loopback                                                                                 |
+| `node scripts/screenshots.mjs`     | Reproduce the bundled demo screenshots after building                                                          |
+| `npm audit --audit-level=moderate` | Query known npm advisories                                                                                     |
 
-4. To run the browser tests, use the same PowerShell window for all three commands. The browser installation is required once per Playwright version.
+The offline file intentionally bundles the photo, city catalogue, Three.js and fonts. Expect a larger build than a network-only web viewer. Use the standalone HTML when opening from disk. Serve dist over HTTP or HTTPS.
 
-   ```powershell
-   $env:PLAYWRIGHT_BROWSERS_PATH = "$PWD\.local\browsers"
-   npx.cmd --no-install playwright install chromium --only-shell
-   npm.cmd run test:browser
-   ```
+## Model and architecture
 
-On Linux or macOS use `npm` and `npx` without `.cmd`. Set `export PLAYWRIGHT_BROWSERS_PATH="$PWD/.local/browsers"`. For Linux system dependencies use the installation command in the workflow. Test port 4173 must be free.
+- [Solar position](src/model/solar.ts) uses a NOAA fractional-year approximation, UTC year rollover, longitude, declination and the equation of time. Elevation and clockwise azimuth are calculated at the selected minute. Ten-minute bands approximate the timeline. Polar day and night are supported. Named city offsets are evaluated at 12:00 UTC for the chosen date. A single study day uses one offset and cannot represent a clock transition within the day.
+- [Geometry](src/model/geometry.ts) and [site rules](src/model/site.ts) use metres east and south from the northwest corner. Projection length is height divided by the tangent of elevation. A solid building includes its footprint and walls. Context shadows use a convex envelope, which can overstate shade at courtyards and recesses. Trees use an opaque crown disc at 75% of their height. The canopy calculation uses a thin horizontal roof.
+- [Geographic context](src/world.ts) decodes up to four provider tiles on demand. [Three.js rendering](src/scene.ts) and [map interactions](src/Map.tsx) share an orthographic camera. The detailed appearance of walls, leaves and fabric is illustrative. Source photos can contain captured shadows that do not move. Only computed geometry contributes to the figures.
+- [Project calculations](src/model/project.ts) sample a union of shadow polygons once per cell. Instantaneous coverage uses a 384 × 240 grid, with 96 × 64 per zone. At least half means mostly shaded. The chart uses 144 × 96 and the heatmap 180 × 128. Night samples are blank in the CSV and excluded from the 09–17 average. The profile marker follows the nearest half hour. Ground under buildings counts towards coverage.
+- [Placement](src/model/placement.ts) checks a 9 × 7 lattice plus zone centres. It excludes overlapping object and mapped building bounds, calculates new shade after overlaps and scores the mean percentage-point increase equally across zones and selected daylight times. First tie wins. Roads, underground utilities, pedestrian safety and structural constraints are outside the model.
+- [Project library](src/Files.tsx) stores explicit local snapshots and validates imported v2 files. [Analysis and reporting](src/Analysis.tsx) export CSV and GeoJSON. Tree exports represent bounding rectangles. Local metric conversion is approximate. GeoJSON generation declines polar and date-line-crossing sites to avoid misleading geometry.
 
-| Task                                                                  | Command                                                     |
-| --------------------------------------------------------------------- | ----------------------------------------------------------- |
-| Reformat sources                                                      | `npm run format`                                            |
-| Check formatting, lint or types separately                            | `npm run format:check`, `npm run lint`, `npm run typecheck` |
-| Run the model tests                                                   | `npm test`                                                  |
-| Produce both static distributions                                     | `npm run build`                                             |
-| Exercise production UI, accessibility and offline HTML after building | `npm run test:browser`                                      |
-| Regenerate synthetic evidence screenshots after building              | `node scripts/screenshots.mjs`                              |
-| Check known dependency advisories                                     | `npm audit --audit-level=moderate`                          |
-
-## Architecture and assumptions
-
-The React interface uses a hand-drawn SVG plan. Vite compiles TypeScript into static assets. The build also embeds JS, CSS, local fonts and licence notices into the offline HTML. The model modules have no UI or network dependencies.
-
-- [Solar calculations](src/model/solar.ts) use the NOAA fractional-year equation of time and declination approximation. UTC is derived from the entered civil date, minute and offset, including year rollover. The local hour angle combines longitude, equation of time and offset. The resulting east, north and up vector gives elevation and clockwise azimuth from north. The timeline estimates daylight in ten-minute bands. The selected instant uses the entered minute. Polar day and night are supported.
-- [Site rules and examples](src/model/site.ts) use metres east and south from the north-west corner. Limits are 16–120 m wide, 12–100 m deep, 18 objects, object heights of 0.5–40 m, dates in 2000–2099 and UTC offsets of −12 to +14 in quarter hours. Enter the offset including daylight saving on that date. The model cannot represent a clock change within one day. Sample locations share an intentionally fictional drawing so the solar effect can be compared.
-- [Shadow geometry](src/model/geometry.ts) projects a height by `height / tan(elevation)` away from the sun. Buildings include their ground footprint and swept walls. Canopies are horizontal roofs. Tree crowns are 32-sided discs at 75% of the tree height. Convex shadows are clipped to the lot. A scanline union counts shaded cell centres once, using 384 × 240 samples for the site and 96 × 64 for each zone. At least half the samples means mostly shaded.
-- [Placement](src/model/placement.ts) tests a 6 × 4 m, 3 m high canopy at a 9 × 7 grid and two zone centres. It skips overlaps with object bounding boxes, maximises the mean increase in the two coverage fractions among tested locations and keeps the first tied improvement. A nonpositive result yields no recommendation. The average zone gain in percentage points differs from whole-site gain in square metres.
-- [Planner](src/main.tsx), [map](src/Map.tsx), [timeline](src/Timeline.tsx) and [dialogs](src/Dialogs.tsx) keep the proposal separate from a saved reference. Shared site changes affect both plans. Shrinking fits objects to the bounds. Manual edits may overlap, so review clearances yourself.
-
-### Accuracy limits
-
-These are illustrative geometric estimates on level ground. The lot denominator includes building footprints. Small or narrow shadows may be missed by sampling. Low solar angles amplify approximation errors. There is no atmospheric refraction, terrain, leaf density, cloud, neighbouring obstruction or detailed 3D model. Paths, shrubs, furniture and roof decorations are visual cues only. The recommendation is a finite search. It cannot guarantee the best position, safety, cooling, UV protection or construction feasibility.
+Limits include 64 objects per plan, eight zones, site width 16–300 m, depth 12–300 m, height 0.5–250 m, dates in 2000–2099 and offsets −12 to +14 in quarter hours. Very small features and low solar angles are less reliable. No surveying, heat prediction, weather, terrain, atmospheric refraction or leaf-transmission analysis is provided. Verify heights, dimensions and field conditions before committing funds.
 
 ## Security and privacy
 
-Coordinates and drawings stay in browser memory. There are no geolocation requests, analytics, sign-in, cookies, backend, saved drawings, remote fonts or runtime API calls. A static host still receives ordinary page and asset requests. The app does not put planner inputs in URLs. Inputs are parsed and bounded before use. React renders text without injecting user-created markup.
+Startup is local. No automatic geolocation, analytics, cookies, paid APIs, secrets or project upload are required. Static hosting still receives ordinary page and asset requests. The production connection policy permits the optional OpenFreeMap origin. Coordinates, site photos, saved designs and downloads may be sensitive. Keep them off public repositories. Users can delete saved revisions. A shared browser profile provides no account isolation.
 
-The hosted build includes a restrictive meta content security policy and no-referrer policy. The portable build authorises its embedded script and stylesheet by hash. Preview responses include framing, MIME and permissions protections. The build emits `dist/_headers` for hosts supporting that convention. GitHub Pages does not apply that file as HTTP headers, so response-only controls such as frame restrictions need a configurable host or proxy. Security checks reduce risk without guaranteeing absence of issues.
+Imported projects are bounded by file size, schema, counts, geometry, image data URI formats and numeric ranges. Input text renders through React. The hosted build uses a restrictive meta content security policy. The standalone file authorises its own scripts and styles by hash. The build generates licence notices and dist/_headers for compatible hosts. GitHub Pages cannot apply custom response headers from that file. Use a configurable host to enforce response-only policies such as frame restrictions.
 
-The lockfile pins versions from the official npm registry. Runtime packages are React, its DOM renderer, Lucide icons and local DM Sans. Development tools build, format, type-check and test the app. Third-party licence text is in `dist/THIRD-PARTY.txt` and the offline document. Do not place secrets in frontend code or deployment files.
+## Publish a reviewed version
 
-## Publish to GitHub Pages
+Publishing exposes all tracked files and history, including source, tests, public geographic samples, screenshots and evidence. Review these before pushing. The original local commits use a project-only placeholder author. Check whether your competition account must be linked.
 
-Publishing makes the tracked code, screenshots, documentation, tests, workflow and commit history public. Review them first. The example author identity is a local placeholder and does not link commits to a GitHub profile. No personal account details are needed inside the repository.
-
-1. Sign in to GitHub and create an empty **public** repository named **ShadeWise**. Leave README, licence and gitignore options unselected.
-2. In this project folder, replace `YOUR-USERNAME` with your GitHub username and run the commands below. Complete Git's browser sign-in if prompted. Never put a token in the URL.
+1. Create an empty public GitHub repository named **ShadeWise**. Do not initialise it with additional files.
+2. Replace YOUR-USERNAME below and run these commands in the project folder. Complete browser authentication if prompted. Never put credentials in the remote URL.
 
    ```powershell
    git remote add origin https://github.com/YOUR-USERNAME/ShadeWise.git
    git push -u origin main
    ```
 
-3. In the repository open **Settings → Pages**. Select **GitHub Actions** as the source.
-4. Open **Actions → Check and publish ShadeWise → Run workflow**, choose **main** and run it. Pushes and pull requests run verification. Only a manual run on main publishes after checks. Download **ShadeWise-offline** from the successful main run for the portable build.
-5. Follow the deployment link in the successful run. In a signed-out browser, verify the public repository, the site, the time slider and placement preview. Copy the actual URLs from the browser. Repeat step 4 for future deployments.
+3. Set **Settings → Pages → Source** to **GitHub Actions**.
+4. Open **Actions → Check and publish ShadeWise → Run workflow** on main. Pushes and pull requests check the build. A manual main run publishes after checks. The deployment job checks the public page title. Download **ShadeWise-offline** from a successful main run for the portable build.
+5. Verify the public repository and deployment in a signed-out browser. Test the initial photo, map load, placement and reporting. Copy the actual public URLs into the submission. For a publicly downloadable offline release, attach ShadeWise.html to a GitHub Release.
 
-The [workflow](.github/workflows/checks.yml) gives the test job read access and scopes Pages write and identity-token permissions to the deploy job. It checks the public page title after deployment. For another static host, serve the contents of `dist/` over HTTPS. No server-side application is needed.
+## Challenge evidence
 
-## Challenge material
-
-- [Requirements and assumptions](docs/PRODUCT.md) and [eight-stage plan](docs/PLAN.md)
-- [Development log](docs/DEVELOPMENT.md) and [Codex evidence](docs/EVIDENCE.md)
-- [Submission checklist and paste-ready description](docs/SUBMISSION.md)
-- [Contributor instructions](AGENTS.md) and [tests](tests)
+[Requirements](docs/PRODUCT.md) · [Eight-stage plan](docs/PLAN.md) · [Development history](docs/DEVELOPMENT.md) · [Codex evidence](docs/EVIDENCE.md) · [Submission checklist and description](docs/SUBMISSION.md) · [Contributor rules](AGENTS.md)
