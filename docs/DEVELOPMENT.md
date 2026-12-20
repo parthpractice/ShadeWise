@@ -82,3 +82,7 @@ The Qutb Minar inspector exposed a floating rectangular outline above the taper.
 ### 20 December 2026 · Release
 
 The final local build passed formatting, lint, type checking, 41 unit tests and 24 browser tests. Rebuilt the standalone application and refreshed the evidence images. Inspected the final Qutb Minar height marker and checked the app and evidence against the preserved Atlas version. Verified that the previous Atlas history bundle is complete and both previous release files match their backups. This copy has no Git remote. The public repository, hosted workflow and deployment remain unverified.
+
+## 20 December 2026 · Atlas World
+
+Preserved Atlas 3D at b3cb3f2 with matching app and evidence copies and a verified full-history bundle. Cloned a separate working repository and installed the pinned packages from the project cache. Investigating general residential coverage, height sources, rendering, shadow agreement and opt-in Indian checks.
