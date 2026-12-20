@@ -86,3 +86,9 @@ The final local build passed formatting, lint, type checking, 41 unit tests and 
 ## 20 December 2026 · Atlas World
 
 Preserved Atlas 3D at b3cb3f2 with matching app and evidence copies and a verified full-history bundle. Cloned a separate working repository and installed the pinned packages from the project cache. Investigating general residential coverage, height sources, rendering, shadow agreement and opt-in Indian checks.
+
+### Residential build and review
+
+The Overture sample showed sparse explicit heights. Chose Google Research Open Buildings Temporal where available because the public 2023 records include regional estimates usable without credentials. Kept the same address pipeline and added Overture outlines where the primary map is sparse. Wrote a bounded, narrow GeoTIFF reader and verified the coordinate conversion, decoding and sample filtering. Added facade relief and building focus. No new package was installed beyond the existing lockfile.
+
+During format exploration, a diagnostic chose a smaller overview than intended. Stopped the request and added explicit range and decompression bounds and a test for invalid sizes. The first Koramangala view was centred on an open field. Moved the shortcut to a block of housing and inspected the result. Adjusted the height marker, mobile inspector and scale position. Corrected even-sample medians to average the middle pair and reran the district tests. A new test needed another formatting pass before the check succeeded.

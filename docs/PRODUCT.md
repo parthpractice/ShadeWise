@@ -13,6 +13,8 @@ A facilities manager or landscape planner needs to prioritise where a canopy or 
 
 7. Inspect the source of mapped heights. Support published landmark profiles with shared visible and numerical geometry, editable height overrides, automatic recalculation and an offline study route. Distinguish reference angle checks from field validation.
 
+8. Apply the same residential geometry and height lookup to ordinary addresses as to district shortcuts. Surface the provenance of each building, include a fallback when regional data is missing and keep the roof focus view usable on a phone. Distinguish satellite estimates from surveyed heights. See [residential coverage](RESIDENTIAL.md).
+
 ## Operating limits
 
 - One local planner at a time. The workspace has no identity service, shared database, organisational roles or background synchronization. A saved revision is a convenience on the same browser and origin.

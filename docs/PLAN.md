@@ -20,3 +20,14 @@ Understand and plan around the missing address workflow. Build an explicit geoco
 ## Atlas 3D · 20 December
 
 Retain the earlier version. Match height records with independent geometry checks, add editable provenance, reconstruct four Indian landmarks from documented heights, refine the solar model and test against independent observer positions. Check height restoration and local projects in Chromium. Ship the independent build with evidence, licence notices, the existing CI workflow and separate opt-in live tests.
+
+## Atlas World · 20 December
+
+1. **Understand** the lack of height tags for ordinary homes.
+2. **Plan** a shared address pipeline, explicit provenance and an independent release.
+3. **Build** supplementary footprints, georeferenced regional samples, residential facades and camera focus.
+4. **Test** missing data, overlaps, source priority, raster decoding, height changes and public Indian districts.
+5. **Review** bounds, attribution, browser storage, generated policy and fallback paths.
+6. **Document** regional coverage, survey limitations and reproducible tests.
+7. **Ship** the portable file and evidence archive while preserving the prior history.
+8. **Automate** offline fixtures on pushes and pull requests. Keep provider checks opt-in.

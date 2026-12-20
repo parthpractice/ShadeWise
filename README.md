@@ -1,6 +1,14 @@
-# ShadeWise Atlas 3D
+# ShadeWise Atlas World
 
 **How much more of a public space will be shaded when people actually use it?** Compare design alternatives on a map, measure a priority area and take the results into a planning meeting.
+
+## Explore a residential area
+
+1. Double-click **release/ShadeWise.html** in a modern WebGL 2 browser or build the file below. Select **Search address**. The initial Boston study stays offline.
+2. Choose a residential area such as **Koramangala**, or type a street, locality, city and country and choose a search result. Check the preview and press **Open site**. No photo upload, account or API key is required.
+3. Click a roof or **Inspect heights**. Choose **Focus on building**, check the height source and move the time slider. Use **Fit site** for the full study. When you have a surveyed height, enter it in metres and press **Apply**. **Restore** returns to the original value.
+
+Worldwide search depends on provider availability. Homes use the same building pipeline as other addresses. [Residential data and confidence](docs/RESIDENTIAL.md) explains matched records, inferred heights, incomplete coverage and fixed shadows in imagery. The additional satellite height layer is regional and dated 2023. Facades, glazing, parapets and balconies are reconstructions. Confirm a height against field data before using it for a design decision.
 
 ![Qutb Minar with its published height, ground shadow and height inspector on the offline survey grid](docs/images/tower.png)
 
@@ -81,6 +89,7 @@ On macOS or Linux use `npm` and `npx` without `.cmd`, and `export PLAYWRIGHT_BRO
 | `npm run check`                    | Check formatting, lint with zero warnings allowed, run strict TypeScript, unit tests and build                        |
 | `npm test`                         | Run pure model, project and geographic tests                                                                          |
 | `npm run build`                    | Create a hosted build in dist and a standalone release/ShadeWise.html                                                 |
+| `npm run test:residential`         | Live neighbourhood checks on four Indian districts and a typed search, including a phone-sized viewport.              |
 | `npm run test:landmarks`           | Test four live Indian 3D landmark studies, shadows, height controls and project downloads in the standalone release.  |
 | `npm run test:india`               | Opt-in, low-volume live checks on three public Indian locations using the built HTML. Requires Chromium and internet. |
 | `npm run test:browser`             | Exercise the production planner, offline file, data exchange, print view, assistive rules and responsive sizes        |
@@ -105,7 +114,7 @@ Limits include 64 objects per plan, eight zones, site width 16–300 m, depth 12
 
 ## Security and privacy
 
-Startup is local. No automatic geolocation, analytics, cookies, paid APIs, secrets or project upload are required. Static hosting still receives ordinary page and asset requests. The production connection policy allows the Overture Maps public buildings archive on AWS for nearby height data, Photon for submitted search text, OpenFreeMap for nearby vector tiles, and Esri for imagery tiles and credit metadata. The providers receive your network address. No search is sent while typing. Avoid sensitive addresses. Coordinates, site photos, saved designs and downloads may be sensitive. Keep them off public repositories. Users can delete saved revisions. A shared browser profile provides no account isolation.
+Startup is local. No automatic geolocation, analytics, cookies, paid APIs, secrets or project upload are required. Static hosting still receives ordinary page and asset requests. The production connection policy allows the Google Research Open Buildings Temporal bucket for regional estimates, the Overture Maps public buildings archive on AWS for nearby height data, Photon for submitted search text, OpenFreeMap for nearby vector tiles, and Esri for imagery tiles and credit metadata. The providers receive your network address. No search is sent while typing. Avoid sensitive addresses. Coordinates, site photos, saved designs and downloads may be sensitive. Keep them off public repositories. Users can delete saved revisions. A shared browser profile provides no account isolation.
 
 Imported projects are bounded by file size, schema, counts, geometry, image data URI formats and numeric ranges. Input text renders through React. The hosted build uses a restrictive meta content security policy. The standalone file authorises its own scripts and styles by hash. The build generates licence notices and dist/_headers for compatible hosts. GitHub Pages cannot apply custom response headers from that file. Use a configurable host to enforce response-only policies such as frame restrictions.
 

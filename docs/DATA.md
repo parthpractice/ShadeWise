@@ -37,3 +37,9 @@ Published overall heights and architectural model assumptions are in [Height sou
 Use a north-up, orthorectified image that you are permitted to copy and share. Set its true centre and full ground width. Height is calculated from pixel aspect ratio, assuming square pixels and a level site. Images are re-encoded locally and scaled to at most 2,800 pixels on the longer edge. This tool does not read GeoTIFF, ground control points, orientation metadata as survey information or elevation models. Importing a perspective photograph will give incorrect scale.
 
 The single-file release includes licence notices for its bundled runtime libraries. The app's own source and the included third-party data have separate rights. No open-source licence for the owner's original code has been selected on their behalf.
+
+## Atlas World residential layers
+
+See [Residential coverage and source credits](RESIDENTIAL.md) for the 2023 Google Research Open Buildings Temporal layer, CC BY 4.0 notices, the 151 regional manifest identifiers, presence screening and limitations. Explicit online map loads request regional metadata and small portions of GeoTIFF objects from the public open-buildings-temporal-data bucket at storage.googleapis.com. The provider receives a network address and can infer a geographic area from the object and ranges requested. No drawing or search text goes to this bucket. The project retains derived numbers and their source category. The renderer never infers heights from the on-screen Esri mosaic.
+
+Overture Maps Foundation data include OpenStreetMap contributors, Microsoft ML Buildings and Google Open Buildings. Supplementary outlines are retained in saved plans. Observe [Overture attribution](https://docs.overturemaps.org/attribution/) and ODbL requirements before redistribution. Public providers and imagery rights need separate review for a commercial service. No Google Earth tiles, private imagery, address lists or customer surveys are bundled.

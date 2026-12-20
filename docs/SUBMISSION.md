@@ -4,7 +4,11 @@ The entrant supplied **22 December 2026** as the deadline. Confirm the official 
 
 ## Paste-ready description
 
-ShadeWise Atlas 3D is a solar planning workspace for campuses and public spaces. Search an address to see available satellite imagery, mapped buildings and animated shadow estimates. Alternatively, search the offline catalogue of 34,298 places or enter exact coordinates. Model trees, canopies and buildings, compare shade across activity zones and map accumulated hours of shade. Evaluate canopy placements for a single time or across the working day. Save local revisions and share a report, CSV or GeoJSON. Core analysis works offline without an account.
+ShadeWise Atlas World helps planners compare shade in neighbourhoods, campuses and public spaces. Search an address, view available satellite imagery and see how reconstructed buildings cast shadows through the day. Inspect a roof to distinguish recorded heights from satellite and map estimates. Where data are available, the planner combines local footprints with regional 2023 building-height predictions. Alternatively, search the offline catalogue of 34,298 places or enter exact coordinates. Model trees, canopies and buildings, compare shade across activity zones and map accumulated hours of shade. Evaluate canopy placements for a single time or across the working day. Save local revisions and share a report, CSV or GeoJSON. Core analysis works offline without an account.
+
+## Residential demonstration
+
+Choose **Search address** and **Koramangala**. Check the available sources and select **Open site**. Focus on a home, change the study time and explain the difference between recorded and inferred heights. Enter a different height, then restore it. Search for a different neighbourhood to show the same workflow without a preset. Use the offline Boston and landmark examples if providers are unavailable.
 
 ## Landmark demonstration
 

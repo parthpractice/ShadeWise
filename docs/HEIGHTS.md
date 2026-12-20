@@ -21,6 +21,8 @@ The Qutb Minar end diameters use ASI's 14.32 m and 2.75 m. Charminar uses the di
 
 ## How height data work elsewhere
 
+Atlas World also adds [supplementary outlines and satellite estimates](RESIDENTIAL.md) within coverage. The residential layer can replace a map or storey estimate after screening. It never replaces a published profile, tagged or dataset height or a local override.
+
 - At an explicit map load, [the map loader](../src/world.ts) obtains OpenFreeMap vector tiles. It observes excluded shells and minimum heights. Its render height can be derived from storeys. A missing value falls back to 8 m. Both are labelled estimates.
 - [The height reader](../src/heightData.ts) makes bounded HTTP byte-range requests to the public 2026-12-16.0 Overture Maps buildings archive on AWS, using [PMTiles](https://docs.overturemaps.org/examples/overture-tiles/). No address text or drawings are passed to this service. A provider can infer the area from requested ranges. The browser requests up to four level 14 building tiles and archive directory data. The fixed release can expire. On an unavailable archive, malformed response, timeout or missing match, the base map remains usable.
 - A match requires a matching OpenStreetMap identifier and bounding-box centres within 3 m. A height attributed to OpenStreetMap in Overture is labelled **OSM height tag**. A tag can itself be inaccurate. Other provider heights are estimates. Storeys may determine the spacing of windows. Where a storey estimate is needed, it uses 3.2 m per floor. Some areas have no tagged heights at all. Counts are for rings, up to 260, and can include separate building parts. Imported project files can be edited externally. They carry no proof of authenticity.

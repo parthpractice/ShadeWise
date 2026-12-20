@@ -161,3 +161,7 @@ Each test exercised satellite preview, opening the study, 3D mode, changing the 
 ## 20 December 2026 · Atlas World
 
 Understand and plan. The new edition must work beyond named landmarks, including residential areas. Inspected the existing repository, verified the backup and cloned the release into an independent Git history. Used PowerShell, Git, npm and public documentation. Exact model, reasoning setting, speed, token counts and cost are not available. No additional agents used.
+
+### Residential implementation
+
+Used official data documentation, public manifests, HTTP byte ranges, the browser renderer, Playwright, Git, TypeScript and npm. Compared tagged footprint coverage to publicly available 2023 satellite-derived height data. Selected the independently licensed Google Research data. Did not extract geometry or heights from Google Maps or Google Earth. [Residential methodology](RESIDENTIAL.md) records assumptions and references. Live imagery checks were local and excluded from the tracked evidence. Model selection, speed, reasoning controls, tokens, duration and cost are not available.
