@@ -126,3 +126,7 @@ Capabilities used include TypeScript verification, offline unit tests, Playwrigh
 These are estimates for the selected search points, including building footprints. The importer stops at 260 rings. A ring is not necessarily one distinct building. The appearance and numbers can change as providers update data. Street-only results were also observed for a Safdarjung Road number query. The app warns when precision is uncertain. No door-level, surveyed-height or universal coverage guarantee is made.
 
 A concurrent repeat incurred browser startup timeouts. Sequential reruns succeeded. The source review covered all 56 tracked files, Git history, 36 local Markdown links, application fetch origins and generated policies. No flagged secrets or broken local links remained. The desktop and phone images in this archive show the redistributable Boston study. The local release has no verified public URL or hosted CI run.
+
+## 20 December 2026 · Atlas 3D scope
+
+Understand and plan. The owner wants more lifelike 3D buildings, real height information and improved moving shadows in a separate copy. Inspected the existing orthographic WebGL scene, vector tile pipeline and calculation model. Preserved the Atlas source history and binaries. Exact model, speed, reasoning settings, duration, tokens and cost are not available. No extra agents used.

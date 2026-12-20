@@ -62,3 +62,7 @@ The independent Atlas history starts from the original 8867b66 release, with sco
 Ran the public India checks from the standalone file after fixing the wall projections. During a repeat check with three concurrent Chromium activities, the first launch on the Bengaluru case, development-server smoke check and screenshot capture timed out. A standalone diagnostic showed the expected workspace and GPU readback warnings. Repeated those jobs sequentially. All three live cases, development-server verification and bundled sample captures completed. This incident does not establish a root cause. The live checks use public addresses, without storing online imagery in the source archive.
 
 The release includes a local application, source and evidence, with deployment and public account work still pending. No field survey, provider service commitment or commercial imagery entitlement was established.
+
+## 20 December 2026 · Atlas 3D
+
+Preserved Atlas at 2044cb2. Verified the app and evidence hashes and a Git history bundle, then created this independent copy. Next steps are building-height provenance, realistic surfaces and direct-light shadows, followed by Indian location checks against published heights and solar references.
