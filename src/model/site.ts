@@ -9,6 +9,7 @@ export type Block = {
   floors?: number
   origin?: import('./heights.ts').HeightSource
   originalH?: number
+  outline?: 'overture'
   landmark?: import('./landmarks.ts').LandmarkId
   tint?: string
   label?: string

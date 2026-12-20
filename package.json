@@ -19,6 +19,7 @@
     "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build",
     "test:browser": "playwright test",
     "test:india": "node scripts/india.mjs",
+    "test:residential": "node scripts/residential.mjs",
     "test:landmarks": "node scripts/landmarks.mjs",
     "release": "npm run build"
   },

@@ -1,10 +1,11 @@
 import type { Block } from './site.ts'
 
 export type HeightSource =
-  'published' | 'osm' | 'dataset' | 'floors' | 'map' | 'default' | 'entered'
+  'published' | 'osm' | 'temporal' | 'dataset' | 'floors' | 'map' | 'default' | 'entered'
 export const sources: Record<HeightSource, string> = {
   published: 'Published height',
   osm: 'OSM height tag',
+  temporal: 'Satellite estimate · 2023',
   dataset: 'Dataset estimate',
   floors: 'Storey estimate',
   map: 'Map estimate',
@@ -28,13 +29,15 @@ export function changeHeight(b: Block, h?: number): Block {
 }
 export function supportsHeight(b: Block) {
   return (
+    (b.outline === undefined || b.outline === 'overture') &&
     (b.base === undefined || (Number.isFinite(b.base) && b.base >= 0 && b.base < b.h)) &&
     (b.originalH === undefined ||
       (Number.isFinite(b.originalH) &&
         b.originalH >= 1 &&
         b.originalH <= 900 &&
         b.originalH > (b.base ?? 0))) &&
-    (b.origin === undefined || ['osm', 'dataset', 'floors', 'map', 'default'].includes(b.origin)) &&
+    (b.origin === undefined ||
+      ['osm', 'temporal', 'dataset', 'floors', 'map', 'default'].includes(b.origin)) &&
     (b.label === undefined ||
       (typeof b.label === 'string' && b.label.length <= 95 && !/[\p{Cc}]/u.test(b.label))) &&
     (b.tint === undefined || (typeof b.tint === 'string' && /^#[0-9a-f]{6}$/i.test(b.tint))) &&

@@ -44,7 +44,7 @@ const notices =
   '\n\npmtiles\n' +
   read('docs/PMTiles-LICENSE.txt')
 const restriction =
-  "default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com https://tiles.openfreemap.org https://photon.komoot.io https://server.arcgisonline.com https://static.arcgis.com; img-src data: blob:; font-src 'self' data:; "
+  "default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src https://storage.googleapis.com/storage/v1/b/open-buildings-temporal-data/o/ https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com https://tiles.openfreemap.org https://photon.komoot.io https://server.arcgisonline.com https://static.arcgis.com; img-src data: blob:; font-src 'self' data:; "
 const hosted = restriction + "script-src 'self'; style-src 'self'"
 function withPolicy(source, policy) {
   return source.replace(

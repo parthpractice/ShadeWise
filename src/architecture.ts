@@ -38,14 +38,14 @@ function surface(style: number) {
       const y = row * 128
       if (style !== 2) fill('#737672', 0, y, 512, 5)
       for (let k = 0; k < cols; k++) {
-        const inset = style === 2 ? 2 : style === 1 ? 11 : 18
+        const inset = style === 2 ? 2 : style === 1 ? 17 : 25
         const x = k * width + inset,
           w = width - 2 * inset,
-          h = style === 2 ? 111 : style === 1 ? 93 : 74,
+          h = style === 2 ? 111 : style === 1 ? 87 : 66,
           top = y + (style === 2 ? 6 : 18)
         fill('#373d41', x - 3, top - 3, w + 6, h + 6)
         const shade = g.createLinearGradient(x, top, x + 12, top + h)
-        shade.addColorStop(0, noise() > 0.3 ? '#8da7b6' : '#b1bfbd')
+        shade.addColorStop(0, noise() > 0.3 ? '#79929d' : '#b5af9d')
         shade.addColorStop(0.54, noise() > 0.5 ? '#547181' : '#708692')
         shade.addColorStop(1, noise() > 0.5 ? '#344554' : '#283b45')
         g.fillStyle = shade
@@ -98,14 +98,112 @@ class Batch {
     group.add(obj)
   }
 }
+// Surface relief shares the building's measured or estimated height envelope.
+// The geometry is decorative. Numerical ground shadows use the recorded envelope.
+function frontage(batch: Batch, b: Block, id: number, seed: number, tint: T.Color, levels: number) {
+  const ring = b.points,
+    base = b.base ?? 0
+  const floor = (b.h - base) / levels
+  if (floor < 2.1 || b.h - base < 3 || ring.length > 55 || Math.hypot(ring[0].x, ring[0].y) > 195)
+    return
+  const sign = Math.sign(
+    ring.reduce((sum, a, i) => {
+      const q = ring[(i + 1) % ring.length]
+      return sum + a.x * q.y - q.x * a.y
+    }, 0),
+  )
+  const trim = new T.Color(0xf5efe3).lerp(tint, 0.29)
+  const dark = new T.Color([0x454539, 0x595650, 0x485963, 0x5a4840][seed % 4])
+  const steel = new T.Color(0x555f63),
+    slate = new T.Color(0x283842)
+  const accent = new T.Color([0xaf7651, 0xa9b8ba, 0xb89270, 0x8f9285, 0xe8ceab, 0x926551][seed % 6])
+  const walls = ring
+    .map((p, i) => {
+      const q = ring[(i + 1) % ring.length]
+      return { p, q, len: Math.hypot(p.x - q.x, p.y - q.y), i }
+    })
+    .sort((a, b) => b.len - a.len)
+  for (const [rank, { p, q, len, i }] of walls.entries()) {
+    if (len < 2.6 || rank > 13 || batch.ids.length > 1150000) break
+    const dx = (q.x - p.x) / len,
+      dy = (q.y - p.y) / len
+    const at = (u: number, d: number) => ({
+      x: p.x + u * dx + d * dy * sign,
+      y: p.y + u * dy - d * dx * sign,
+    })
+    // A slender extruded band with a lit top, shaded underside and closed returns.
+    function band(
+      x0: number,
+      x1: number,
+      inner: number,
+      outer: number,
+      z: number,
+      height: number,
+      color: T.Color,
+    ) {
+      const pts = [at(x0, inner), at(x1, inner), at(x1, outer), at(x0, outer)]
+      function quad(a: number, b: number, c: number, d: number, ao: number) {
+        for (const j of [a, b, c, a, c, d])
+          batch.vertex(pts[j % 4], z + (j > 3 ? height : 0), 0, 0, color, id, ao)
+      }
+      quad(4, 5, 6, 7, 1)
+      quad(0, 3, 2, 1, 0.53)
+      quad(3, 7, 6, 2, 0.96)
+      quad(0, 4, 7, 3, 0.8)
+      quad(2, 6, 5, 1, 0.8)
+    }
+    const roof = b.h
+    band(0, len, -0.19, 0.075, roof - 0.24, 0.24, trim)
+    if (rank >= 5 || len < 4) continue
+    band(0.05, len - 0.05, 0.01, 0.09, base, 0.3, dark)
+    const count = Math.min(3, Math.max(1, Math.round(len / 8)))
+    const width = len / count
+    const balcony = (seed + i) % 4 !== 0 && len < 50
+    const dz = Math.max(1, Math.ceil(levels / 12))
+    for (let level = 1; level < levels; level += dz) {
+      const z = base + level * floor
+      band(0.03, len - 0.03, 0.005, 0.18, z - 0.1, 0.17, trim)
+      if (rank > 2 || !balcony) continue
+      for (let bay = 0; bay < count; bay++) {
+        if ((seed + bay) % 3 === 0 && count > 1) continue
+        const center = (bay + 0.5) * width,
+          x0 = center - Math.min(2.55, width * 0.37),
+          x1 = 2 * center - x0
+        const depth = 0.64 + (seed % 4) * 0.11
+        band(x0, x1, 0, depth, z - 0.17, 0.2, trim)
+        band(
+          x0 + 0.03,
+          x1 - 0.03,
+          depth - 0.09,
+          depth - 0.025,
+          z + 0.025,
+          0.67,
+          (seed + i) % 2 ? accent : slate,
+        )
+        band(x0, x1, depth - 0.11, depth, z + 0.83, 0.07, steel)
+        for (const u of [x0 + 0.09, center, x1 - 0.09])
+          band(u - 0.027, u + 0.027, depth - 0.1, depth - 0.025, z + 0.68, 0.17, steel)
+      }
+    }
+    if (rank < 2 && len > 6) {
+      const x = Math.min(0.24 * len, 2.2)
+      band(x - 0.95, x + 0.95, 0.015, 0.11, base + 0.03, Math.min(floor * 0.79, 2.65), dark)
+      band(x - 1.2, x + 1.2, 0, 0.69, base + Math.min(floor * 0.8, 2.7), 0.14, trim)
+      if (seed % 3 !== 0)
+        band(len - 0.58, len - 0.18, 0, 0.15, base + 0.1, roof - base - 0.32, accent)
+    }
+  }
+}
 export function massing(
   blocks: Block[],
   aerial: T.Texture | undefined,
   plan: boolean,
   satellite?: Project['satellite'],
+  residential = false,
 ) {
   const group = new T.Group(),
     roof = new Batch(),
+    relief = new Batch(),
     batches = [new Batch(), new Batch(), new Batch(), new Batch()]
   const white = new T.Color(0xffffff)
   const heritage = blocks.find((b) => b.landmark === 'qutb')
@@ -168,6 +266,23 @@ export function massing(
         heritage &&
         Math.hypot(b.points[0].x - heritage.points[0].x, b.points[0].y - heritage.points[0].y) < 110
       if (stone) colour.setHex(0xc79667)
+      if (residential && !stone) {
+        if (!b.tint)
+          colour.setHex(
+            [
+              0xfff1df, 0xd7dcd9, 0xf6ceac, 0xdbddd8, 0xfdfaed, 0xd3bdae, 0xe4d0c1, 0xb3c6c8,
+              0xffe9bc,
+            ][seed % 9],
+          )
+        frontage(
+          relief,
+          b,
+          id,
+          seed,
+          colour,
+          b.floors ?? Math.max(1, Math.round((h - base) / 3.35)),
+        )
+      }
       const style = stone || h - base < 3 ? 3 : h > 45 && seed % 3 !== 1 ? 2 : seed % 2
       walls(
         id,
@@ -187,12 +302,13 @@ export function massing(
         const p = pts[j]
         const u = satellite ? 0.5 + p.x / satellite.span : 0.5 + (p.x - 25.15) / groundWidth
         const v = satellite ? 0.5 - p.y / satellite.depth : 0.5 - (p.y + 15.89) / groundWidth
-        roof.vertex(p, h, u, v, tint, id)
+        roof.vertex(p, residential && !plan && h - base > 3 ? h - 0.045 : h, u, v, tint, id)
       }
   }
   batches.forEach((b, i) => {
     if (b.pos.length) b.add(group, surface(i))
   })
+  relief.add(group, null)
   roof.add(group, aerial ?? null, plan || !satellite)
   return group
 }

@@ -44,6 +44,7 @@ export async function heightData(
       return { data }
     },
   })
+  const extra = new Map<string, Block>()
   const index = new Map<number, { x: number; y: number; props: Record<string, unknown> }[]>()
   await Promise.all(
     coords.map(async ({ x, y }) => {
@@ -62,6 +63,35 @@ export async function heightData(
           const p = f.properties
           if (p.is_underground || typeof p.sources !== 'string' || p.sources.length > 16000)
             continue
+          // Supplement the street layer in areas that have not been fully mapped.
+          // Overture's ML polygons are footprints, not proof of a height or an address.
+          if (
+            layer === layers.building &&
+            Math.max(Math.abs(dx), Math.abs(dy)) < 315 &&
+            (p['@geometry_source'] === 'Google Open Buildings' ||
+              p['@geometry_source'] === 'Microsoft ML Buildings') &&
+            extra.size < 3200
+          ) {
+            const geometry = f.loadGeometry()
+            for (const ring of geometry) {
+              if (ring.length < 4 || ring.length > 161) continue
+              const points = ring.slice(0, -1).map((pt) => ({
+                x: Math.round((x + pt.x / f.extent - cx) * metres * 100) / 100,
+                y: Math.round((y + pt.y / f.extent - cy) * metres * 100) / 100,
+              }))
+              const area = points.reduce((sum, pt, i) => {
+                const q = points[(i + 1) % points.length]
+                return sum + pt.x * q.y - q.x * pt.y
+              }, 0)
+              if (area < 18 || points.some((pt) => Math.max(Math.abs(pt.x), Math.abs(pt.y)) > 1400))
+                continue
+              const key = points[0].x + ',' + points[0].y + ',' + points.length
+              extra.set(
+                key,
+                applyRecord({ points, h: 8, origin: 'default', outline: 'overture' }, p),
+              )
+            }
+          }
           try {
             const src = JSON.parse(p.sources)
             if (!Array.isArray(src)) continue
@@ -86,7 +116,7 @@ export async function heightData(
     }),
   )
   // Require the same OSM identifier and consistent location. Never transfer height by proximity alone.
-  return (b: Mapped): Block => {
+  const enrich = (b: Mapped): Block => {
     if (!b.tileId) return b
     const center = buildingCentre(b)
     const candidate = index
@@ -94,4 +124,5 @@ export async function heightData(
       ?.find((c) => Math.hypot(c.x - center.x, c.y - center.y) < 3)
     return candidate ? applyRecord(b, candidate.props) : b
   }
+  return { enrich, extra: [...extra.values()] }
 }

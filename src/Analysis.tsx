@@ -239,6 +239,10 @@ export function Analysis({
                   String(s.blocks?.filter((b) => origin(b) === 'osm').length ?? 0),
                 ],
                 [
+                  'Satellite estimates · 2023',
+                  String(s.blocks?.filter((b) => origin(b) === 'temporal').length ?? 0),
+                ],
+                [
                   'Entered heights',
                   String(s.blocks?.filter((b) => origin(b) === 'entered').length ?? 0),
                 ],
@@ -487,8 +491,9 @@ export function Report({
         <p>
           Building heights · {s.blocks.filter((b) => origin(b) === 'published').length} published ·{' '}
           {s.blocks.filter((b) => origin(b) === 'osm').length} OSM tags via Overture ·{' '}
-          {s.blocks.filter((b) => origin(b) === 'entered').length} entered · remaining heights
-          estimated.{' '}
+          {s.blocks.filter((b) => origin(b) === 'temporal').length} Google Open Buildings estimates
+          (2023, CC BY 4.0) · {s.blocks.filter((b) => origin(b) === 'entered').length} entered ·
+          remaining heights estimated.{' '}
           {s.blocks
             .filter((b) => b.landmark)
             .map((b) => b.label + ' ' + b.h + ' m.')

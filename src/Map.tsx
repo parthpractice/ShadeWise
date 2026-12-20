@@ -72,7 +72,7 @@ const coords = (p: Point) => p.x + ',' + p.y
 // A footprint at maximum height would float above domes and tapered towers.
 // Project both ends of a vertical dimension through the same camera as the model.
 function HeightMark({ block, f }: { block: Block; f: Frame }) {
-  if (!block.landmark || f.tilt === 0)
+  if (f.tilt === 0 || (!block.landmark && f.scale * block.h * Math.sin(f.tilt) < 18))
     return (
       <polygon
         fill="#f5bd4130"
@@ -87,9 +87,17 @@ function HeightMark({ block, f }: { block: Block; f: Frame }) {
   const right = Math.max(...block.points.map((pt) => screen(f, pt.x, pt.y).x))
   const x = right + 44
   const y = (tip.y + base.y) / 2
-  if (base.y - tip.y < 28) return null
+  if (base.y - tip.y < 18) return null
   return (
     <g data-testid="building-dimension">
+      {!block.landmark && (
+        <polygon
+          fill="#f5bd4124"
+          stroke="#ffcc60"
+          strokeWidth="1.7"
+          points={block.points.map((pt) => coords(screen(f, pt.x, pt.y, block.h))).join(' ')}
+        />
+      )}
       <g fill="none" stroke="#ffe09a" strokeWidth="1.5">
         <path
           strokeDasharray="4 4"
@@ -161,7 +169,10 @@ export function SiteMap({
   const nearby =
     hero && Math.hypot(buildingCentre(hero).x, buildingCentre(hero).y) < 44 ? hero : undefined
   function firstView(): View {
-    if (!nearby?.landmark) return home
+    if (!nearby?.landmark)
+      return p.source === 'world' && blocks.length > 0
+        ? { ...home, yaw: -0.68, tilt: 1.01, zoom: 1.68, y: -9 }
+        : home
     const yaw = 0.42 - monuments[nearby.landmark].yaw
     const tilt = 0.935,
       zoom = nearby.h > 62 ? 1.52 : nearby.h > 40 ? 1.7 : 2.15
@@ -210,8 +221,8 @@ export function SiteMap({
   useEffect(() => {
     set(firstView())
     inspect(undefined)
-    mark(!nearby)
-    pathOn(!nearby)
+    mark(!nearby && p.source !== 'world')
+    pathOn(!nearby && p.source !== 'world')
     showShade(true)
     hours(false)
     measure([])
@@ -347,7 +358,10 @@ export function SiteMap({
       ? 'Aerial © MassGIS 2025'
       : p.source === 'world'
         ? (p.satellite ? 'Powered by Esri · ' + p.satellite.credit + ' · ' : '') +
-          'OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors · Overture Maps'
+          'OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors · Overture Maps' +
+          (blocks.some((b) => b.origin === 'temporal')
+            ? ' · Heights adapted from Google Open Buildings 2023 · CC BY 4.0'
+            : '')
         : p.source === 'photo'
           ? 'Local orthophoto'
           : 'Survey grid · no imagery'
@@ -621,7 +635,9 @@ export function SiteMap({
                   ? origin(nearby) === 'published'
                     ? 'Published height'
                     : 'Entered height'
-                  : blocks.filter((b) => origin(b) === 'osm').length + ' OSM tags'}
+                  : blocks.some((b) => origin(b) === 'temporal')
+                    ? blocks.filter((b) => origin(b) === 'temporal').length + ' satellite estimates'
+                    : blocks.filter((b) => origin(b) === 'osm').length + ' OSM tags'}
               </small>
             </span>
           </button>
@@ -639,6 +655,26 @@ export function SiteMap({
                 x: c.x - Math.sin(v.yaw) * blocks[i].h * 0.4 * Math.tan(v.tilt),
                 y: c.y - Math.cos(v.yaw) * blocks[i].h * 0.4 * Math.tan(v.tilt),
               }))
+            }}
+            focus={() => {
+              const b = blocks[inspected],
+                c = buildingCentre(b)
+              const scale = frame({ ...camera, zoom: 1 }, s, dims.w, dims.h).scale
+              const radius = Math.max(...b.points.map((pt) => Math.hypot(pt.x - c.x, pt.y - c.y)))
+              const zoom = clamp(
+                Math.min((dims.h * 0.53) / (b.h + radius), (dims.w * 0.24) / radius) / scale,
+                0.3,
+                7,
+              )
+              const tilt = 1.04,
+                offset = -b.h * 0.44 * Math.tan(tilt)
+              set({
+                ...camera,
+                zoom,
+                tilt,
+                x: c.x + Math.sin(camera.yaw) * offset,
+                y: c.y + Math.cos(camera.yaw) * offset,
+              })
             }}
             close={() => inspect(undefined)}
             change={(h) => setHeight(inspected, h)}

@@ -253,7 +253,7 @@ function App() {
         </div>
       </header>
       <main>
-        <h1 className="sr">ShadeWise Atlas 3D solar planning studio</h1>
+        <h1 className="sr">ShadeWise Atlas World solar planning studio</h1>
         <div className="workspace">
           <section className="viewArea" aria-label="Three-dimensional site model">
             <SiteMap

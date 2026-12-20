@@ -9,6 +9,12 @@ import { decodePhoto, loadWorld } from './world.ts'
 import { imagery, lookupAddress } from './atlas.ts'
 import { matchNotice, type Address, type Imagery } from './model/atlas.ts'
 
+const neighbourhoods = [
+  { name: 'Koramangala', city: 'Bengaluru', lat: 12.929, lon: 77.6259 },
+  { name: 'Kailash Colony', city: 'New Delhi', lat: 28.556, lon: 77.243 },
+  { name: 'KPHB Colony', city: 'Hyderabad', lat: 17.487, lon: 78.388 },
+  { name: 'Lokhandwala', city: 'Mumbai', lat: 19.142, lon: 72.825 },
+]
 type Layer = 'satellite' | 'world' | 'grid' | 'photo'
 const coordinatePair = /^\s*[-+]?\d+(\.\d+)?\s*,\s*[-+]?\d+(\.\d+)?\s*$/
 export function Location({ project: p, save }: { project: Project; save: (p: Project) => void }) {
@@ -257,6 +263,31 @@ export function Location({ project: p, save }: { project: Project; save: (p: Pro
       {!query && !map && !busy && (
         <>
           <div className="monumentHeading">
+            Residential areas <small>Live map data · India</small>
+          </div>
+          <div className="monumentGrid residential">
+            {neighbourhoods.map(({ name, city, lat, lon }) => (
+              <button
+                type="button"
+                key={name}
+                aria-label={'Explore ' + name}
+                onClick={() => {
+                  setPoint(lat, lon, name + ', ' + city + ', India', 'Asia/Kolkata')
+                  copy(false)
+                  source('satellite')
+                  void load(lat, lon, 'satellite')
+                }}
+              >
+                <strong>{name}</strong>
+                <span>{city}</span>
+              </button>
+            ))}
+          </div>
+          <small>
+            Opening an area contacts Esri, OpenFreeMap, Overture and Google Cloud. Heights from
+            satellite observations are estimates.
+          </small>
+          <div className="monumentHeading">
             India · 3D landmarks <small>Published overall heights</small>
           </div>
           <div className="monumentGrid">
@@ -460,8 +491,15 @@ export function Location({ project: p, save }: { project: Project; save: (p: Pro
               </small>
               <div className="evidenceCount">
                 {map.blocks.filter((b) => origin(b) === 'published').length} published ·{' '}
-                {map.blocks.filter((b) => origin(b) === 'osm').length} with OSM height tags ·
+                {map.blocks.filter((b) => origin(b) === 'osm').length} with OSM height tags ·{' '}
+                {map.blocks.filter((b) => origin(b) === 'temporal').length} satellite estimates ·{' '}
                 Remaining heights estimated
+                {map.blocks.some((b) => origin(b) === 'temporal') && (
+                  <small>
+                    Adapted from Google Open Buildings 2023 · CC BY 4.0. Verify heights before
+                    design.
+                  </small>
+                )}
               </div>
               {!map.blocks.length && (
                 <p className="lookupNote">
@@ -471,7 +509,7 @@ export function Location({ project: p, save }: { project: Project; save: (p: Pro
             </>
           )}
           <small className="networkNote">
-            Map requests reveal the nearby area to OpenFreeMap, Overture on AWS
+            Map requests reveal the nearby area to OpenFreeMap, Overture on AWS, Google Cloud
             {kind === 'satellite' ? ' and Esri' : ''}. Heights use published or tagged values where
             available and estimates elsewhere.{' '}
             {kind === 'satellite' && (

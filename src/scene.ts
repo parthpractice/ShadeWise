@@ -287,6 +287,7 @@ export class Viewport {
           this.project.source === 'boston' || this.project.satellite ? this.map : undefined,
           this.plan,
           this.project.satellite,
+          this.project.source === 'world',
         ),
       )
   }

@@ -1,3 +1,5 @@
+import { temporal } from './temporal.ts'
+import { combine } from './model/residential.ts'
 import { heightData } from './heightData.ts'
 import { withLandmarks } from './model/landmarks.ts'
 import { VectorTile } from '@mapbox/vector-tile'
@@ -17,6 +19,7 @@ export async function loadWorld(lat: number, lon: number, signal: AbortSignal): 
     referrerPolicy: 'no-referrer' as const,
     redirect: 'error' as const,
   }
+  const raster = temporal(lat, lon, signal).catch(() => undefined)
   const response = await fetch(host + '/planet', opt)
   if (!response.ok) throw Error('The map catalogue is unavailable.')
   const tiles = (await response.json()).tiles?.[0]
@@ -206,12 +209,17 @@ export async function loadWorld(lat: number, lon: number, signal: AbortSignal): 
   }
   const distance = (b: Block) => Math.min(...b.points.map((p) => Math.hypot(p.x, p.y)))
   blocks.sort((a, b) => distance(a) - distance(b))
-  const enrich = await heights
-  const mapped = blocks.slice(0, 260).map((b) => {
-    const item = (enrich ? enrich(b) : b) as Block & { tileId?: number }
+  const [data, estimate] = await Promise.all([heights, raster])
+  const base = blocks.slice(0, 620).map((b) => {
+    const item = (data ? data.enrich(b) : b) as Block & { tileId?: number }
     delete item.tileId
     return item
   })
+  const extra = data?.extra.sort((a, b) => distance(a) - distance(b)).slice(0, 700) ?? []
+  const mapped = combine(base, extra)
+    .sort((a, b) => distance(a) - distance(b))
+    .slice(0, 260)
+    .map((b) => (estimate ? estimate(b) : b))
   return {
     surface: { span, depth: span, image: bitmap.toDataURL('image/webp', 0.91) },
     blocks: withLandmarks(mapped, lat, lon),

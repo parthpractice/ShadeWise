@@ -2409,3 +2409,55 @@ dialog:has(.locationForm) {
     font-size: 12px;
   }
 }
+
+.heightInspector .focusBuilding {
+  color: #ffcf79;
+  font-size: 12px;
+  background: #253940;
+  border: 1px solid #52636a;
+  min-height: 32px;
+  border-radius: 6px;
+  width: 100%;
+  margin-top: 7px;
+}
+.heightInspector .focusBuilding:hover {
+  background: #36535b;
+}
+.residential button {
+  background: #edf6f4;
+  border-color: #b8d5cf;
+}
+.evidenceCount small {
+  display: block;
+  margin-top: 4px;
+  color: #3e625c;
+}
+
+.mapFoot.atlasFoot {
+  align-items: flex-end;
+}
+@media (max-width: 710px) {
+  .stage:has(.atlasFoot) .glass.heatToggle {
+    bottom: 36px;
+  }
+  .stage:has(.atlasFoot) .heatLegend {
+    bottom: 70px;
+  }
+}
+
+.compactHeight {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 6px;
+}
+.compactHeight button {
+  background: transparent;
+  color: white;
+  min-height: 34px;
+  padding: 0 6px;
+  font-size: 12px;
+}
+.compactHeight strong {
+  color: #ffce6e;
+}

@@ -10,6 +10,7 @@ export function HeightInspector({
   sun,
   choose,
   close,
+  focus,
   change,
 }: {
   blocks: Block[]
@@ -17,14 +18,27 @@ export function HeightInspector({
   sun: Sun
   choose: (i: number) => void
   close: () => void
+  focus: () => void
   change: (v?: number) => void
 }) {
   const b = blocks[index],
     source = origin(b)
   const m = b.landmark ? monuments[b.landmark] : undefined
+  const [compact, collapse] = useState(false)
   const [height, edit] = useState(String(b.h))
   const n = numeric(height),
     valid = n >= 1 && n <= 900 && n > (b.base ?? 0)
+  if (compact)
+    return (
+      <div className="landmarkLaunch glass compactHeight">
+        <button aria-label="Edit building height" onClick={() => collapse(false)}>
+          <strong>{b.h} m</strong> · Edit height
+        </button>
+        <button aria-label="Close building heights" onClick={close}>
+          <X />
+        </button>
+      </div>
+    )
   return (
     <section
       className="heightInspector glass"
@@ -54,6 +68,16 @@ export function HeightInspector({
           )
         })}
       </select>
+      <button
+        className="focusBuilding"
+        onClick={() => {
+          focus()
+          if (window.matchMedia('(max-width: 710px)').matches) collapse(true)
+        }}
+        type="button"
+      >
+        Focus on building
+      </button>
       <div className="heightLine">
         <b>{b.h} m</b>
         <span>{sources[source]}</span>
@@ -68,11 +92,26 @@ export function HeightInspector({
         </small>
       ) : (
         <small>
-          {source === 'osm'
-            ? 'OSM height via Overture. Field verification recommended.'
-            : source === 'entered'
-              ? 'Local override for this study.'
-              : 'Estimated from available data. Enter a known height to refine it.'}
+          {source === 'temporal' ? (
+            <>
+              <a
+                href="https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Google Open Buildings · 2023
+              </a>
+              <br />
+              Median satellite estimate inside this footprint. Nearby roofs and newer floors can
+              affect accuracy.
+            </>
+          ) : source === 'osm' ? (
+            'OSM height via Overture. Field verification recommended.'
+          ) : source === 'entered' ? (
+            'Local override for this study.'
+          ) : (
+            'Estimated from available data. Enter a known height to refine it.'
+          )}
         </small>
       )}
       <div className="sunLength">
