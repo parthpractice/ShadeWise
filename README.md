@@ -1,8 +1,15 @@
-# ShadeWise Atlas
+# ShadeWise Atlas 3D
 
 **How much more of a public space will be shaded when people actually use it?** Compare design alternatives on a map, measure a priority area and take the results into a planning meeting.
 
 ![Three-dimensional Boston plaza study and side-by-side shade figures](docs/images/planner.png)
+
+## Start with a published height
+
+1. Open **release/ShadeWise.html** and choose **Explore India in 3D**.
+2. Select Gateway of India, India Gate, Qutb Minar or Charminar and choose **Open site**. Select **Survey grid** for an offline model when imagery is unavailable.
+3. Shift-drag to orbit. Move the timeline to see how the shadow passes through openings. Click the height badge or a building to inspect its source and projected distance. Apply an independently known height to test the difference and use **Restore** to revert.
+4. Open **Site** to check data coverage. [Height sources and validation](docs/HEIGHTS.md) explain how the four landmarks, OSM records and estimates differ and give the independent JPL checks. Only the landmark heights have the published references listed here. Maps elsewhere use available building records and estimates. Facades and intermediate dimensions are modelled.
 
 ## Search an address and watch the shadows move
 
@@ -18,7 +25,7 @@ The image is a satellite or aerial mosaic. Photographed shadows stay fixed. The 
 
 1. Double-click **ShadeWise.html** from the offline release in a modern browser with WebGL 2 enabled. If you downloaded the source repository, build it using the instructions below. No sign-in or API key is needed.
 2. The example opens at **City Hall Plaza, Boston**, on 21 June 2026 at 4:30 PM. The MassGIS aerial is real. The modelled trees, canopies, activity areas and heights are illustrative design assumptions.
-3. Switch between **Baseline** and **Proposed**. Shaded ground rises from **16.9% to 28.5%**, a difference of roughly **726 m²** across the 92 × 68 m study area. This is a model comparison, not a field measurement.
+3. Switch between **Baseline** and **Proposed**. Shaded ground rises from **16.8% to 28.4%**, a difference of roughly **726 m²** across the 92 × 68 m study area. This is a model comparison, not a field measurement.
 4. Drag the ground to pan, Shift-drag to orbit, or use the toolbar to rotate, zoom, measure and switch to 2D. On a keyboard, focus the viewport, use arrows to pan, Shift with arrows to orbit and plus or minus to zoom. Escape restores the home view.
 5. Scrub the timeline or press play. The gold path shows solar movement. The blue overlay indicates projected shade. The **Shade hours** layer maps accumulated shade from 09:00 through 16:30 at 30-minute intervals. The right panel retains the selected-time figures.
 6. Choose **Suggest placement**. Inspect the extra 6 × 4 m canopy and the expected mean zone gain. Switch between the selected time and the 09–17 daylight average, then **Apply** or **Cancel**. The search ranks a finite set of candidates. It cannot establish a global optimum.
@@ -72,6 +79,7 @@ On macOS or Linux use `npm` and `npx` without `.cmd`, and `export PLAYWRIGHT_BRO
 | `npm run check`                    | Check formatting, lint with zero warnings allowed, run strict TypeScript, unit tests and build                        |
 | `npm test`                         | Run pure model, project and geographic tests                                                                          |
 | `npm run build`                    | Create a hosted build in dist and a standalone release/ShadeWise.html                                                 |
+| `npm run test:landmarks`           | Test four live Indian 3D landmark studies, shadows, height controls and project downloads in the standalone release.  |
 | `npm run test:india`               | Opt-in, low-volume live checks on three public Indian locations using the built HTML. Requires Chromium and internet. |
 | `npm run test:browser`             | Exercise the production planner, offline file, data exchange, print view, assistive rules and responsive sizes        |
 | `npm run preview`                  | Serve dist locally on loopback                                                                                        |
@@ -84,7 +92,7 @@ The offline file intentionally bundles the photo, city catalogue, Three.js and f
 
 - [Atlas services](src/atlas.ts) and [map calculations](src/model/atlas.ts) validate geocoding responses, wrap tile columns at the date line and crop a map window in Web Mercator. A fixed list of providers is used. The imagery layer can be toggled without a network request.
 
-- [Solar position](src/model/solar.ts) uses a NOAA fractional-year approximation, UTC year rollover, longitude, declination and the equation of time. Elevation and clockwise azimuth are calculated at the selected minute. Ten-minute bands approximate the timeline. Polar day and night are supported. Named city offsets are evaluated at 12:00 UTC for the chosen date. A single study day uses one offset and cannot represent a clock transition within the day.
+- [Solar position](src/model/solar.ts) uses the Meeus-based NOAA solar calculator with Julian centuries, UTC year rollover, longitude, declination and the equation of time. Elevation and clockwise azimuth are calculated at the selected minute. Ten-minute bands approximate the timeline. Polar day and night are supported. Named city offsets are evaluated at 12:00 UTC for the chosen date. A single study day uses one offset and cannot represent a clock transition within the day.
 - [Geometry](src/model/geometry.ts) and [site rules](src/model/site.ts) use metres east and south from the northwest corner. Projection length is height divided by the tangent of elevation. A solid building includes its footprint and walls. For concave footprints the model combines the ground outline with projected wall faces. Interior courtyard holes are omitted. Trees use an opaque crown disc at 75% of their height. The canopy calculation uses a thin horizontal roof.
 - [Geographic context](src/world.ts) decodes up to four provider tiles on demand. [Three.js rendering](src/scene.ts) and [map interactions](src/Map.tsx) share an orthographic camera. The detailed appearance of walls, leaves and fabric is illustrative. Source photos can contain captured shadows that do not move. Only computed geometry contributes to the figures.
 - [Project calculations](src/model/project.ts) sample a union of shadow polygons once per cell. Instantaneous coverage uses a 384 × 240 grid, with 96 × 64 per zone. At least half means mostly shaded. The chart uses 144 × 96 and the heatmap 180 × 128. Night samples are blank in the CSV and excluded from the 09–17 average. The profile marker follows the nearest half hour. Ground under buildings counts towards coverage.
@@ -95,7 +103,7 @@ Limits include 64 objects per plan, eight zones, site width 16–300 m, depth 12
 
 ## Security and privacy
 
-Startup is local. No automatic geolocation, analytics, cookies, paid APIs, secrets or project upload are required. Static hosting still receives ordinary page and asset requests. The production connection policy allows Photon for submitted search text, OpenFreeMap for nearby vector tiles, and Esri for imagery tiles and credit metadata. The providers receive your network address. No search is sent while typing. Avoid sensitive addresses. Coordinates, site photos, saved designs and downloads may be sensitive. Keep them off public repositories. Users can delete saved revisions. A shared browser profile provides no account isolation.
+Startup is local. No automatic geolocation, analytics, cookies, paid APIs, secrets or project upload are required. Static hosting still receives ordinary page and asset requests. The production connection policy allows the Overture Maps public buildings archive on AWS for nearby height data, Photon for submitted search text, OpenFreeMap for nearby vector tiles, and Esri for imagery tiles and credit metadata. The providers receive your network address. No search is sent while typing. Avoid sensitive addresses. Coordinates, site photos, saved designs and downloads may be sensitive. Keep them off public repositories. Users can delete saved revisions. A shared browser profile provides no account isolation.
 
 Imported projects are bounded by file size, schema, counts, geometry, image data URI formats and numeric ranges. Input text renders through React. The hosted build uses a restrictive meta content security policy. The standalone file authorises its own scripts and styles by hash. The build generates licence notices and dist/_headers for compatible hosts. GitHub Pages cannot apply custom response headers from that file. Use a configurable host to enforce response-only policies such as frame restrictions.
 

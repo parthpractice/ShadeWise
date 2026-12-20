@@ -1,3 +1,5 @@
+import { heightData } from './heightData.ts'
+import { withLandmarks } from './model/landmarks.ts'
 import { VectorTile } from '@mapbox/vector-tile'
 import { PbfReader } from 'pbf'
 import { clamp, round, type Block } from './model/site.ts'
@@ -33,8 +35,10 @@ export async function loadWorld(lat: number, lon: number, signal: AbortSignal): 
   const span = Math.min(620, metres * 0.98),
     r = span / (2 * metres)
   const tasks = []
+  const coords: { x: number; y: number }[] = []
   for (let x = Math.floor(cx - r); x <= Math.floor(cx + r); x++)
     for (let y = Math.floor(cy - r); y <= Math.floor(cy + r); y++) {
+      coords.push({ x, y })
       const url = tiles
         .replace('{z}', '14')
         .replace('{x}', String((x + n) % n))
@@ -48,6 +52,7 @@ export async function loadWorld(lat: number, lon: number, signal: AbortSignal): 
         }),
       )
     }
+  const heights = heightData(coords, cx, cy, metres, signal).catch(() => undefined)
   const chunks = await Promise.all(tasks)
   const bitmap = document.createElement('canvas')
   bitmap.width = bitmap.height = 1800
@@ -58,7 +63,7 @@ export async function loadWorld(lat: number, lon: number, signal: AbortSignal): 
   ctx.scale(1800 / span, 1800 / span)
   ctx.lineJoin = 'round'
   ctx.lineCap = 'round'
-  const blocks: Block[] = [],
+  const blocks: (Block & { tileId?: number })[] = [],
     seen = new Set<string>()
   const labels: { point: { x: number; y: number }; text: string; angle: number }[] = []
   for (const name of [
@@ -151,7 +156,16 @@ export async function loadWorld(lat: number, lon: number, signal: AbortSignal): 
             const key = points[0].x + ' ' + points[0].y + ' ' + points.length
             if (!seen.has(key)) {
               seen.add(key)
-              blocks.push({ h, points })
+              const base = Number(f.properties.render_min_height)
+              const tint = String(f.properties.colour)
+              blocks.push({
+                h,
+                points,
+                tileId: f.id,
+                base: base > 0 && base < h ? base : undefined,
+                tint: /^#[0-9a-f]{6}$/i.test(tint) ? tint : undefined,
+                origin: f.properties.render_height ? 'map' : 'default',
+              })
             }
           }
         } else {
@@ -192,9 +206,15 @@ export async function loadWorld(lat: number, lon: number, signal: AbortSignal): 
   }
   const distance = (b: Block) => Math.min(...b.points.map((p) => Math.hypot(p.x, p.y)))
   blocks.sort((a, b) => distance(a) - distance(b))
+  const enrich = await heights
+  const mapped = blocks.slice(0, 260).map((b) => {
+    const item = (enrich ? enrich(b) : b) as Block & { tileId?: number }
+    delete item.tileId
+    return item
+  })
   return {
     surface: { span, depth: span, image: bitmap.toDataURL('image/webp', 0.91) },
-    blocks: blocks.slice(0, 260),
+    blocks: withLandmarks(mapped, lat, lon),
   }
 }
 

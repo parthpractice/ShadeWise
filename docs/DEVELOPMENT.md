@@ -66,3 +66,9 @@ The release includes a local application, source and evidence, with deployment a
 ## 20 December 2026 · Atlas 3D
 
 Preserved Atlas at 2044cb2. Verified the app and evidence hashes and a Git history bundle, then created this independent copy. Next steps are building-height provenance, realistic surfaces and direct-light shadows, followed by Indian location checks against published heights and solar references.
+
+### Implementation and review
+
+Inspected public building layers and their usage terms. Chose Overture building records over another layer that generates default heights. Used the published 16 December Overture archive to keep the data vintage fixed. The official PMTiles package uses fflate. Reviewed npm metadata and included licence notices. Added height source labels, raised sections, editable heights, four architectural profiles, facade materials, solar shadow maps and a more precise Julian-century calculation.
+
+The first draft had a type error in an arch helper and an invalid pointer reference. Both were fixed. A test expected overhead sunlight through an arch with a closed roof. Corrected the assertion and added a low-angle ray through the actual opening. Initial browser review prompted a smoother soffit curve, masonry finishes around the Qutb complex and clearer provenance in reports. The new solar calculation changes the Boston reference result from 16.9% and 28.5% to 16.8% and 28.4%.

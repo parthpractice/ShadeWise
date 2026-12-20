@@ -11,6 +11,8 @@ import {
   type Zone,
   type Block,
 } from './site.ts'
+import { supportsHeight } from './heights.ts'
+import { validLandmark } from './landmarks.ts'
 import { inRange, sunAt } from './solar.ts'
 import { contextShadows, coverage, shadow, corners } from './geometry.ts'
 
@@ -248,12 +250,15 @@ export function parseProject(text: string): Project {
       s.blocks !== undefined &&
       (!Array.isArray(s.blocks) ||
         s.blocks.length > 260 ||
+        s.blocks.filter((b) => b.landmark !== undefined).length > 1 ||
         !s.blocks.every(
           (b) =>
             inRange(b.h, 1, 900) &&
             Array.isArray(b.points) &&
             inRange(b.points.length, 3, 160) &&
-            b.points.every((pt) => inRange(pt.x, -3500, 3500) && inRange(pt.y, -3500, 3500)),
+            b.points.every((pt) => inRange(pt.x, -3500, 3500) && inRange(pt.y, -3500, 3500)) &&
+            supportsHeight(b) &&
+            validLandmark(b, s.lat, s.lon),
         ))
     )
       throw Error()

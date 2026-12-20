@@ -1,3 +1,4 @@
+import { solids } from './landmarks.ts'
 import type { Sun } from './solar.ts'
 import { bounds, zones, type Site, type Rect, type Item } from './site.ts'
 export type Point = { x: number; y: number }
@@ -134,7 +135,32 @@ export function contextShadows(s: Site, sun: Sun): Polygon[] {
   for (const block of s.blocks ?? []) {
     const v = displacement(sun, block.h)
     if (!v) continue
-    const p = block.points.map((a) => ({ x: a.x + s.width / 2, y: a.y + s.depth / 2 }))
+    if (block.landmark) {
+      // Project the same major solids used for rendering, preserving arch openings and taper.
+      const project = (pt: Point, h: number) => ({
+        x: pt.x + s.width / 2 + (v.x * h) / block.h,
+        y: pt.y + s.depth / 2 + (v.y * h) / block.h,
+      })
+      for (const part of solids(block)) {
+        if (part.detail) continue
+        const ring = clip(
+          hull([
+            ...part.bottom.map((p) => project(p, part.low)),
+            ...part.top.map((p) => project(p, part.high)),
+          ]),
+          s,
+        )
+        if (ring.length >= 3) out.push(ring)
+      }
+      continue
+    }
+    const ratio = (block.base ?? 0) / block.h
+    const p = block.points.map((a) => ({
+      x: a.x + s.width / 2 + v.x * ratio,
+      y: a.y + s.depth / 2 + v.y * ratio,
+    }))
+    v.x *= 1 - ratio
+    v.y *= 1 - ratio
     if (
       p.every((a) => Math.max(a.x, a.x + v.x) < 0) ||
       p.every((a) => Math.min(a.x, a.x + v.x) > s.width) ||

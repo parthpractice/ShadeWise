@@ -195,9 +195,11 @@ export function Help() {
         Aerial imagery from the Bureau of Geographic Information (MassGIS), Commonwealth of
         Massachusetts, Executive Office of Technology and Security Services, 2025. Place index from
         GeoNames under CC BY 4.0. OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors, ODbL.
-        Address search by Photon. Satellite and aerial mosaic imagery from Esri World Imagery and
-        contributors. Photographed shadows stay fixed. Only the simulated layer changes with time.
-        Details and licences in the project documentation.
+        Map loads also request building height data from Overture Maps on AWS. Select a mapped
+        building to see its source or enter a known height. Address search by Photon. Satellite and
+        aerial mosaic imagery from Esri World Imagery and contributors. Photographed shadows stay
+        fixed. Only the simulated layer changes with time. Details and licences in the project
+        documentation.
       </p>
     </div>
   )

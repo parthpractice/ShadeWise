@@ -3,6 +3,8 @@ import { ArrowRight, Check, Globe2, ImagePlus, MapPin, Search } from 'lucide-rea
 import { catalogue, findCities, nearest } from './model/catalogue.ts'
 import { offsetOn, translate, resize, validZone, type Project } from './model/project.ts'
 import { numeric, round, validSite, zones, type Site, type Zone } from './model/site.ts'
+import { ids, monuments, withLandmarks } from './model/landmarks.ts'
+import { origin } from './model/heights.ts'
 import { decodePhoto, loadWorld } from './world.ts'
 import { imagery, lookupAddress } from './atlas.ts'
 import { matchNotice, type Address, type Imagery } from './model/atlas.ts'
@@ -161,7 +163,7 @@ export function Location({ project: p, save }: { project: Project; save: (p: Pro
       depth: studyDepth,
       offset: numeric(offset),
       zoneId: zone || undefined,
-      blocks: [],
+      blocks: kind === 'grid' ? withLandmarks([], coords.lat, coords.lon) : [],
     }
     if (!valid || !validSite(s)) {
       fail('Check latitude (±90), longitude (±180) and UTC offset (−12 to +14 in quarter hours).')
@@ -203,7 +205,13 @@ export function Location({ project: p, save }: { project: Project; save: (p: Pro
         fail('Load the map first or choose the offline survey grid.')
         return
       }
-      s.blocks = map.blocks
+      // Reopening imagery for the same saved study preserves its exact height assumptions.
+      const reload =
+        keep &&
+        p.source === 'world' &&
+        Math.abs(p.site.lat - s.lat) < 0.000001 &&
+        Math.abs(p.site.lon - s.lon) < 0.000001
+      s.blocks = reload && p.site.blocks?.length ? p.site.blocks : map.blocks
       surface = map.surface
     }
     save({
@@ -246,7 +254,41 @@ export function Location({ project: p, save }: { project: Project; save: (p: Pro
         </button>
       </form>
       <small>Search sends your query to Photon (OpenStreetMap). Typing stays on this device.</small>
-      {!query && (
+      {!query && !map && !busy && (
+        <>
+          <div className="monumentHeading">
+            India · 3D landmarks <small>Published overall heights</small>
+          </div>
+          <div className="monumentGrid">
+            {ids.map((id) => {
+              const m = monuments[id]
+              return (
+                <button
+                  type="button"
+                  key={id}
+                  aria-label={'View ' + m.name}
+                  onClick={() => {
+                    setPoint(m.lat, m.lon, m.name + ', ' + m.city + ', India', 'Asia/Kolkata')
+                    copy(false)
+                    source('satellite')
+                    void load(m.lat, m.lon, 'satellite')
+                  }}
+                >
+                  <strong>{m.name}</strong>
+                  <span>
+                    {m.city} · {m.h} m
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+          <small>
+            Choose a landmark to load Esri imagery, OpenFreeMap geometry and Overture building
+            records. Survey grid keeps the landmark available offline.
+          </small>
+        </>
+      )}
+      {!query && !map && !busy && (
         <div className="quickCities">
           {[
             'Mahatma Gandhi Road, Bengaluru',
@@ -267,7 +309,7 @@ export function Location({ project: p, save }: { project: Project; save: (p: Pro
       {!!remote?.length && (
         <>
           <p className="resultHint">
-            Select a match to load imagery from Esri and buildings from OpenFreeMap.
+            Select a match to load Esri imagery, OpenFreeMap buildings and Overture height data.
           </p>
           <div className="matches addressHits" aria-label="Address matches">
             {remote.map((a, i) => (
@@ -416,6 +458,11 @@ export function Location({ project: p, save }: { project: Project; save: (p: Pro
                 {map.satellite && <>Powered by Esri · {map.satellite.credit} · </>}OpenFreeMap · ©
                 OpenMapTiles · © OpenStreetMap contributors
               </small>
+              <div className="evidenceCount">
+                {map.blocks.filter((b) => origin(b) === 'published').length} published ·{' '}
+                {map.blocks.filter((b) => origin(b) === 'osm').length} with OSM height tags ·
+                Remaining heights estimated
+              </div>
               {!map.blocks.length && (
                 <p className="lookupNote">
                   No mapped buildings found. Only objects you add will cast shadows.
@@ -424,9 +471,9 @@ export function Location({ project: p, save }: { project: Project; save: (p: Pro
             </>
           )}
           <small className="networkNote">
-            Map requests reveal the nearby area to OpenFreeMap
-            {kind === 'satellite' ? ' and Esri' : ''}. Buildings follow mapped footprints with
-            estimated heights.{' '}
+            Map requests reveal the nearby area to OpenFreeMap, Overture on AWS
+            {kind === 'satellite' ? ' and Esri' : ''}. Heights use published or tagged values where
+            available and estimates elsewhere.{' '}
             {kind === 'satellite' && (
               <>
                 Satellite or aerial imagery is for on-screen viewing.{' '}
@@ -524,7 +571,7 @@ export function Location({ project: p, save }: { project: Project; save: (p: Pro
         ))}
       <label className="check">
         <input type="checkbox" checked={keep} onChange={(e) => copy(e.target.checked)} />
-        Copy current zones and planning objects
+        Keep current zones and objects, including saved heights at the same site
       </label>
       <small>Opening a site replaces the current workspace. Save any changes first.</small>
       {!mapped && error && (

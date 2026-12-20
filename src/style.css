@@ -2216,3 +2216,196 @@ dialog:has(.locationForm) {
     font-size: 12px;
   }
 }
+
+/* Height inspection and direct landmark studies */
+.monumentGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin: 9px 0;
+}
+.monumentGrid button {
+  background: #eff5f3;
+  border: 1px solid #d4e4df;
+  padding: 10px 12px;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+  white-space: normal;
+}
+.monumentGrid button:hover {
+  background: #d8ebe3;
+  border-color: #739988;
+}
+.monumentGrid strong {
+  font-size: 13px;
+  color: #135c52;
+}
+.monumentGrid span {
+  color: #486467;
+  font-size: 11px;
+}
+.monumentHeading {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 14px;
+}
+.monumentHeading small {
+  font-weight: 450;
+}
+.evidenceCount {
+  padding: 8px 10px;
+  font-size: 12px;
+  color: #214b43;
+  background: #eef6f2;
+  margin-top: 6px;
+  border-radius: 6px;
+}
+.landmarkLaunch,
+.heightInspector {
+  position: absolute;
+  left: 19px;
+  top: 71px;
+  z-index: 5;
+}
+.landmarkLaunch {
+  gap: 8px;
+  font-size: 12px;
+  min-height: 37px;
+  padding: 7px 11px;
+  max-width: calc(100% - 100px);
+  text-align: left;
+  white-space: normal;
+}
+.landmarkLaunch svg {
+  color: #ffd081;
+  width: 17px;
+}
+.landmarkLaunch span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.landmarkLaunch small {
+  font-size: 10.5px;
+  color: #ffc461;
+}
+.heightInspector {
+  width: 274px;
+  max-width: calc(100% - 90px);
+  padding: 11px 15px 13px;
+  max-height: calc(100% - 104px);
+  overflow-y: auto;
+  box-shadow: 0 8px 24px #07171f30;
+  background: #14232af5;
+}
+.heightInspector .row {
+  font-size: 14px;
+  margin: 0 0 5px;
+}
+.heightInspector .row button {
+  min-height: 29px;
+  padding: 4px;
+}
+.heightInspector small {
+  font-size: 11px;
+  line-height: 1.42;
+  color: #e2eaee;
+  display: block;
+}
+.heightInspector a {
+  color: #a6e5da;
+}
+.heightInspector select,
+.heightInspector input {
+  color: #1c2b31;
+  background: #f3f7f6;
+  width: 100%;
+  height: 32px;
+  border: 0;
+  border-radius: 5px;
+  font-size: 12px;
+  padding: 5px;
+}
+.heightLine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 11px 0 6px;
+  font-size: 12px;
+}
+.heightLine b {
+  font-size: 23px;
+  color: #ffca64;
+  letter-spacing: -0.6px;
+}
+.heightInspector .sunLength {
+  font-size: 12px;
+  margin: 10px 0 13px;
+  color: #ffda93;
+}
+.heightInspector form {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+}
+.heightInspector label {
+  font-size: 11px;
+  line-height: 1.35;
+}
+.heightInspector input {
+  margin-top: 4px;
+}
+.heightInspector form button.accent {
+  color: #16242c;
+  background: #ffc35b;
+  font-size: 12px;
+  min-height: 32px;
+}
+.heightInspector .restoreHeight {
+  margin-top: 9px;
+  font-size: 11px;
+  min-height: 26px;
+  padding: 1px;
+  color: #b0e6dc;
+  text-decoration: underline;
+}
+@media (max-width: 900px) {
+  .landmarkLaunch,
+  .heightInspector {
+    left: 12px;
+    top: 63px;
+  }
+  .landmarkLaunch {
+    font-size: 11px;
+    min-height: 30px;
+  }
+}
+@media (max-width: 620px) {
+  .landmarkLaunch,
+  .heightInspector {
+    left: 10px;
+    top: 53px;
+  }
+  .landmarkLaunch {
+    padding: 6px 9px;
+  }
+  .heightInspector {
+    max-width: calc(100% - 67px);
+    max-height: calc(100% - 64px);
+  }
+  .landmarkLaunch small {
+    display: none;
+  }
+  .monumentGrid button {
+    padding: 8px;
+  }
+  .monumentGrid strong {
+    font-size: 12px;
+  }
+}

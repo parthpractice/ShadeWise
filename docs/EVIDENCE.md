@@ -1,6 +1,6 @@
 # Codex evidence log
 
-This independent edition is **ShadeWise Atlas**. The earlier ShadeWise 2 release is preserved. The first entries describe the earlier illustrated planner. The geographic revision and its validation follow the original lifecycle record. Older screenshots and instructions remain available in the earlier commits.
+This independent edition is **ShadeWise Atlas 3D**. The preceding Atlas edition is archived separately. The earlier ShadeWise 2 release is preserved. The first entries describe the earlier illustrated planner. The geographic revision and its validation follow the original lifecycle record. Older screenshots and instructions remain available in the earlier commits.
 
 ## 19 December 2026
 
@@ -130,3 +130,7 @@ A concurrent repeat incurred browser startup timeouts. Sequential reruns succeed
 ## 20 December 2026 · Atlas 3D scope
 
 Understand and plan. The owner wants more lifelike 3D buildings, real height information and improved moving shadows in a separate copy. Inspected the existing orthographic WebGL scene, vector tile pipeline and calculation model. Preserved the Atlas source history and binaries. Exact model, speed, reasoning settings, duration, tokens and cost are not available. No extra agents used.
+
+### Atlas 3D build and review
+
+Reviewed public district, tourism and archaeology references for the four landmarks, Overture building tiles, OpenMapTiles rendering defaults, the PMTiles licence and the NOAA solar method. Used browser rendering, synthetic geometry tests, TypeScript, Git, npm audit and JPL Horizons. The first live pass completed three landmark cases. A startup click timed out on Mumbai before map requests, prompting a sequential rerun. The [validation document](HEIGHTS.md) records source URLs, geometry assumptions, public reference coordinates and test tolerances.

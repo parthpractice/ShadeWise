@@ -16,3 +16,7 @@ The second iteration adds a georeferenced 3D workspace, local revisions, an imag
 ## Atlas extension
 
 Understand and plan around the missing address workflow. Build an explicit geocoder, imagery and mapped geometry overlay. Test Indian locations and precision, date-line, polar and outage cases. Review provider terms and prevent image retention. Document the mapping limits and ship a second, independent build. Keep automated fixtures deterministic and run public-service checks only on request.
+
+## Atlas 3D · 20 December
+
+Retain the earlier version. Match height records with independent geometry checks, add editable provenance, reconstruct four Indian landmarks from documented heights, refine the solar model and test against independent observer positions. Check height restoration and local projects in Chromium. Ship the independent build with evidence, licence notices, the existing CI workflow and separate opt-in live tests.

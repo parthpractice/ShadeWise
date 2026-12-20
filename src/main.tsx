@@ -18,6 +18,7 @@ import {
   X,
 } from 'lucide-react'
 import { createItem, fit, limit, names, type Item, type Kind } from './model/site.ts'
+import { changeHeight } from './model/heights.ts'
 import { sunAt } from './model/solar.ts'
 import { measure, shadow, type Point } from './model/geometry.ts'
 import { suggest, type Suggestion } from './model/placement.ts'
@@ -252,7 +253,7 @@ function App() {
         </div>
       </header>
       <main>
-        <h1 className="sr">ShadeWise solar planning studio</h1>
+        <h1 className="sr">ShadeWise Atlas 3D solar planning studio</h1>
         <div className="workspace">
           <section className="viewArea" aria-label="Three-dimensional site model">
             <SiteMap
@@ -274,6 +275,15 @@ function App() {
               canvas={canvas}
               stop={() => play(false)}
               contextOn={contextOn}
+              setHeight={(i, h) =>
+                commit({
+                  ...p,
+                  site: {
+                    ...p.site,
+                    blocks: p.site.blocks?.map((b, j) => (i === j ? changeHeight(b, h) : b)),
+                  },
+                })
+              }
               setContext={(v) => {
                 commit({ ...p, context: v })
               }}
@@ -359,7 +369,7 @@ function App() {
                 ? (p.satellite ? 'Satellite' : 'Streets') +
                   ' · ' +
                   (s.blocks?.length ?? 0) +
-                  ' mapped footprints · Estimated heights'
+                  ' mapped footprints · Inspect height sources'
                 : p.source === 'photo'
                   ? 'Local aerial · Verify scale'
                   : 'Survey grid · Offline'}

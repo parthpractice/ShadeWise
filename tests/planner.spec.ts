@@ -7,7 +7,7 @@ const button = (page: Page, name: string) => page.getByRole('button', { name, ex
 const coverage = (page: Page) => page.getByTestId('coverage')
 async function launch(page: Page) {
   await page.goto('/')
-  await expect(coverage(page)).toHaveText('28.5%')
+  await expect(coverage(page)).toHaveText('28.4%')
 }
 test('loads the aerial locally, compares plans and applies a preview with undo and redo', async ({
   page,
@@ -20,9 +20,9 @@ test('loads the aerial locally, compares plans and applies a preview with undo a
   })
   const response = await page.goto('/')
   expect(response?.headers()['x-content-type-options']).toBe('nosniff')
-  await expect(coverage(page)).toHaveText('28.5%')
+  await expect(coverage(page)).toHaveText('28.4%')
   await button(page, 'Baseline').click()
-  await expect(coverage(page)).toHaveText('16.9%')
+  await expect(coverage(page)).toHaveText('16.8%')
   await button(page, 'Proposed').click()
   await button(page, 'Suggest placement').click()
   await expect(page.getByText('Canopy preview')).toBeVisible()
@@ -30,11 +30,11 @@ test('loads the aerial locally, compares plans and applies a preview with undo a
   await expect(page.getByText(/16 daylight samples/)).toBeVisible()
   await button(page, 'Selected time').click()
   await button(page, 'Apply').click()
-  await expect(coverage(page)).not.toHaveText('28.5%')
+  await expect(coverage(page)).not.toHaveText('28.4%')
   await button(page, 'Undo').click()
-  await expect(coverage(page)).toHaveText('28.5%')
+  await expect(coverage(page)).toHaveText('28.4%')
   await button(page, 'Redo').click()
-  await expect(coverage(page)).not.toHaveText('28.5%')
+  await expect(coverage(page)).not.toHaveText('28.4%')
   expect(faults).toEqual([])
 })
 test('daylight, night, keyboard and playback', async ({ page }) => {
@@ -100,7 +100,7 @@ test('edit an activity zone and save an independent baseline', async ({ page }) 
   await button(page, 'Save proposal as baseline').click()
   await button(page, 'Replace baseline').click()
   await button(page, 'Baseline').click()
-  await expect(coverage(page)).toHaveText('28.5%')
+  await expect(coverage(page)).toHaveText('28.4%')
 })
 test('offline catalogue, correct zone offset, invalid coordinates and polar night', async ({
   page,
@@ -167,7 +167,7 @@ test('revision library and portable project exchange with untrusted file rejecti
   await button(page, 'Save project').click()
   await expect(page.locator('.revision')).toHaveCount(1)
   await page.locator('.revision button').first().click()
-  await expect(coverage(page)).toHaveText('28.5%')
+  await expect(coverage(page)).toHaveText('28.4%')
 })
 test('report, numeric CSV and valid GeoJSON downloads', async ({ page }) => {
   await launch(page)
@@ -202,7 +202,7 @@ test('guided review and resettable study', async ({ page }) => {
   await button(page, 'City Hall Plaza').click()
   await button(page, 'Restore Boston study').click()
   await button(page, 'Restore study').click()
-  await expect(coverage(page)).toHaveText('28.5%')
+  await expect(coverage(page)).toHaveText('28.4%')
 })
 for (const width of [320, 390, 768, 1024, 1440])
   test('responsive layout and settings at ' + width + 'px', async ({ page }) => {
@@ -228,10 +228,10 @@ test('offline HTML renders without a network and can apply a canopy', async ({ p
   })
   await context.setOffline(true)
   await page.goto(pathToFileURL(resolve('release/ShadeWise.html')).href)
-  await expect(coverage(page)).toHaveText('28.5%')
+  await expect(coverage(page)).toHaveText('28.4%')
   await button(page, 'Suggest placement').click()
   await button(page, 'Apply').click()
-  await expect(coverage(page)).not.toHaveText('28.5%')
+  await expect(coverage(page)).not.toHaveText('28.4%')
   expect(faults).toEqual([])
 })
 
@@ -271,5 +271,5 @@ test('the overhead fallback remains editable if WebGL is unavailable', async ({ 
   await expect(page.getByText(/Plan fallback/)).toBeVisible()
   await button(page, 'Suggest placement').click()
   await button(page, 'Apply').click()
-  await expect(coverage(page)).not.toHaveText('28.5%')
+  await expect(coverage(page)).not.toHaveText('28.4%')
 })

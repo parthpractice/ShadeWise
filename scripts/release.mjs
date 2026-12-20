@@ -28,19 +28,23 @@ const packages = [
   'three',
   '@mapbox/point-geometry',
   'pbf',
+  'fflate',
   'protocol-buffers-schema',
   '@mapbox/vector-tile',
 ]
-const notices = packages
-  .map(
-    (n) =>
-      n +
-      '\n' +
-      read('node_modules/' + n + (n === '@mapbox/vector-tile' ? '/LICENSE.txt' : '/LICENSE')),
-  )
-  .join('\n\n')
+const notices =
+  packages
+    .map(
+      (n) =>
+        n +
+        '\n' +
+        read('node_modules/' + n + (n === '@mapbox/vector-tile' ? '/LICENSE.txt' : '/LICENSE')),
+    )
+    .join('\n\n') +
+  '\n\npmtiles\n' +
+  read('docs/PMTiles-LICENSE.txt')
 const restriction =
-  "default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src https://tiles.openfreemap.org https://photon.komoot.io https://server.arcgisonline.com https://static.arcgis.com; img-src data: blob:; font-src 'self' data:; "
+  "default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com https://tiles.openfreemap.org https://photon.komoot.io https://server.arcgisonline.com https://static.arcgis.com; img-src data: blob:; font-src 'self' data:; "
 const hosted = restriction + "script-src 'self'; style-src 'self'"
 function withPolicy(source, policy) {
   return source.replace(

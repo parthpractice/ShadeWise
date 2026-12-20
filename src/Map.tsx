@@ -21,6 +21,9 @@ import {
   TreeDeciduous,
   X,
 } from 'lucide-react'
+import { HeightInspector } from './HeightInspector.tsx'
+import { buildingCentre, origin } from './model/heights.ts'
+import { monuments } from './model/landmarks.ts'
 import { clamp, fit, limit, round, zones, type Item, type Kind } from './model/site.ts'
 import { sunAt, type Sun as Solar } from './model/solar.ts'
 import { corners, type Polygon, type Point } from './model/geometry.ts'
@@ -52,6 +55,7 @@ type Props = {
   zone: (i: number) => void
   canvas: RefObject<HTMLCanvasElement | null>
   stop: () => void
+  setHeight: (index: number, value?: number) => void
   setContext: (v: boolean) => void
   contextOn: boolean
 }
@@ -82,6 +86,7 @@ export function SiteMap({
   stop,
   contextOn,
   setContext,
+  setHeight,
 }: Props) {
   const [streets, displayStreets] = useState<Project['satellite']>()
   const p = useMemo(
@@ -96,6 +101,7 @@ export function SiteMap({
   const [fallback, setFallback] = useState(false)
   const [dims, resize] = useState({ w: 900, h: 600 })
   const [camera, set] = useState<View>(home)
+  const [inspected, inspect] = useState<number>()
   const [layers, toggle] = useState(false)
   const [labels, mark] = useState(true)
   const [path, pathOn] = useState(true)
@@ -114,6 +120,19 @@ export function SiteMap({
   } | null>(null)
   const s = p.site,
     { width: w, depth: d } = s
+  const blocks = s.blocks ?? []
+  const hero = blocks.find((b) => b.landmark)
+  const nearby =
+    hero && Math.hypot(buildingCentre(hero).x, buildingCentre(hero).y) < 44 ? hero : undefined
+  function firstView(): View {
+    if (!nearby?.landmark) return home
+    const yaw = 0.42 - monuments[nearby.landmark].yaw
+    const tilt = 0.935,
+      zoom = nearby.h > 62 ? 1.52 : nearby.h > 40 ? 1.7 : 2.15
+    const c = buildingCentre(nearby),
+      offset = -nearby.h * 0.43 * Math.tan(tilt)
+    return { yaw, tilt, zoom, x: c.x + Math.sin(yaw) * offset, y: c.y + Math.cos(yaw) * offset }
+  }
   const heatKey = [s.date, s.lat, s.lon, s.width, s.depth, s.offset].join('/')
   const heat = useMemo(
     () =>
@@ -153,10 +172,15 @@ export function SiteMap({
     }
   }, [canvas])
   useEffect(() => {
-    set(home)
+    set(firstView())
+    inspect(undefined)
+    mark(!nearby)
+    pathOn(!nearby)
+    showShade(true)
+    hours(false)
     measure([])
     tool('select')
-  }, [s.lat, s.lon])
+  }, [s.lat, s.lon, p.surface])
   useEffect(() => {
     if (!engine.current) return
     engine.current.update(
@@ -253,6 +277,10 @@ export function SiteMap({
       edit(a.obj)
       return
     }
+    if (a.mode === 'select' && contextOn) {
+      const index = engine.current?.buildingAt(a.x, a.y, a.f)
+      inspect(index)
+    }
     if (a.mode === 'measure') {
       measure(ruler.length === 1 ? [ruler[0], xy] : [xy])
       return
@@ -283,7 +311,7 @@ export function SiteMap({
       ? 'Aerial © MassGIS 2025'
       : p.source === 'world'
         ? (p.satellite ? 'Powered by Esri · ' + p.satellite.credit + ' · ' : '') +
-          'OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors'
+          'OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors · Overture Maps'
         : p.source === 'photo'
           ? 'Local orthophoto'
           : 'Survey grid · no imagery'
@@ -318,7 +346,8 @@ export function SiteMap({
         onKeyDown={(e) => {
           if (e.key === 'Escape') {
             choose('select')
-            set(home)
+            inspect(undefined)
+            set(firstView())
           }
           if (e.key === '+' || e.key === '=') zoom(1.2)
           if (e.key === '-') zoom(1 / 1.2)
@@ -437,6 +466,16 @@ export function SiteMap({
               fill="none"
             />
           )}
+          {inspected !== undefined && contextOn && blocks[inspected] && (
+            <polygon
+              fill="#f5bd4130"
+              stroke="#ffcc60"
+              strokeWidth="2"
+              points={blocks[inspected].points
+                .map((pt) => coords(screen(f, pt.x, pt.y, flat ? 0 : blocks[inspected].h)))
+                .join(' ')}
+            />
+          )}
           {path && (
             <g className="orbitPath">
               {day.map((v, i) => {
@@ -528,6 +567,55 @@ export function SiteMap({
           </button>
         </div>
       </div>
+      {p.source === 'boston' ? (
+        <button className="landmarkLaunch glass" onClick={changeLocation}>
+          <Building2 />
+          Explore India in 3D
+        </button>
+      ) : (
+        blocks.length > 0 &&
+        contextOn &&
+        (inspected === undefined || !blocks[inspected] ? (
+          <button
+            className="landmarkLaunch glass"
+            aria-label="Inspect building heights"
+            onClick={() => {
+              stop()
+              inspect(0)
+            }}
+          >
+            <Building2 />
+            <span>
+              {nearby ? nearby.label + ' · ' + nearby.h + ' m' : 'Inspect heights'}
+              <small>
+                {nearby
+                  ? origin(nearby) === 'published'
+                    ? 'Published height'
+                    : 'Entered height'
+                  : blocks.filter((b) => origin(b) === 'osm').length + ' OSM tags'}
+              </small>
+            </span>
+          </button>
+        ) : (
+          <HeightInspector
+            key={inspected + '-' + blocks[inspected].h}
+            blocks={blocks}
+            index={inspected}
+            sun={sun}
+            choose={(i) => {
+              inspect(i)
+              const c = buildingCentre(blocks[i])
+              set((v) => ({
+                ...v,
+                x: c.x - Math.sin(v.yaw) * blocks[i].h * 0.4 * Math.tan(v.tilt),
+                y: c.y - Math.cos(v.yaw) * blocks[i].h * 0.4 * Math.tan(v.tilt),
+              }))
+            }}
+            close={() => inspect(undefined)}
+            change={(h) => setHeight(inspected, h)}
+          />
+        ))
+      )}
       <div className="rail glass" role="toolbar" aria-label="Map tools">
         {modes.map(([id, Icon, title], i) => (
           <button

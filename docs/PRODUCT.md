@@ -1,4 +1,4 @@
-# ShadeWise Atlas · Product requirements
+# ShadeWise Atlas 3D · Product requirements
 
 A facilities manager or landscape planner needs to prioritise where a canopy or planting could improve a courtyard, school or civic space. The planner must be able to explain the trade-off to another stakeholder and keep a version of the assumptions behind the numbers.
 
@@ -10,6 +10,8 @@ A facilities manager or landscape planner needs to prioritise where a canopy or 
 4. Move through the day. Compare a shared baseline and proposal with total and zone-specific shade, a half-hourly profile and a cumulative daytime heatmap. Treat nighttime as unavailable.
 5. Preview a repeatable canopy search, showing candidates tested and the expected improvement in percentage points at the chosen time. Keep the user in control of acceptance.
 6. Save a browser revision, transfer a validated project file and export a report, CSV and footprint bounds for GIS. The default case and core calculations must work without network access.
+
+7. Inspect the source of mapped heights. Support published landmark profiles with shared visible and numerical geometry, editable height overrides, automatic recalculation and an offline study route. Distinguish reference angle checks from field validation.
 
 ## Operating limits
 

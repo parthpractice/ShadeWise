@@ -29,30 +29,38 @@ export function validClock(c: Clock) {
 const rad = Math.PI / 180
 const { sin, cos } = Math
 
-/** NOAA fractional-year approximation. Evaluate annual terms at the UTC instant,
+/** NOAA solar calculator using Julian centuries. Evaluate annual terms at the UTC instant,
  * then derive the local solar hour angle. No refraction or terrain correction. */
 export function sunAt(clock: Clock): Sun {
   if (!validClock(clock)) throw new RangeError('Check coordinates, date, time and UTC offset.')
   const { date, minute, offset, lat, lon } = clock
   const utc = Date.parse(date + 'T00:00:00Z') + (minute - offset * 60) * 60000
-  const year = new Date(utc).getUTCFullYear()
-  const start = Date.UTC(year, 0, 1)
-  const g = (2 * Math.PI * (utc - start - 43200000)) / (Date.UTC(year + 1, 0, 1) - start)
+  // Julian centuries from J2000. NOAA's Meeus-based calculator, geometric sun centre.
+  // No atmospheric refraction: project straight rays onto a level ground plane.
+  const t = (utc / 86400000 - 10957.5) / 36525
+  const longitude = ((280.46646 + t * (36000.76983 + 0.0003032 * t)) % 360) * rad
+  const anomaly = (357.52911 + t * (35999.05029 - 0.0001537 * t)) * rad
+  const ecc = 0.016708634 - t * (0.000042037 + 0.0000001267 * t)
+  const centre =
+    (1.914602 - t * (0.004817 + 0.000014 * t)) * sin(anomaly) +
+    (0.019993 - 0.000101 * t) * sin(2 * anomaly) +
+    0.000289 * sin(3 * anomaly)
+  const omega = (125.04 - 1934.136 * t) * rad
+  const apparent = longitude + (centre - 0.00569 - 0.00478 * sin(omega)) * rad
+  const tilt =
+    (23 +
+      (26 + (21.448 - t * (46.815 + t * (0.00059 - t * 0.001813))) / 60) / 60 +
+      0.00256 * cos(omega)) *
+    rad
+  const y = Math.tan(tilt / 2) ** 2
   const equation =
-    229.18 *
-    (0.000075 +
-      0.001868 * cos(g) -
-      0.032077 * sin(g) -
-      0.014615 * cos(2 * g) -
-      0.040849 * sin(2 * g))
-  const d =
-    0.006918 -
-    0.399912 * cos(g) +
-    0.070257 * sin(g) -
-    0.006758 * cos(2 * g) +
-    0.000907 * sin(2 * g) -
-    0.002697 * cos(3 * g) +
-    0.00148 * sin(3 * g)
+    (4 / rad) *
+    (y * sin(2 * longitude) -
+      2 * ecc * sin(anomaly) +
+      4 * ecc * y * sin(anomaly) * cos(2 * longitude) -
+      0.5 * y * y * sin(4 * longitude) -
+      1.25 * ecc * ecc * sin(2 * anomaly))
+  const d = Math.asin(sin(tilt) * sin(apparent))
   const h = ((minute + equation + 4 * lon - 60 * offset) / 4 - 180) * rad
   const p = lat * rad
   const east = -cos(d) * sin(h)

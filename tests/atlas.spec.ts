@@ -121,7 +121,7 @@ test('phone search handles no match, polar bounds and cancellation without repla
     await page.getByRole('dialog').evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
   ).toBe(true)
   await button(page, 'Close').click()
-  await expect(page.getByTestId('coverage')).toHaveText('28.5%')
+  await expect(page.getByTestId('coverage')).toHaveText('28.4%')
 })
 test('address service errors leave city search and offline study available', async ({ page }) => {
   await mockServices(page)

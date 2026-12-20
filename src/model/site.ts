@@ -2,7 +2,17 @@ import { inRange, validClock, type Clock } from './solar.ts'
 export type Kind = 'tree' | 'building' | 'canopy'
 export type Rect = { x: number; y: number; w: number; d: number }
 export type Item = Rect & { id: number; kind: Kind; h: number }
-export type Block = { points: { x: number; y: number }[]; h: number }
+export type Block = {
+  points: { x: number; y: number }[]
+  h: number
+  base?: number
+  floors?: number
+  origin?: import('./heights.ts').HeightSource
+  originalH?: number
+  landmark?: import('./landmarks.ts').LandmarkId
+  tint?: string
+  label?: string
+}
 export type Site = Clock & {
   width: number
   depth: number

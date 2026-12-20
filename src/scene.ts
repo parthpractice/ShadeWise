@@ -1,8 +1,9 @@
+import { massing } from './architecture.ts'
 import * as T from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import photo from './data/boston.jpg?inline'
 import { groundWidth, type Project } from './model/project.ts'
-import type { Block, Item, Site } from './model/site.ts'
+import type { Item, Site } from './model/site.ts'
 import { contextShadows, type Polygon } from './model/geometry.ts'
 import type { Sun } from './model/solar.ts'
 
@@ -78,86 +79,6 @@ function baseMesh(map: T.Texture | undefined, span: number, depth: number, x: nu
   mesh.rotation.x = -Math.PI / 2
   mesh.position.set(x, -0.065, y)
   return mesh
-}
-function massing(
-  blocks: Block[],
-  aerial: T.Texture | undefined,
-  plan: boolean,
-  satellite?: Project['satellite'],
-) {
-  const result = new T.Group()
-  const wallPositions: number[] = [],
-    wallUV: number[] = [],
-    roofs: number[] = [],
-    uv: number[] = []
-  for (const b of blocks) {
-    const pts = b.points.map((p) => new T.Vector2(p.x, p.y))
-    const h = plan ? 0.04 : b.h
-    for (let i = 0; i < pts.length; i++) {
-      const a = pts[i],
-        q = pts[(i + 1) % pts.length],
-        w = a.distanceTo(q) / 8,
-        v = h / 3.8
-      wallPositions.push(
-        a.x,
-        0,
-        a.y,
-        a.x,
-        h,
-        a.y,
-        q.x,
-        h,
-        q.y,
-        q.x,
-        h,
-        q.y,
-        q.x,
-        0,
-        q.y,
-        a.x,
-        0,
-        a.y,
-      )
-      wallUV.push(0, 0, 0, v, w, v, w, v, w, 0, 0, 0)
-    }
-    for (const tri of T.ShapeUtils.triangulateShape(pts, []))
-      for (const j of tri) {
-        const p = pts[j]
-        roofs.push(p.x, h, p.y)
-        if (satellite) uv.push(0.5 + p.x / satellite.span, 0.5 - p.y / satellite.depth)
-        else uv.push((p.x - 25.15) / groundWidth + 0.5, 0.5 - (p.y + 15.89) / groundWidth)
-      }
-  }
-  const geometry = (pos: number[], tex: number[]) => {
-    const geo = new T.BufferGeometry()
-    geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3))
-    geo.setAttribute('uv', new T.Float32BufferAttribute(tex, 2))
-    geo.computeVertexNormals()
-    return geo
-  }
-  if (wallPositions.length && !plan)
-    result.add(
-      new T.Mesh(
-        geometry(wallPositions, wallUV),
-        new T.MeshLambertMaterial({
-          map: satellite ? null : facade(),
-          side: T.DoubleSide,
-          color: satellite ? 0xb6bab9 : 0xe1e1de,
-        }),
-      ),
-    )
-  if (roofs.length)
-    result.add(
-      new T.Mesh(
-        geometry(roofs, uv),
-        new T.MeshBasicMaterial({
-          map: aerial ?? null,
-          side: T.DoubleSide,
-          color: aerial ? 0xf7f6f1 : 0xd6d9d7,
-        }),
-      ),
-    )
-  return result
 }
 function box(
   parent: T.Object3D,
@@ -330,6 +251,16 @@ export class Viewport {
       alpha: false,
       powerPreference: 'high-performance',
     })
+    this.renderer.shadowMap.enabled = true
+    this.renderer.shadowMap.type = T.PCFShadowMap
+    this.renderer.shadowMap.autoUpdate = false
+    this.sun.shadow.mapSize.set(2048, 2048)
+    const cam = this.sun.shadow.camera
+    Object.assign(cam, { left: -225, right: 225, top: 225, bottom: -225, near: 1, far: 2800 })
+    cam.updateProjectionMatrix()
+    this.sun.shadow.bias = -0.000025
+    this.sun.shadow.normalBias = 0.08
+    this.sun.shadow.radius = 2
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, 1.65))
     this.scene.background = new T.Color('#3a4549')
     this.scene.add(this.sky, this.sun, this.ground, this.models, this.context, this.shade)
@@ -438,6 +369,12 @@ export class Viewport {
         const node = a.kind === 'tree' ? crown(a) : structure(a, a === preview)
         entry = { key, node }
         node.userData.id = a.id
+        node.traverse((part) => {
+          if (part instanceof T.Mesh) {
+            part.castShadow = true
+            part.receiveShadow = true
+          }
+        })
         this.models.add(node)
         this.modelCache.set(a.id, entry)
       }
@@ -474,7 +411,16 @@ export class Viewport {
       ctx.drawImage(small, 0, 0, 1024, 1024)
     }
     this.shadeMap.needsUpdate = true
-    this.sun.position.set(sun.east, Math.max(0.15, sun.up), -sun.north)
+    this.sun.position.set(sun.east, Math.max(0.000001, sun.up), -sun.north).multiplyScalar(1200)
+    this.sun.castShadow = !!(
+      contextOn &&
+      shadeEnabled &&
+      !flat &&
+      sun.light &&
+      !heat &&
+      (p.source === 'world' || s.blocks?.some((b) => b.landmark))
+    )
+    this.renderer.shadowMap.needsUpdate = this.sun.castShadow
     this.sun.intensity = sun.light ? 2.3 : 0
     this.sky.intensity = sun.light ? 1.74 : 0.74
   }
@@ -496,6 +442,12 @@ export class Viewport {
     cam.updateProjectionMatrix()
     this.renderer.render(this.scene, cam)
   }
+  buildingAt(x: number, y: number, f: Frame): number | undefined {
+    const ray = new T.Raycaster()
+    ray.setFromCamera(new T.Vector2((x / f.w) * 2 - 1, 1 - (y / f.h) * 2), this.camera)
+    const pick = ray.intersectObjects(this.context.children, true)[0]
+    return pick?.face ? pick.object.userData.indices?.[pick.face.a] : undefined
+  }
   hit(x: number, y: number, f: Frame) {
     const ray = new T.Raycaster()
     ray.setFromCamera(new T.Vector2((x / f.w) * 2 - 1, 1 - (y / f.h) * 2), this.camera)
@@ -508,6 +460,7 @@ export class Viewport {
     this.finished = true
     disposeGroup(this.scene)
     this.modelCache.clear()
+    this.sun.shadow.dispose()
     this.renderer.dispose()
   }
 }

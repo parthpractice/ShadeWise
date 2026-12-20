@@ -4,11 +4,15 @@ The entrant supplied **22 December 2026** as the deadline. Confirm the official 
 
 ## Paste-ready description
 
-ShadeWise Atlas is a 3D solar planning workspace for campuses and public spaces. Search an address to see available satellite imagery, mapped buildings and animated shadow estimates. Alternatively, search the offline catalogue of 34,298 places or enter exact coordinates. Model trees, canopies and buildings, compare shade across activity zones and map accumulated hours of shade. Evaluate canopy placements for a single time or across the working day. Save local revisions and share a report, CSV or GeoJSON. Core analysis works offline without an account.
+ShadeWise Atlas 3D is a solar planning workspace for campuses and public spaces. Search an address to see available satellite imagery, mapped buildings and animated shadow estimates. Alternatively, search the offline catalogue of 34,298 places or enter exact coordinates. Model trees, canopies and buildings, compare shade across activity zones and map accumulated hours of shade. Evaluate canopy placements for a single time or across the working day. Save local revisions and share a report, CSV or GeoJSON. Core analysis works offline without an account.
+
+## Landmark demonstration
+
+Choose **Explore India in 3D**, then Qutb Minar and **Open site**. Inspect the published 72.5 m height, move the slider between morning and afternoon and compare the projected length. Halve the height, show how the estimate changes and restore the original. Explain that the sun angles have been compared with JPL Horizons and the reconstructed geometry still needs field validation. Keep the photo source credits visible.
 
 ## Short demo
 
-1. Open Boston City Hall Plaza. Explain that MassGIS supplied the aerial, while heights and design objects are estimates. At 4:30 PM, compare 16.9% baseline with 28.5% proposed shade.
+1. Open Boston City Hall Plaza. Explain that MassGIS supplied the aerial, while heights and design objects are estimates. At 4:30 PM, compare 16.8% baseline with 28.4% proposed shade.
 2. Shift-drag to orbit, scrub to morning, then turn on Shade hours. Compare the daytime pattern against the current instant. Return to 4:30 PM.
 3. Choose **Suggest placement**. In the default proposal, 29 clear positions are evaluated. The best tested addition improves mean zone shade by about 1.8 percentage points. Switch the scoring window to 09–17.
 4. Apply the result and open Export report. Download a CSV or GeoJSON and show the report. Finish with Search address. Try Gateway of India, Mumbai, select the landmark, verify the satellite preview, open the site and press Play day. Explain that only the projected shadows move.

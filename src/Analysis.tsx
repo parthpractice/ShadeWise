@@ -1,3 +1,4 @@
+import { origin } from './model/heights.ts'
 import { useEffect, useState } from 'react'
 import {
   ArrowRight,
@@ -230,6 +231,18 @@ export function Analysis({
                 ['Study area', area(size)],
                 ['Mapped footprints', String(s.blocks?.length ?? 0)],
                 [
+                  'Published heights',
+                  String(s.blocks?.filter((b) => origin(b) === 'published').length ?? 0),
+                ],
+                [
+                  'OSM height tags',
+                  String(s.blocks?.filter((b) => origin(b) === 'osm').length ?? 0),
+                ],
+                [
+                  'Entered heights',
+                  String(s.blocks?.filter((b) => origin(b) === 'entered').length ?? 0),
+                ],
+                [
                   'Source',
                   {
                     boston: 'MassGIS · 2025',
@@ -251,7 +264,7 @@ export function Analysis({
             <h3>Interpretation</h3>
             <p>
               {p.source === 'world'
-                ? 'Building footprints and provider heights vary in completeness. Where no height is supplied, the model assumes 8 m.'
+                ? 'Select a building to inspect its height. Published landmark heights and individual OSM height tags are shown separately. Other heights are estimated. Verify with on-site measurements.'
                 : p.source === 'boston'
                   ? 'This aerial is real. Heights, activity zones, trees and proposed infrastructure are illustrative.'
                   : 'Calibrate the reference against known ground dimensions before relying on it.'}
@@ -470,10 +483,23 @@ export function Report({
         <br />
         {s.date} · {localTime(s.minute)} · {offsetText(s.offset)} · {s.width} × {s.depth} m
       </p>
+      {s.blocks?.length ? (
+        <p>
+          Building heights · {s.blocks.filter((b) => origin(b) === 'published').length} published ·{' '}
+          {s.blocks.filter((b) => origin(b) === 'osm').length} OSM tags via Overture ·{' '}
+          {s.blocks.filter((b) => origin(b) === 'entered').length} entered · remaining heights
+          estimated.{' '}
+          {s.blocks
+            .filter((b) => b.landmark)
+            .map((b) => b.label + ' ' + b.h + ' m.')
+            .join(', ')}{' '}
+          Building details are approximate.
+        </p>
+      ) : null}
       {p.satellite && (
         <p>
           Satellite imagery is view-only and excluded from this report. Building geometry from
-          OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors. Heights are estimates.
+          OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors · Overture Maps Foundation.
         </p>
       )}
       {image && (
@@ -542,7 +568,7 @@ export function Report({
       </p>
       <p>
         Approximate NOAA sun angles, fixed UTC offset, flat terrain and sampled shade including
-        footprints. Trees use opaque discs. Mapped heights are estimates. Values marked pp are
+        footprints. Trees use opaque discs. Check height sources before use. Values marked pp are
         percentage point changes. Verify on site before construction.
       </p>
       <h3>Proposed asset schedule</h3>
