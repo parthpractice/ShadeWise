@@ -1,6 +1,6 @@
 # Codex evidence log
 
-The current release is **ShadeWise 2**. The first entries describe the earlier illustrated planner. The geographic revision and its validation follow the original lifecycle record. Older screenshots and instructions remain available in the earlier commits.
+This independent edition is **ShadeWise Atlas**. The earlier ShadeWise 2 release is preserved. The first entries describe the earlier illustrated planner. The geographic revision and its validation follow the original lifecycle record. Older screenshots and instructions remain available in the earlier commits.
 
 ## 19 December 2026
 
@@ -108,3 +108,21 @@ Understand and plan. The owner requested a separate copy with worldwide address 
 ### Build and review · Atlas
 
 Checked service terms and live endpoints. Used TypeScript, React, Three.js, Canvas, local Git, Playwright, provider metadata and source review. Tested the built file on Bengaluru, Mumbai and New Delhi locations, including a phone-sized viewport. Observed image variations, loaded footprints, correct UTC+05:30 and changing calculated coverage. Reworked shadow sweeps for concave outlines after checking the rendering. Added a street precision notice after a public Safdarjung Road test produced only a street match. No private addresses were used. The public-service test is opt-in and outside routine CI.
+
+## 20 December 2026 · Atlas validation and shipping
+
+Capabilities used include TypeScript verification, offline unit tests, Playwright with both controlled service fixtures and live public endpoints, browser rendering review, Git archiving and local backup verification. Exact model identifier, service speed, effort setting, elapsed session time, token totals and cost are **not available**.
+
+- `npm.cmd run check` completed Prettier, ESLint, TypeScript, 30 unit tests, Vite and standalone HTML packaging. The single-file size and two Lucide directive warnings remain. `npm.cmd audit --audit-level=moderate` reported zero known vulnerabilities.
+- `npm.cmd run test:browser` passed 23/23 Chromium cases, including network consent, match precision, missing imagery, local-only revisions, offline startup and phone layout. No external map service is required for that suite.
+- `npm.cmd run test:india` opened the built HTML and queried three public Indian places. Each test checked a result near the stated city centre, a nonuniform decoded image, a positive footprint count, the 3D control, UTC+05:30, two distinct time readings, playback and zero calculated coverage with the building context disabled. The tested date in the planner was 21 June 2026. The site measured 176 × 132 m with no proposed objects.
+
+| Search                         | 08:00 IST | 16:00 IST | Loaded footprint rings |
+| ------------------------------ | --------: | --------: | ---------------------: |
+| Mahatma Gandhi Road, Bengaluru |     53.4% |     48.4% |                    260 |
+| Gateway of India, Mumbai       |      8.4% |     13.3% |                    260 |
+| Connaught Place, New Delhi     |     22.0% |     18.6% |                    260 |
+
+These are estimates for the selected search points, including building footprints. The importer stops at 260 rings. A ring is not necessarily one distinct building. The appearance and numbers can change as providers update data. Street-only results were also observed for a Safdarjung Road number query. The app warns when precision is uncertain. No door-level, surveyed-height or universal coverage guarantee is made.
+
+A concurrent repeat incurred browser startup timeouts. Sequential reruns succeeded. The source review covered all 56 tracked files, Git history, 36 local Markdown links, application fetch origins and generated policies. No flagged secrets or broken local links remained. The desktop and phone images in this archive show the redistributable Boston study. The local release has no verified public URL or hosted CI run.

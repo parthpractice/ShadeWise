@@ -54,3 +54,11 @@ Preserved the original planner and verified the backup HTML, source archive and 
 ### Atlas implementation and first review
 
 Integrated Photon query submission, OpenFreeMap vector context and Esri World Imagery at matching metre scale. Reused the 3D engine with roof texture coordinates relative to the new centre and a wider animated shadow overlay. Protected projects and reports from persisting online imagery. The first end-to-end tests loaded three Indian studies. A visual review of the Delhi result exposed overfilled recesses in concave buildings. Replaced the convex envelope for irregular outlines with projected wall faces and an even-odd coverage test. An additional public street-number query returned only the street, so the selector now flags that ambiguity.
+
+## 20 December 2026 · Atlas release checks
+
+The independent Atlas history starts from the original 8867b66 release, with scope in 0ea1373 and working code in dd7e2b4. The earlier application's tracked source and generated release remain separate. A local Git exclusion protects the nested copy from accidental staging in the original repository. The original HTML and evidence ZIP have matching backup hashes and the earlier Git bundle was verified.
+
+Ran the public India checks from the standalone file after fixing the wall projections. During a repeat check with three concurrent Chromium activities, the first launch on the Bengaluru case, development-server smoke check and screenshot capture timed out. A standalone diagnostic showed the expected workspace and GPU readback warnings. Repeated those jobs sequentially. All three live cases, development-server verification and bundled sample captures completed. This incident does not establish a root cause. The live checks use public addresses, without storing online imagery in the source archive.
+
+The release includes a local application, source and evidence, with deployment and public account work still pending. No field survey, provider service commitment or commercial imagery entitlement was established.
