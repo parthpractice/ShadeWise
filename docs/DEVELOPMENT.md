@@ -78,3 +78,7 @@ The first draft had a type error in an arch helper and an invalid pointer refere
 Tested the standalone file using public landmark locations and regular address searches in India. A visual check in Mumbai showed two map components intersecting the reconstructed Gateway of India. Replaced the overlapping parts with modelled side chambers, checked the orientation, added a regression test and reran Mumbai. The arch opening is visible. The revised 176 × 132 m landmark study reported 7.8% coverage at 08:00 and 12.2% at 16:00 IST on 21 June 2026. A street search can use a slightly different centre.
 
 The Qutb Minar inspector exposed a floating rectangular outline above the taper. Replaced it with a projected vertical ruler for landmarks. Added checks for the original and edited height and for undo. The README and evidence use only the local survey grid and the redistributable Boston example. Live satellite images are excluded.
+
+### 20 December 2026 · Release
+
+The final local build passed formatting, lint, type checking, 41 unit tests and 24 browser tests. Rebuilt the standalone application and refreshed the evidence images. Inspected the final Qutb Minar height marker and checked the app and evidence against the preserved Atlas version. Verified that the previous Atlas history bundle is complete and both previous release files match their backups. This copy has no Git remote. The public repository, hosted workflow and deployment remain unverified.
