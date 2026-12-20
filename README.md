@@ -2,13 +2,13 @@
 
 **How much more of a public space will be shaded when people actually use it?** Compare design alternatives on a map, measure a priority area and take the results into a planning meeting.
 
-![Three-dimensional Boston plaza study and side-by-side shade figures](docs/images/planner.png)
+![Qutb Minar with its published height, ground shadow and height inspector on the offline survey grid](docs/images/tower.png)
 
 ## Start with a published height
 
 1. Open **release/ShadeWise.html** and choose **Explore India in 3D**.
 2. Select Gateway of India, India Gate, Qutb Minar or Charminar and choose **Open site**. Select **Survey grid** for an offline model when imagery is unavailable.
-3. Shift-drag to orbit. Move the timeline to see how the shadow passes through openings. Click the height badge or a building to inspect its source and projected distance. Apply an independently known height to test the difference and use **Restore** to revert.
+3. Shift-drag to orbit. Move the timeline to see how the shadow passes through openings. Click the height badge or a building to inspect its source and projected distance. In 3D, a vertical ruler beside a selected landmark shows its overall height. Apply an independently known height to test the difference and use **Restore** to revert.
 4. Open **Site** to check data coverage. [Height sources and validation](docs/HEIGHTS.md) explain how the four landmarks, OSM records and estimates differ and give the independent JPL checks. Only the landmark heights have the published references listed here. Maps elsewhere use available building records and estimates. Facades and intermediate dimensions are modelled.
 
 ## Search an address and watch the shadows move
@@ -22,6 +22,8 @@
 The image is a satellite or aerial mosaic. Photographed shadows stay fixed. The moving shadows come from estimated 3D geometry. Building shapes follow mapped outlines. Heights may be estimates and facades are schematic. No photo upload, API key or sign-in is needed. Worldwide search does not guarantee rooftop matches or coverage at every address. Online maps cover centres between 85° S and 85° N. Review [provider terms and privacy](docs/DATA.md) before sharing, public launch or commercial use.
 
 ## Start with the Boston study
+
+![Three-dimensional Boston plaza study and side-by-side shade figures](docs/images/planner.png)
 
 1. Double-click **ShadeWise.html** from the offline release in a modern browser with WebGL 2 enabled. If you downloaded the source repository, build it using the instructions below. No sign-in or API key is needed.
 2. The example opens at **City Hall Plaza, Boston**, on 21 June 2026 at 4:30 PM. The MassGIS aerial is real. The modelled trees, canopies, activity areas and heights are illustrative design assumptions.
@@ -99,7 +101,7 @@ The offline file intentionally bundles the photo, city catalogue, Three.js and f
 - [Placement](src/model/placement.ts) checks a 9 × 7 lattice plus zone centres. It excludes overlapping object and mapped building bounds, calculates new shade after overlaps and scores the mean percentage-point increase equally across zones and selected daylight times. First tie wins. Roads, underground utilities, pedestrian safety and structural constraints are outside the model.
 - [Project library](src/Files.tsx) stores explicit local snapshots and validates imported v2 files. [Analysis and reporting](src/Analysis.tsx) export CSV and GeoJSON. Tree exports represent bounding rectangles. Local metric conversion is approximate. GeoJSON generation declines polar and date-line-crossing sites to avoid misleading geometry.
 
-Limits include 64 objects per plan, eight zones, site width 16–300 m, depth 12–300 m, height 0.5–250 m, dates in 2000–2099 and offsets −12 to +14 in quarter hours. Very small features and low solar angles are less reliable. No surveying, heat prediction, weather, terrain, atmospheric refraction or leaf-transmission analysis is provided. Verify heights, dimensions and field conditions before committing funds.
+Limits include 64 objects per plan, eight zones, site width 16–300 m, depth 12–300 m, design object heights 0.5–250 m, mapped height overrides 1–900 m above ground and above the building base, dates in 2000–2099 and offsets −12 to +14 in quarter hours. Very small features and low solar angles are less reliable. No surveying, heat prediction, weather, terrain, atmospheric refraction or leaf-transmission analysis is provided. Verify heights, dimensions and field conditions before committing funds.
 
 ## Security and privacy
 

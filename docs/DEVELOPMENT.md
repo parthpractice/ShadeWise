@@ -72,3 +72,9 @@ Preserved Atlas at 2044cb2. Verified the app and evidence hashes and a Git histo
 Inspected public building layers and their usage terms. Chose Overture building records over another layer that generates default heights. Used the published 16 December Overture archive to keep the data vintage fixed. The official PMTiles package uses fflate. Reviewed npm metadata and included licence notices. Added height source labels, raised sections, editable heights, four architectural profiles, facade materials, solar shadow maps and a more precise Julian-century calculation.
 
 The first draft had a type error in an arch helper and an invalid pointer reference. Both were fixed. A test expected overhead sunlight through an arch with a closed roof. Corrected the assertion and added a low-angle ray through the actual opening. Initial browser review prompted a smoother soffit curve, masonry finishes around the Qutb complex and clearer provenance in reports. The new solar calculation changes the Boston reference result from 16.9% and 28.5% to 16.8% and 28.4%.
+
+### 20 December 2026 · India verification
+
+Tested the standalone file using public landmark locations and regular address searches in India. A visual check in Mumbai showed two map components intersecting the reconstructed Gateway of India. Replaced the overlapping parts with modelled side chambers, checked the orientation, added a regression test and reran Mumbai. The arch opening is visible. The revised 176 × 132 m landmark study reported 7.8% coverage at 08:00 and 12.2% at 16:00 IST on 21 June 2026. A street search can use a slightly different centre.
+
+The Qutb Minar inspector exposed a floating rectangular outline above the taper. Replaced it with a projected vertical ruler for landmarks. Added checks for the original and edited height and for undo. The README and evidence use only the local survey grid and the redistributable Boston example. Live satellite images are excluded.

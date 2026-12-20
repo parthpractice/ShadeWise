@@ -24,7 +24,7 @@ import {
 import { HeightInspector } from './HeightInspector.tsx'
 import { buildingCentre, origin } from './model/heights.ts'
 import { monuments } from './model/landmarks.ts'
-import { clamp, fit, limit, round, zones, type Item, type Kind } from './model/site.ts'
+import { clamp, fit, limit, round, zones, type Block, type Item, type Kind } from './model/site.ts'
 import { sunAt, type Sun as Solar } from './model/solar.ts'
 import { corners, type Polygon, type Point } from './model/geometry.ts'
 import { exposure, type Project } from './model/project.ts'
@@ -69,6 +69,42 @@ const modes = [
   ['measure', Ruler, 'Measure distance'],
 ] as const
 const coords = (p: Point) => p.x + ',' + p.y
+// A footprint at maximum height would float above domes and tapered towers.
+// Project both ends of a vertical dimension through the same camera as the model.
+function HeightMark({ block, f }: { block: Block; f: Frame }) {
+  if (!block.landmark || f.tilt === 0)
+    return (
+      <polygon
+        fill="#f5bd4130"
+        stroke="#ffcc60"
+        strokeWidth="2"
+        points={block.points.map((pt) => coords(screen(f, pt.x, pt.y, block.h))).join(' ')}
+      />
+    )
+  const centre = buildingCentre(block)
+  const base = screen(f, centre.x, centre.y)
+  const tip = screen(f, centre.x, centre.y, block.h)
+  const right = Math.max(...block.points.map((pt) => screen(f, pt.x, pt.y).x))
+  const x = right + 44
+  const y = (tip.y + base.y) / 2
+  if (base.y - tip.y < 28) return null
+  return (
+    <g data-testid="building-dimension">
+      <g fill="none" stroke="#ffe09a" strokeWidth="1.5">
+        <path
+          strokeDasharray="4 4"
+          d={`M${tip.x + 5} ${tip.y} H${x} M${right + 5} ${base.y} H${x}`}
+        />
+        <path d={`M${x} ${tip.y} V${base.y} M${x - 5} ${tip.y} h10 M${x - 5} ${base.y} h10`} />
+      </g>
+      <rect x={x - 34} y={y - 12} width="68" height="24" rx="6" fill="#17252c" stroke="#ffe09a" />
+      <text x={x} y={y + 4} fontSize="12" fontWeight="700" fill="#ffce66" textAnchor="middle">
+        {block.h} m
+      </text>
+    </g>
+  )
+}
+
 export function SiteMap({
   project: original,
   items,
@@ -467,14 +503,7 @@ export function SiteMap({
             />
           )}
           {inspected !== undefined && contextOn && blocks[inspected] && (
-            <polygon
-              fill="#f5bd4130"
-              stroke="#ffcc60"
-              strokeWidth="2"
-              points={blocks[inspected].points
-                .map((pt) => coords(screen(f, pt.x, pt.y, flat ? 0 : blocks[inspected].h)))
-                .join(' ')}
-            />
+            <HeightMark block={blocks[inspected]} f={f} />
           )}
           {path && (
             <g className="orbitPath">

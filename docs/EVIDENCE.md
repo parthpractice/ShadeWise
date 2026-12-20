@@ -134,3 +134,18 @@ Understand and plan. The owner wants more lifelike 3D buildings, real height inf
 ### Atlas 3D build and review
 
 Reviewed public district, tourism and archaeology references for the four landmarks, Overture building tiles, OpenMapTiles rendering defaults, the PMTiles licence and the NOAA solar method. Used browser rendering, synthetic geometry tests, TypeScript, Git, npm audit and JPL Horizons. The first live pass completed three landmark cases. A startup click timed out on Mumbai before map requests, prompting a sequential rerun. The [validation document](HEIGHTS.md) records source URLs, geometry assumptions, public reference coordinates and test tolerances.
+
+### 20 December 2026 · Opt-in live checks
+
+Used the standalone HTML in Chromium, satellite imagery, public footprint and height tiles, local downloads, the clock and timeline, and visual inspection. The four-case landmark run succeeded on a sequential retry. After correcting the Mumbai geometry, `node scripts/landmarks.mjs --inspect --mumbai` passed again. The 16:00 readings below use IST on 21 June 2026. The projection is the ideal horizontal displacement of the top point. The percentages cover each whole study including neighbouring buildings. They are simulated values.
+
+| Landmark                 | Published height | Top projection at 16:00 | 08:00 shade | 16:00 shade |
+| ------------------------ | ---------------: | ----------------------: | ----------: | ----------: |
+| Gateway of India, Mumbai |             26 m |                  27.4 m |        7.8% |       12.2% |
+| India Gate, New Delhi    |             42 m |                  47.7 m |        9.6% |        6.6% |
+| Qutb Minar, New Delhi    |           72.5 m |                  82.3 m |       17.5% |       17.6% |
+| Charminar, Hyderabad     |             56 m |                  71.9 m |       23.0% |       20.5% |
+
+Each test exercised satellite preview, opening the study, 3D mode, changing the time, playback, inspecting and halving the height, restoring it and exporting JSON. Charminar ran at 390 pixels wide. The Qutb area returned no additional OSM height tags. The published tower height remained available. [Sources and numerical validation](HEIGHTS.md) distinguish reference angles from field accuracy.
+
+`npm.cmd run test:india` passed three address searches. Mahatma Gandhi Road in Bengaluru returned 260 footprint rings, Gateway of India in Mumbai 251, and Connaught Place in New Delhi 260. The check confirmed local time, decoded imagery, changing shade, playback and zero coverage with building context disabled. Live coverage can change. The test uses a tolerance around the expected city location and does not certify rooftop address precision.
