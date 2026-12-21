@@ -1,8 +1,8 @@
-ShadeWise Atlas Pro
+ShadeWise Impact and Atlas Pro
 -------------------
 1. Extract the entire ZIP to one folder. Install Node.js 24 LTS from https://nodejs.org/ if needed.
 2. On Windows open Start Atlas Pro.cmd. On macOS or Linux run node scripts/start-pro.mjs from the extracted folder. No npm install is needed for this ZIP.
-3. Press Enter at the prompt to open the planner without Google. Use the Decision brief to compare shade across five dates and export CSV or print a PDF.
+3. Press Enter at the prompt to open the planner without Google. Choose Impact studio to open the school case, or go to http://127.0.0.1:4196/impact.html after starting the launcher. Use the Decision brief to compare shade across five dates and export CSV or print a PDF.
 4. For Google's optional 3D viewer, first check surface coverage at https://developers.google.com/maps/documentation/javascript/3d/coverage . Terrain alone will not show detailed buildings. Coverage was not visible in the four Indian residential test areas on 21 December 2026.
 5. If the site is covered, enable billing and Map Tiles API in your Google Cloud project. Restrict your server key to Map Tiles API, restrict by outgoing IP if possible, and review quotas and costs. Restart the launcher and enter the key only at its hidden prompt. Never share or save the key in this folder.
 6. Open http://127.0.0.1:4196/ if your browser did not open. Select Google 3D, choose an address and explicitly start a session. A root request can incur a charge. Search text goes to Photon when submitted. Tile requests go to Google. Simulated lighting is only a visual approximation. No Google imagery or geometry is exported or used in shade calculations.

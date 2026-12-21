@@ -94,4 +94,10 @@ writeFileSync(
 )
 mkdirSync('release', { recursive: true })
 writeFileSync('release/ShadeWise.html', offline)
-console.log('Packaged dist/ and release/ShadeWise.html')
+const impact = offline
+  .replace(/<html\b/i, '<html data-impact')
+  .replace(/<title>.*?<\/title>/, '<title>ShadeWise Impact — School planning studio</title>')
+if (!impact.includes('<html data-impact')) throw Error('Missing impact entry point.')
+writeFileSync('release/ShadeWise-Impact.html', impact)
+writeFileSync('dist/impact.html', withPolicy(html, hosted).replace(/<html\b/i, '<html data-impact'))
+console.log('Packaged both planners in dist and as separate standalone HTML files')

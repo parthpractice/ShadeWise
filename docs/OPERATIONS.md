@@ -29,3 +29,7 @@ A missing network layer does not prevent opening a saved project or using a loca
 2. Check the weakest zone in person. Record local building dimensions, time zone, season, weather and actual shade observations. Attach the project file, exported CSV and printed brief to the review. Keep sensitive files in approved storage.
 3. If Google 3D is appropriate, review [licensing, costs, coverage and local operation](GOOGLE-3D.md) first. The loopback gateway is for one trusted local user only. Do not expose it on a network.
 4. Before selling a hosted service, prioritise a licensed survey or city model with verified vertical accuracy, independently measured prediction errors at representative sites, and an authenticated team workspace with project permissions, deletion controls, backups and a cost ceiling. The current release does not provide those services.
+
+## Impact pilot
+
+Use the [Impact guide](IMPACT.md) to run the public demonstration. For a real engagement, record attendance in aggregate, check the opening hours and available area, confirm quotes for care as well as installation, and compare both the mean plan and priority-zone plan. Obtain site consent before collecting measurements. Retain the comparison export, the assumptions and any permitted field readings separately. Never upload a client study, a precise field location or a credential to the public example.

@@ -19,7 +19,11 @@ export function Modal({
   }, [])
   return (
     <dialog
-      className={title === 'Export report' || title === 'Decision brief' ? 'reportDialog' : ''}
+      className={
+        title === 'Export report' || title === 'Decision brief' || title === 'Executive brief'
+          ? 'reportDialog'
+          : ''
+      }
       ref={ref}
       onCancel={close}
       aria-labelledby="modal-title"

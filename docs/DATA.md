@@ -47,3 +47,7 @@ Overture Maps Foundation data include OpenStreetMap contributors, Microsoft ML B
 ## Optional Google 3D workspace
 
 See [Google viewer setup and data boundaries](GOOGLE-3D.md). The renderer uses the Google Maps Platform Map Tiles API for visualisation only. The Google Maps attribution logo is from the [official attribution assets](https://developers.google.com/static/maps/documentation/images/Google_Maps_Attribution_Assets.zip). Google and third-party credits are separate from the [independent regional height estimates](RESIDENTIAL.md). NASA AMMOS 3D Tiles Renderer and the Draco decoder use the Apache 2.0 licence. The package contains decoder code and the attribution mark. It contains no Google map tiles or API key.
+
+## Impact case study
+
+The campus is manually specified fictional geometry using Bengaluru as the solar reference. No school records, attendance histories, photographs or identifiable student information are included. Rates, tree growth parameters and schedules are editable example inputs. See the [calculation and data limits](IMPACT.md). The diagram and investment scoring are independent of online imagery. The field CSV includes the observation location and is intended for private use.

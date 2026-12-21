@@ -215,3 +215,11 @@ Inspected Git history, tooling, project instructions and published Map Tiles gui
 ## 21 December 2026 · Impact planning
 
 Inspected the project instructions, review materials, source tree and runtime. Used Git and PowerShell to preserve the reviewed project at ffebfd5. Chose a separate local edition and deterministic calculations. Model identifier, reasoning level, speed, token usage, elapsed effort and cost are not available.
+
+### Impact implementation and first checks
+
+- Used TypeScript, React, local Git, PowerShell, npm, Playwright Chromium and the existing Vite release pipeline. Reviewed a public World Agroforestry profile for qualitative care context. Crown sizes, prices and rates are explicitly hypothetical. No external runtime dependency was added. No additional agents were used.
+- Cloned 95 tracked files at ffebfd5 and compared hashes of 14 build files and nine release files. Git verified the source-history bundle. Used the project-local dependency cache with `npm.cmd ci --offline --ignore-scripts --no-audit --no-fund`. The original reviewed installation was left intact.
+- Built the school and imported-project workflows, tested alternative budgets and compared recommendations with the same geometry. The default people-first plan favours assembly, while the equal-zone plan has a slightly higher raw person-hour total. Added an explicit priority label, equal-zone deltas and an explanation of how the scoring differs from the reported person-hours.
+- Fixed an unused import, a mismatch between the visible study library label and accessible name and the browser-global lint declarations in the recording script. A long Windows write exceeded command length and was split into smaller writes. An initial five of six Impact browser tests passed before fixing the accessibility label. The first ten Impact unit tests passed. No physical pole measurement was available. Automated test inputs are synthetic, not evidence of field accuracy.
+- Model identifier, reasoning level, selection controls, service speed, token usage, elapsed work time and cost are not available.

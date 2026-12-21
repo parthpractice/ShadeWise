@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import {
   ArrowRight,
   Globe2,
+  Users,
   ChartNoAxesCombined,
   Check,
   ChevronDown,
@@ -36,6 +37,7 @@ import { PhotoView } from './PhotoView.tsx'
 import { DecisionBrief } from './DecisionBrief.tsx'
 import './style.css'
 import './pro.css'
+import { Impact } from './Impact.tsx'
 
 const titles = {
   photo: 'Google 3D viewer',
@@ -55,6 +57,17 @@ const titles = {
 }
 type Panel = keyof typeof titles
 function App() {
+  const [workspace, switchTo] = useState<'atlas' | 'impact' | 'return'>(() =>
+    window.location.hash === '#impact' || document.documentElement.hasAttribute('data-impact')
+      ? 'impact'
+      : 'atlas',
+  )
+  const impact = workspace === 'impact'
+  function switchView(active: boolean) {
+    switchTo(active ? 'impact' : 'return')
+    window.scrollTo(0, 0)
+    show(null)
+  }
   const [p, set] = useState<Project>(plaza)
   const [past, back] = useState<Project[]>([]),
     [future, ahead] = useState<Project[]>([])
@@ -126,7 +139,7 @@ function App() {
   }
   useEffect(() => {
     function key(e: KeyboardEvent) {
-      if (panel || e.target instanceof HTMLInputElement) return
+      if (impact || panel || e.target instanceof HTMLInputElement) return
       if (e.key === 'Escape') clear()
       if ((e.ctrlKey || e.metaKey) && ['s', 'z', 'y'].includes(e.key.toLowerCase())) {
         e.preventDefault()
@@ -195,362 +208,389 @@ function App() {
         : ''
   return (
     <>
-      <header className="appHeader">
-        <div className="brand">
-          <svg viewBox="0 0 38 38" width="34" height="34" aria-hidden="true">
-            <circle cx="19" cy="19" r="16" fill="#f9bd55" />
-            <path d="M1 16H37M1 21H37M1 26H37M1 31H37" stroke="#182228" strokeWidth="2.5" />
-            <path d="M1 36 26 12 37 23V36Z" fill="#182228" />
-            <path d="m8 34 18-17 9 9" stroke="#f9bd55" fill="none" strokeWidth="3" />
-          </svg>
-          ShadeWise
-        </div>
-        <button
-          title="Workspace"
-          aria-label={'Workspace · ' + p.title}
-          className="projectName"
-          onClick={() => show('menu')}
-        >
-          <FolderOpen />
-          <span>{p.title}</span>
-          <ChevronDown />
-        </button>
-        <div className="nav">
-          <button
-            className="findAddress"
-            aria-label="Search address"
-            title="Search address"
-            onClick={() => show('location')}
-          >
-            <Search />
-            <span>Search address</span>
-          </button>
-          <button
-            className="proAction"
-            aria-label="Google 3D"
-            title="Google 3D"
-            onClick={() => show('photo')}
-          >
-            <Globe2 />
-            <span>Google 3D</span>
-          </button>
-          <button
-            className="proAction briefAction"
-            aria-label="Decision brief"
-            title="Decision brief"
-            onClick={() => show('brief')}
-          >
-            <ChartNoAxesCombined />
-            <span>Decision brief</span>
-          </button>
-          <button
-            className="undo"
-            title="Undo (Ctrl+Z)"
-            aria-label="Undo"
-            disabled={!past.length}
-            onClick={undo}
-          >
-            <Undo2 />
-          </button>
-          <button
-            className="undo"
-            title="Redo (Ctrl+Y)"
-            aria-label="Redo"
-            disabled={!future.length}
-            onClick={redo}
-          >
-            <Redo2 />
-          </button>
-          <button
-            className="helpBtn"
-            title="How it works"
-            aria-label="How it works"
-            onClick={() => show('help')}
-          >
-            <CircleHelp />
-          </button>
-          <button
-            className="saveBtn"
-            title="Save or open project"
-            aria-label="Save project"
-            onClick={() => show('files')}
-          >
-            <Save />
-            <span>Save project</span>
-          </button>
-          <button className="accent" aria-label="Export report" onClick={exportReport}>
-            <Download />
-            <span>Export report</span>
-          </button>
-        </div>
-      </header>
-      <main>
-        <h1 className="sr">ShadeWise Atlas Pro solar planning studio</h1>
-        <div className="workspace">
-          <section className="viewArea" aria-label="Three-dimensional site model">
-            <SiteMap
-              project={p}
-              items={editable ? p.proposal : p.baseline}
-              shapes={shapes}
-              sun={sun}
-              editable={editable}
-              preview={offer?.item}
-              viewPlan={(v) => {
-                view(v)
-                clear()
-              }}
-              edit={edit}
-              place={place}
-              move={change}
-              zone={zoneAt}
-              changeLocation={() => show('location')}
-              canvas={canvas}
-              stop={() => play(false)}
-              contextOn={contextOn}
-              setHeight={(i, h) =>
-                commit({
-                  ...p,
-                  site: {
-                    ...p.site,
-                    blocks: p.site.blocks?.map((b, j) => (i === j ? changeHeight(b, h) : b)),
-                  },
-                })
-              }
-              setContext={(v) => {
-                commit({ ...p, context: v })
-              }}
-            />
-            {step > 0 && (
-              <div className="guide glass">
-                <div>
-                  <b>Guided study · {step} / 3</b>
-                  <p>
-                    {
-                      [
-                        'Review the baseline. The photograph is real, with illustrative planning objects.',
-                        'Compare the proposed canopies, then drag the timeline to examine afternoon shade.',
-                        'Inspect the suggested canopy. Apply it or cancel in the analysis panel.',
-                      ][step - 1]
-                    }
-                  </p>
-                </div>
-                <button
-                  className="accent"
-                  onClick={() => {
-                    if (step === 1) {
-                      view(true)
-                      guide(2)
-                    } else if (step === 2) {
-                      search()
-                      guide(3)
-                    } else guide(0)
-                  }}
-                >
-                  {['Show proposal', 'Test placement', 'Finish'][step - 1]}
-                  <ArrowRight />
-                </button>
-                <button aria-label="Exit guide" onClick={() => guide(0)}>
-                  <X />
-                </button>
-              </div>
-            )}
-            <Timeline
-              site={s}
-              sun={sun}
-              playing={playing}
-              play={play}
-              jump={jump}
-              settings={() => show('settings')}
-            />
-          </section>
-          <Analysis
-            p={model}
-            current={current}
-            base={baseline}
-            plan={proposal}
-            light={sun.light}
-            rows={rows}
-            editable={editable}
-            offer={offer}
-            search={search}
-            accept={() => {
-              if (offer) change(offer.item)
+      {workspace !== 'atlas' && (
+        <div hidden={!impact}>
+          <Impact
+            atlas={p}
+            leave={() => switchView(false)}
+            send={(project) => {
+              load(project)
+              switchView(false)
             }}
-            cancel={clear}
-            message={message}
-            jump={(m) => {
-              play(false)
-              jump(m)
-            }}
-            zone={zoneAt}
-            edit={edit}
-            add={() => show('add')}
-            copy={() => show('save')}
-            settings={() => show('settings')}
           />
         </div>
-        <footer>
-          <span>
-            <i />
-            Local workspace
-          </span>
-          <span>
-            {p.source === 'boston'
-              ? 'MassGIS aerial · Illustrative design'
-              : p.source === 'world'
-                ? (p.satellite ? 'Satellite' : 'Streets') +
-                  ' · ' +
-                  (s.blocks?.length ?? 0) +
-                  ' mapped footprints · Inspect height sources'
-                : p.source === 'photo'
-                  ? 'Local aerial · Verify scale'
-                  : 'Survey grid · Offline'}
-          </span>
-          <span>
-            {s.width} × {s.depth} m
-          </span>
-          <span>
-            {s.lat.toFixed(5)}°, {s.lon.toFixed(5)}°
-          </span>
-          <button onClick={() => show('guide')}>
-            <Play />
-            Guided study
-          </button>
-        </footer>
-      </main>
-      {panel && (
-        <Modal title={title} key={panel} close={() => open(null)}>
-          {panel === 'photo' ? (
-            <PhotoView project={p} />
-          ) : panel === 'brief' ? (
-            <DecisionBrief
-              project={model}
-              jump={(date, minute, offset) => {
-                commit({ ...p, site: { ...p.site, date, minute, offset } })
-              }}
-            />
-          ) : panel === 'menu' ? (
-            <div className="list">
-              <button onClick={() => show('files')}>
-                <FolderOpen />
-                Project library
+      )}
+      {!impact && (
+        <>
+          <header className="appHeader">
+            <div className="brand">
+              <svg viewBox="0 0 38 38" width="34" height="34" aria-hidden="true">
+                <circle cx="19" cy="19" r="16" fill="#f9bd55" />
+                <path d="M1 16H37M1 21H37M1 26H37M1 31H37" stroke="#182228" strokeWidth="2.5" />
+                <path d="M1 36 26 12 37 23V36Z" fill="#182228" />
+                <path d="m8 34 18-17 9 9" stroke="#f9bd55" fill="none" strokeWidth="3" />
+              </svg>
+              ShadeWise
+            </div>
+            <button
+              title="Workspace"
+              aria-label={'Workspace · ' + p.title}
+              className="projectName"
+              onClick={() => show('menu')}
+            >
+              <FolderOpen />
+              <span>{p.title}</span>
+              <ChevronDown />
+            </button>
+            <div className="nav">
+              <button
+                className="proAction impactAction"
+                aria-label="Impact studio"
+                title="Impact studio · Bengaluru school"
+                onClick={() => switchView(true)}
+              >
+                <Users />
+                <span>Impact</span>
               </button>
-              <button onClick={() => show('location')}>
-                <Plus />
-                New location
+              <button
+                className="findAddress"
+                aria-label="Search address"
+                title="Search address"
+                onClick={() => show('location')}
+              >
+                <Search />
+                <span>Search address</span>
               </button>
-              <button onClick={() => show('settings')}>
-                <Settings2 />
-                Site settings
+              <button
+                className="proAction"
+                aria-label="Google 3D"
+                title="Google 3D"
+                onClick={() => show('photo')}
+              >
+                <Globe2 />
+                <span>Google 3D</span>
               </button>
-              <button onClick={() => show('add')} disabled={p.proposal.length >= limit}>
-                <Plus />
-                Add object
+              <button
+                className="proAction briefAction"
+                aria-label="Decision brief"
+                title="Decision brief"
+                onClick={() => show('brief')}
+              >
+                <ChartNoAxesCombined />
+                <span>Decision brief</span>
               </button>
-              <button onClick={() => show('help')}>
+              <button
+                className="undo"
+                title="Undo (Ctrl+Z)"
+                aria-label="Undo"
+                disabled={!past.length}
+                onClick={undo}
+              >
+                <Undo2 />
+              </button>
+              <button
+                className="undo"
+                title="Redo (Ctrl+Y)"
+                aria-label="Redo"
+                disabled={!future.length}
+                onClick={redo}
+              >
+                <Redo2 />
+              </button>
+              <button
+                className="helpBtn"
+                title="How it works"
+                aria-label="How it works"
+                onClick={() => show('help')}
+              >
                 <CircleHelp />
-                How it works
               </button>
+              <button
+                className="saveBtn"
+                title="Save or open project"
+                aria-label="Save project"
+                onClick={() => show('files')}
+              >
+                <Save />
+                <span>Save project</span>
+              </button>
+              <button className="accent" aria-label="Export report" onClick={exportReport}>
+                <Download />
+                <span>Export report</span>
+              </button>
+            </div>
+          </header>
+          <main>
+            <h1 className="sr">ShadeWise Atlas Pro solar planning studio</h1>
+            <div className="workspace">
+              <section className="viewArea" aria-label="Three-dimensional site model">
+                <SiteMap
+                  project={p}
+                  items={editable ? p.proposal : p.baseline}
+                  shapes={shapes}
+                  sun={sun}
+                  editable={editable}
+                  preview={offer?.item}
+                  viewPlan={(v) => {
+                    view(v)
+                    clear()
+                  }}
+                  edit={edit}
+                  place={place}
+                  move={change}
+                  zone={zoneAt}
+                  changeLocation={() => show('location')}
+                  canvas={canvas}
+                  stop={() => play(false)}
+                  contextOn={contextOn}
+                  setHeight={(i, h) =>
+                    commit({
+                      ...p,
+                      site: {
+                        ...p.site,
+                        blocks: p.site.blocks?.map((b, j) => (i === j ? changeHeight(b, h) : b)),
+                      },
+                    })
+                  }
+                  setContext={(v) => {
+                    commit({ ...p, context: v })
+                  }}
+                />
+                {step > 0 && (
+                  <div className="guide glass">
+                    <div>
+                      <b>Guided study · {step} / 3</b>
+                      <p>
+                        {
+                          [
+                            'Review the baseline. The photograph is real, with illustrative planning objects.',
+                            'Compare the proposed canopies, then drag the timeline to examine afternoon shade.',
+                            'Inspect the suggested canopy. Apply it or cancel in the analysis panel.',
+                          ][step - 1]
+                        }
+                      </p>
+                    </div>
+                    <button
+                      className="accent"
+                      onClick={() => {
+                        if (step === 1) {
+                          view(true)
+                          guide(2)
+                        } else if (step === 2) {
+                          search()
+                          guide(3)
+                        } else guide(0)
+                      }}
+                    >
+                      {['Show proposal', 'Test placement', 'Finish'][step - 1]}
+                      <ArrowRight />
+                    </button>
+                    <button aria-label="Exit guide" onClick={() => guide(0)}>
+                      <X />
+                    </button>
+                  </div>
+                )}
+                <Timeline
+                  site={s}
+                  sun={sun}
+                  playing={playing}
+                  play={play}
+                  jump={jump}
+                  settings={() => show('settings')}
+                />
+              </section>
+              <Analysis
+                p={model}
+                current={current}
+                base={baseline}
+                plan={proposal}
+                light={sun.light}
+                rows={rows}
+                editable={editable}
+                offer={offer}
+                search={search}
+                accept={() => {
+                  if (offer) change(offer.item)
+                }}
+                cancel={clear}
+                message={message}
+                jump={(m) => {
+                  play(false)
+                  jump(m)
+                }}
+                zone={zoneAt}
+                edit={edit}
+                add={() => show('add')}
+                copy={() => show('save')}
+                settings={() => show('settings')}
+              />
+            </div>
+            <footer>
+              <span>
+                <i />
+                Local workspace
+              </span>
+              <span>
+                {p.source === 'boston'
+                  ? 'MassGIS aerial · Illustrative design'
+                  : p.source === 'world'
+                    ? (p.satellite ? 'Satellite' : 'Streets') +
+                      ' · ' +
+                      (s.blocks?.length ?? 0) +
+                      ' mapped footprints · Inspect height sources'
+                    : p.source === 'photo'
+                      ? 'Local aerial · Verify scale'
+                      : 'Survey grid · Offline'}
+              </span>
+              <span>
+                {s.width} × {s.depth} m
+              </span>
+              <span>
+                {s.lat.toFixed(5)}°, {s.lon.toFixed(5)}°
+              </span>
               <button onClick={() => show('guide')}>
                 <Play />
                 Guided study
               </button>
-              <button onClick={() => show('reset')}>
-                <RotateCcw />
-                Restore Boston study
-              </button>
-              <div className="duo">
-                <button onClick={undo} disabled={!past.length}>
-                  <Undo2 />
-                  Undo
-                </button>
-                <button onClick={redo} disabled={!future.length}>
-                  <Redo2 />
-                  Redo
-                </button>
-              </div>
-            </div>
-          ) : panel === 'help' ? (
-            <Help />
-          ) : panel === 'location' ? (
-            <Location project={p} save={load} />
-          ) : panel === 'settings' ? (
-            <Settings project={p} save={commit} />
-          ) : panel === 'zone' ? (
-            <ZoneEditor
-              index={zone}
-              site={s}
-              save={(regions) => commit({ ...p, site: { ...p.site, regions } })}
-            />
-          ) : panel === 'files' ? (
-            <Files project={p} load={load} afterSave={() => say('Revision saved locally.')} />
-          ) : panel === 'report' ? (
-            <Report
-              p={model}
-              base={baseline}
-              plan={proposal}
-              rows={rows}
-              light={sun.light}
-              image={image}
-              contextOn={contextOn}
-            />
-          ) : panel === 'add' ? (
-            <div className="list">
-              {(Object.keys(names) as Kind[]).map((k) => {
-                const Icon = symbols[k]
-                return (
-                  <button key={k} onClick={() => place(k)}>
-                    <Icon />
-                    {names[k]}
-                    <ArrowRight />
-                  </button>
-                )
-              })}
-            </div>
-          ) : panel === 'edit' && draft ? (
-            <Editor
-              item={draft}
-              isNew={isNew}
-              site={s}
-              save={change}
-              remove={() => commit({ ...p, proposal: p.proposal.filter((a) => a.id !== draft.id) })}
-            />
-          ) : (
-            <>
-              <p>
-                {panel === 'save'
-                  ? 'Use the proposed objects as the new reference plan. Both layouts can be recovered with Undo.'
-                  : 'This loads the illustrative Boston City Hall Plaza study. Save the current workspace if you need a permanent copy.'}
-              </p>
-              <div className="actions">
-                <button className="secondary" onClick={() => open(null)}>
-                  Cancel
-                </button>
-                <button
-                  className="primary"
-                  onClick={() => {
-                    if (panel === 'save') {
-                      commit({ ...p, baseline: [...p.proposal] })
-                      return
-                    }
-                    load(plaza())
-                    if (panel === 'guide') {
-                      guide(1)
-                      view(false)
-                    }
+            </footer>
+          </main>
+          {panel && (
+            <Modal title={title} key={panel} close={() => open(null)}>
+              {panel === 'photo' ? (
+                <PhotoView project={p} />
+              ) : panel === 'brief' ? (
+                <DecisionBrief
+                  project={model}
+                  jump={(date, minute, offset) => {
+                    commit({ ...p, site: { ...p.site, date, minute, offset } })
                   }}
-                >
-                  <Check />
-                  {panel === 'save'
-                    ? 'Replace baseline'
-                    : panel === 'guide'
-                      ? 'Start guide'
-                      : 'Restore study'}
-                </button>
-              </div>
-            </>
+                />
+              ) : panel === 'menu' ? (
+                <div className="list">
+                  <button onClick={() => show('files')}>
+                    <FolderOpen />
+                    Project library
+                  </button>
+                  <button onClick={() => show('location')}>
+                    <Plus />
+                    New location
+                  </button>
+                  <button onClick={() => show('settings')}>
+                    <Settings2 />
+                    Site settings
+                  </button>
+                  <button onClick={() => show('add')} disabled={p.proposal.length >= limit}>
+                    <Plus />
+                    Add object
+                  </button>
+                  <button onClick={() => show('help')}>
+                    <CircleHelp />
+                    How it works
+                  </button>
+                  <button onClick={() => show('guide')}>
+                    <Play />
+                    Guided study
+                  </button>
+                  <button onClick={() => show('reset')}>
+                    <RotateCcw />
+                    Restore Boston study
+                  </button>
+                  <div className="duo">
+                    <button onClick={undo} disabled={!past.length}>
+                      <Undo2 />
+                      Undo
+                    </button>
+                    <button onClick={redo} disabled={!future.length}>
+                      <Redo2 />
+                      Redo
+                    </button>
+                  </div>
+                </div>
+              ) : panel === 'help' ? (
+                <Help />
+              ) : panel === 'location' ? (
+                <Location project={p} save={load} />
+              ) : panel === 'settings' ? (
+                <Settings project={p} save={commit} />
+              ) : panel === 'zone' ? (
+                <ZoneEditor
+                  index={zone}
+                  site={s}
+                  save={(regions) => commit({ ...p, site: { ...p.site, regions } })}
+                />
+              ) : panel === 'files' ? (
+                <Files project={p} load={load} afterSave={() => say('Revision saved locally.')} />
+              ) : panel === 'report' ? (
+                <Report
+                  p={model}
+                  base={baseline}
+                  plan={proposal}
+                  rows={rows}
+                  light={sun.light}
+                  image={image}
+                  contextOn={contextOn}
+                />
+              ) : panel === 'add' ? (
+                <div className="list">
+                  {(Object.keys(names) as Kind[]).map((k) => {
+                    const Icon = symbols[k]
+                    return (
+                      <button key={k} onClick={() => place(k)}>
+                        <Icon />
+                        {names[k]}
+                        <ArrowRight />
+                      </button>
+                    )
+                  })}
+                </div>
+              ) : panel === 'edit' && draft ? (
+                <Editor
+                  item={draft}
+                  isNew={isNew}
+                  site={s}
+                  save={change}
+                  remove={() =>
+                    commit({ ...p, proposal: p.proposal.filter((a) => a.id !== draft.id) })
+                  }
+                />
+              ) : (
+                <>
+                  <p>
+                    {panel === 'save'
+                      ? 'Use the proposed objects as the new reference plan. Both layouts can be recovered with Undo.'
+                      : 'This loads the illustrative Boston City Hall Plaza study. Save the current workspace if you need a permanent copy.'}
+                  </p>
+                  <div className="actions">
+                    <button className="secondary" onClick={() => open(null)}>
+                      Cancel
+                    </button>
+                    <button
+                      className="primary"
+                      onClick={() => {
+                        if (panel === 'save') {
+                          commit({ ...p, baseline: [...p.proposal] })
+                          return
+                        }
+                        load(plaza())
+                        if (panel === 'guide') {
+                          guide(1)
+                          view(false)
+                        }
+                      }}
+                    >
+                      <Check />
+                      {panel === 'save'
+                        ? 'Replace baseline'
+                        : panel === 'guide'
+                          ? 'Start guide'
+                          : 'Restore study'}
+                    </button>
+                  </div>
+                </>
+              )}
+            </Modal>
           )}
-        </Modal>
+        </>
       )}
     </>
   )

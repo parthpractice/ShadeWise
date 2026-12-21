@@ -4,14 +4,15 @@ The entrant supplied **22 December 2026** as the deadline. Confirm the official 
 
 ## Paste-ready description
 
-ShadeWise Atlas Pro helps schools and communities decide where shade will matter most. Search for a site, compare tree, canopy and building plans, and test shade targets during occupied hours. A decision brief compares up to five dates, highlights weak periods and exports a printable summary and half-hour CSV. Every building height carries a source or estimate. The keyless planner runs offline with local examples. An optional Google Maps Photorealistic 3D Tiles viewer supports visual review in covered areas. Measurements come from the independent planning model.
+ShadeWise Impact helps planners decide where a limited shade budget will benefit people most. An interactive Bengaluru school case compares canopy and tree placements using attendance, occupied hours, priorities and costs. Watch the shadows change, simulate 15 years of tree growth and see which zones gain or lose shade. Review five- and ten-year spending, test the effects of uncertain building heights, check a measured shadow and export a decision brief. The keyless planner works offline. The fictional school and illustrative prices can be replaced with a local study.
 
 ## Recommended opening demonstration
 
-1. Open the offline Boston study, select a busy activity zone and try a suggested canopy.
-2. Open **Decision brief**. Set the hours and target. Compare the change across dates. Show the outdoor-only option and jump to the weakest sample.
-3. Export the brief. For an India example, explain the available source and confidence as you inspect a neighbourhood.
-4. Only demonstrate the live Google viewer if you have verified coverage and billing access. Do not claim Google building coverage at the four residential sites. The [viewer guide](GOOGLE-3D.md) records the exact scope of testing.
+1. Open **ShadeWise-Impact.html**. Ask where a school with ₹2 lakh should spend its budget. Identify the fictional school, the three groups and their different hours.
+2. Compare **Equal zones** and **People first**. The people-first option prioritises assembly. Point out both the improvement there and the loss at lunch. Explain that the total is slightly lower and costs more. Do not claim a universal winner.
+3. Use **Swipe** and **Play tree growth**. Show the 0-, 5- and 10-year results. Show installation and care separately.
+4. Open **Confidence**. Describe the ±20% height test and how to collect real measurements. Close with **Executive brief** and an export.
+5. Use the [case study guide](IMPACT.md) for limitations. Keep the keyless walkthrough recording available. A second demonstration can use the original Atlas editor. Show Google imagery only with verified provider access and local coverage.
 
 ## Residential demonstration
 
@@ -35,7 +36,7 @@ Choose **Explore India in 3D**, then Qutb Minar and **Open site**. Inspect the p
 - [ ] Review the public contents for confidential information, private paths and unintended personal information.
 - [ ] Follow the [publishing instructions](../README.md). Verify that a signed-out visitor can open the repository, history, AGENTS.md, tests, README and evidence.
 - [ ] Verify the latest GitHub Actions run for the submitted commit. Copy the actual repository URL and the latest commit ID from GitHub.
-- [ ] Verify the Pages URL in a signed-out window at desktop and phone widths. If using the release route, attach the generated ShadeWise.html to a public GitHub Release or use the submission form's supported file upload. Check that a signed-out visitor can download it. A local path or a private workflow artifact is not a public URL.
+- [ ] Verify the Pages URL in a signed-out window at desktop and phone widths. If using the release route, attach the generated ShadeWise-Impact.html or the demonstration ZIP to a public GitHub Release or use the submission form's supported file upload. Check that a signed-out visitor can download it. A local path or a private workflow artifact is not a public URL.
 - [ ] Attach the evidence archive if the form allows files, or link to [the evidence log](EVIDENCE.md) in the public repository. Add verified publication details to the submission. Do not include credentials, private account screens or invented usage totals.
 - [ ] Paste the project name and description, fill in actual public URLs, declare Codex use truthfully and check the portal's remaining required fields. Submit before the cutoff and keep the receipt.
 
@@ -47,4 +48,4 @@ From the project root after building and committing, create an archive from trac
 git archive --format=zip --output=release/ShadeWise-evidence.zip HEAD
 ```
 
-The archive contains a source snapshot, documentation, screenshots, tests and the workflow. Use the public Git repository to inspect commit history. The runnable offline HTML and local Atlas Pro ZIP are separate files. Keep all credentials out of public materials.
+The archive contains a source snapshot, documentation, screenshots, tests and the workflow. Use the public Git repository to inspect commit history. The runnable offline applications, walkthrough recording and local Atlas Pro ZIP are separate files. Keep all credentials out of public materials.

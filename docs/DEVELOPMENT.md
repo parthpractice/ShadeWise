@@ -116,3 +116,9 @@ The production checks passed 57 Node tests. The final 30 browser checks passed a
 ## 21 December 2026 · ShadeWise Impact
 
 Cloned the reviewed release into an independent repository. Archived the original release files and Git bundle locally. Plan to combine an illustrative Indian school, occupancy-weighted placement, editable rupee costs, growth projections, sensitivity checks, validation and comparative reports. Preserve the original planner and its offline release path.
+
+### Build and evaluate the school case
+
+Implemented the offline Nila Public School workspace with occupancy windows, an editable installation budget, four placement strategies, per-zone comparisons, tree-age controls, projected costs and sensitivity checks. Added a field observation tool, local study library, executive print report, placement schedule, sample exports, a configurable comparison map and a reversible Atlas 3D handoff. Kept the original planner accessible through its existing entry point. New assets are planning alternatives. The school, costs, attendance and species curves are illustrative.
+
+The initial school search allowed trunks on the centre of the assembly court. Added an editable central clearance rule and reserve space for mature crowns. Used the assembly priority case to demonstrate the difference between serving one group and maximising unweighted exposure. Documented the trade-off and added a repeatable offline walkthrough.

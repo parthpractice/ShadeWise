@@ -1,0 +1,1053 @@
+.nav .impactAction {
+  background: #edba56;
+  color: #172c30;
+  border-color: #e8b64b;
+}
+.nav .impactAction svg {
+  color: #1b3834;
+}
+.nav .impactAction:hover,
+.impact .iGold:hover {
+  background: #ffda83;
+}
+@media (max-width: 1380px) {
+  .nav .impactAction span {
+    display: none;
+  }
+}
+@media (max-width: 1130px) {
+  .appHeader .nav {
+    gap: 5px;
+  }
+  .appHeader .saveBtn span {
+    display: none;
+  }
+}
+@media (max-width: 500px) {
+  .appHeader .brand {
+    font-size: 0 !important;
+  }
+  .appHeader .brand svg {
+    display: block !important;
+    width: 24px;
+  }
+}
+@media (max-width: 370px) {
+  .appHeader .brand {
+    display: none;
+  }
+  .appHeader .nav button {
+    width: 30px;
+    padding: 0;
+  }
+}
+.impact {
+  --ix: #112d32;
+  --muted: #536b6e;
+  --line: #d6dfdd;
+  --dense: #124e48;
+  min-height: 100dvh;
+  background: #f2f5f3;
+  color: var(--ix);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.impact h1,
+.impact h2,
+.impact h3,
+.impact strong,
+.impact b {
+  overflow-wrap: anywhere;
+}
+.impact h1 {
+  font-size: clamp(24px, 2.4vw, 36px);
+  letter-spacing: -1.3px;
+  line-height: 1.16;
+  margin: 4px 0 5px;
+  color: #162e31;
+}
+.impact h2 {
+  font-size: 18px;
+  letter-spacing: -0.55px;
+  color: #163137;
+}
+.impact h3 {
+  font-size: 15px;
+  margin: 13px 0 6px;
+}
+.impact p,
+.impact small {
+  color: var(--muted);
+  line-height: 1.45;
+  font-size: 13px;
+}
+.impact small {
+  font-size: 12px;
+}
+.impact button:focus-visible,
+.impact input:focus-visible,
+.impact select:focus-visible,
+.impact .upload:focus-within {
+  outline: 3px solid #187eae;
+  outline-offset: 2px;
+}
+.impact button {
+  font-weight: 650;
+  min-height: 37px;
+}
+.iWrap {
+  width: min(1440px, 94%);
+  margin: 0 auto;
+}
+.iPair,
+.iHeader .iWrap,
+.iTitle,
+.iActions,
+.iLegend,
+.iMark,
+.iTabs,
+.iEyebrow,
+.iLine,
+.iRev,
+.iSubmit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.iPair,
+.iTitle,
+.iLine,
+.iRev,
+.iHeader .iWrap {
+  justify-content: space-between;
+}
+.iHeader {
+  background: #102b30;
+  color: #fafffd;
+  border-bottom: 1px solid #0b1f22;
+}
+.iHeader .iWrap {
+  min-height: 64px;
+}
+.iMark {
+  font-weight: 730;
+  font-size: 22px;
+  letter-spacing: -0.9px;
+  gap: 7px;
+}
+.iMark b {
+  color: #ffce72;
+  font-weight: 540;
+}
+.iSymbol {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: #f9bf57;
+  border-radius: 50%;
+  color: #173237;
+  margin-right: 3px;
+}
+.iSymbol svg.lucide {
+  width: 23px;
+  height: 23px;
+  stroke-width: 2.2;
+}
+.iHeader button:hover {
+  background: #29464c;
+}
+.iActions {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.impact .iGold {
+  background: #fac76a;
+  color: #172e30;
+}
+.impact .iPrimary,
+.impact button.iPrimary:hover {
+  background: #096c5e;
+  color: #fff;
+  box-shadow: 0 1px 1px #0a403920;
+}
+.impact button.iPrimary:hover {
+  background: #075248;
+}
+.impact .iOutline,
+.iLib .iCols > button:not(.iPrimary),
+.iLib .upload {
+  background: white;
+  border: 1px solid #c8d5d2;
+}
+.impact .iOutline:hover,
+.iLib .iCols > button:not(.iPrimary):hover,
+.iLib .upload:hover {
+  background: #e5efeb;
+}
+.iTabs {
+  gap: 26px;
+  overflow: auto;
+  scrollbar-width: thin;
+  border-bottom: 1px solid #cfd9d6;
+}
+.iTabs button {
+  border-radius: 0;
+  min-height: 49px;
+  border-bottom: 3px solid transparent;
+  padding: 3px 1px 0;
+  color: #52676b;
+  font-size: 14px;
+}
+.iTabs button[aria-pressed='true'] {
+  color: #075d51;
+  border-color: #147668;
+}
+.iTitle {
+  padding: 22px 0 20px;
+  flex-wrap: wrap;
+}
+.impact .iEyebrow {
+  color: #086c5d;
+  font-size: 12px;
+  font-weight: 720;
+  letter-spacing: 0.35px;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.iKpis,
+.iOptions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.iKpis > div,
+.iStage,
+.iSide,
+.iChoices,
+.iDetails section {
+  border-radius: 13px;
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 3px #1a343608;
+  min-width: 0;
+}
+.iKpis > div {
+  padding: 16px 19px;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+.iKpis > div:first-child {
+  background: #12564e;
+  border-color: #12564e;
+  color: #f8ffff;
+  position: relative;
+  overflow: hidden;
+}
+.iKpis > div:first-child:after {
+  content: '';
+  position: absolute;
+  right: -45px;
+  top: 35%;
+  width: 92px;
+  height: 92px;
+  border: 1px solid #f5cc6b47;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 13px #f5cc6b16,
+    0 0 0 26px #f5cc6b10;
+}
+.impact .iKpis > div:first-child small,
+.iKpis > div:first-child span {
+  color: #d4ede5;
+}
+.iKpis > div:first-child svg.lucide {
+  color: #ffcf72;
+}
+.iKpis small {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-weight: 650;
+  font-size: 13px;
+}
+.iKpis svg.lucide {
+  color: #12685c;
+}
+.iKpis strong {
+  font-size: clamp(20px, 2vw, 30px);
+  letter-spacing: -0.9px;
+  line-height: 1.2;
+  font-weight: 710;
+}
+.iKpis em,
+.iOptions em {
+  font-style: normal;
+  font-size: 0.65em;
+  font-weight: 550;
+  letter-spacing: -0.1px;
+}
+.iKpis span {
+  font-size: 12px;
+  color: #526769;
+}
+.iMain {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(338px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.iStage {
+  overflow: hidden;
+}
+.iStageHead {
+  padding: 13px 18px;
+  flex-wrap: wrap;
+}
+.iSwitch {
+  display: flex;
+  background: #eff3f2;
+  padding: 3px;
+  border-radius: 8px;
+}
+.iSwitch button {
+  font-size: 12px;
+  min-height: 31px;
+  padding: 6px 10px;
+  color: #52686b;
+}
+.iSwitch button[aria-pressed='true'] {
+  background: #fff;
+  color: #124f47;
+  box-shadow: 0 1px 4px #0f393123;
+}
+.iMapFrame {
+  position: relative;
+  background: #c1caad;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-block: 1px solid #24423815;
+  overflow: hidden;
+}
+.iMapLayer {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}
+.iPlot {
+  display: block;
+  width: 100%;
+  max-height: clamp(350px, 45vh, 580px);
+  height: auto;
+}
+.iMapLayer > b,
+.iNorth {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #112e33ef;
+  color: white;
+  font-size: 11px;
+  padding: 6px 9px;
+  box-shadow: 0 2px 6px #1835381a;
+}
+.iNorth {
+  left: auto;
+  right: 10px;
+}
+.iMapFrame.split {
+  gap: 3px;
+  background: #f1f4ed;
+}
+.iSwipe {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  bottom: 10px;
+  left: 12%;
+  width: 76%;
+  padding: 5px 12px;
+  border-radius: 24px;
+  background: #112e33e8;
+  color: #fff;
+}
+.iSwipe input,
+.iTimes input {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  accent-color: #137466;
+  cursor: pointer;
+  flex: 1;
+  height: 24px;
+}
+.iSwipe input {
+  accent-color: #ffcd70;
+}
+.iLegend {
+  font-size: 11.5px;
+  gap: 14px;
+  padding: 9px 18px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #e4eae8;
+  color: #465b60;
+}
+.iLegend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.iLegend span:before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: #344d5d;
+  border-radius: 2px;
+}
+.iLegend span:nth-child(2):before {
+  background: #fac157;
+}
+.iLegend span:nth-child(3):before {
+  border-radius: 50%;
+  background: #5c9244;
+  border: 2px solid #efb44a;
+}
+.iLegend small {
+  margin-left: auto;
+  font-size: 11px;
+}
+.iTimes {
+  display: grid;
+  gap: 8px;
+  padding: 11px 18px 15px;
+}
+.iTimes > div {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.iTimes button {
+  background: #e6f1ed;
+  color: #075f53;
+  padding: 7px;
+  border-radius: 50%;
+  min-height: 32px;
+  width: 32px;
+}
+.iTimes label {
+  display: block;
+  font-size: 11px;
+  color: #526a6d;
+  width: 83px;
+  line-height: 1.25;
+}
+.iTimes label b {
+  display: block;
+  font-size: 14px;
+  color: #162e33;
+}
+.iTimes small {
+  width: 35px;
+  text-align: right;
+}
+.iSide,
+.iChoices,
+.iDetails section {
+  padding: 20px;
+}
+.iSide > p,
+.iChoices > p {
+  margin-top: 9px;
+}
+.iPill,
+.iFocus {
+  display: inline-flex;
+  background: #e7f2ea;
+  color: #156257;
+  font-weight: 650;
+  font-size: 11px;
+  padding: 5px 8px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.iFocus {
+  background: #fcf0ce;
+  color: #715013;
+  padding: 2px 6px;
+  margin-left: 6px;
+}
+.iZoneList {
+  margin: 9px 0 14px;
+}
+.impact button.iZone {
+  display: block;
+  text-align: left;
+  border-radius: 0;
+  padding: 15px 0;
+  white-space: normal;
+  width: 100%;
+  border-bottom: 1px solid #e4eae8;
+}
+.impact button.iZone:hover {
+  background: #f4f8f6;
+}
+.iZone svg {
+  display: block;
+  width: 100%;
+  height: 7px;
+  margin: 9px 0;
+}
+.iZone .iPair {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.iZone .iPair span {
+  font-variant-numeric: tabular-nums;
+}
+.iZone strong {
+  font-size: 14px;
+}
+.iZone small {
+  font-size: 11.5px;
+}
+.iZone .iDelta {
+  font-weight: 660;
+  color: #284f51;
+  margin-top: 3px;
+}
+.impact .iNotice {
+  display: block;
+  padding: 12px 14px;
+  border-left: 3px solid #dba646;
+  border-radius: 4px;
+  background: #fff4d9;
+  color: #64470f;
+  font-size: 13px;
+  margin: 14px 0;
+  line-height: 1.5;
+}
+.iWide {
+  width: 100%;
+}
+.iChoices,
+.iDetails {
+  margin-top: 16px;
+}
+.iChoices .iPair {
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.iOptions {
+  gap: 10px;
+}
+.iOptions button {
+  padding: 14px;
+  border: 1px solid #d5dfdc;
+  display: grid;
+  text-align: left;
+  justify-content: stretch;
+  gap: 5px;
+  white-space: normal;
+}
+.iOptions button[aria-pressed='true'] {
+  background: #eaf6ef;
+  border: 1.5px solid #157460;
+  color: #13554e;
+}
+.iOptions strong {
+  display: flex;
+  justify-content: space-between;
+}
+.iOptions b {
+  font-size: 21px;
+  letter-spacing: -0.4px;
+}
+.impact footer {
+  background: none;
+  height: auto;
+  padding: 18px 0 28px;
+  border: 0;
+  white-space: normal;
+  color: #496565;
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+.iDetails,
+.iCostGrid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.iCostGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.iDetails p,
+.iLib p,
+.iReport p {
+  margin-top: 10px;
+}
+.iDetails .iPair {
+  flex-wrap: wrap;
+}
+.iLine {
+  padding: 13px 0;
+  border-bottom: 1px solid #e3eae6;
+}
+.iLine b {
+  font-size: 16px;
+}
+.iScroll {
+  overflow: auto;
+  max-width: 100%;
+  margin-top: 12px;
+}
+.impact table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.impact th,
+.impact td {
+  padding: 12px 8px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid #e6edeb;
+}
+.impact th {
+  background: #f0f5f3;
+  font-weight: 650;
+}
+.iBars {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  margin: 12px 0;
+}
+.impact .iBars button {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  padding: 1px;
+  font-size: 11px;
+}
+.iBars svg {
+  width: 100%;
+  height: 112px;
+}
+.impact dialog {
+  width: min(94vw, 760px);
+  max-width: 94vw;
+  max-height: 92dvh;
+}
+.impact dialog:has(.iReport) {
+  width: min(94vw, 940px);
+}
+.impact .modalBody {
+  padding: 22px;
+}
+.iForm {
+  display: grid;
+  gap: 13px;
+}
+.iForm label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 650;
+  color: #365357;
+}
+.iForm input:not([type='checkbox']),
+.iForm select {
+  width: 100%;
+  height: 39px;
+  background: #fff;
+  color: #1b363b;
+  min-width: 0;
+  font: inherit;
+  font-size: 14px;
+  border: 1px solid #b9cbc8;
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+.iCols,
+.iUse {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.iUse {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.iForm fieldset {
+  border: 1px solid #d2dfdc;
+  border-radius: 8px;
+  padding: 10px 12px 13px;
+  margin: 0;
+  min-width: 0;
+}
+.iForm legend {
+  color: #12554c;
+  font-weight: 680;
+  padding: 0 5px;
+  font-size: 13px;
+}
+.iForm .iCheck {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.iCheck input {
+  accent-color: #08695e;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+.iSubmit {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  justify-content: flex-end;
+  padding: 10px 0;
+}
+.impact [role='alert'] {
+  color: #90331e;
+  font-weight: 650;
+}
+.iLib .iCols {
+  margin: 16px 0;
+}
+.iLib .iRev {
+  border-bottom: 1px solid #d6e0dc;
+  padding: 6px 0;
+}
+.iLib button,
+.iLib .upload {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.iObservation {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  margin-top: 16px;
+}
+.iReportTitle {
+  background: #12383a;
+  color: white;
+  padding: 18px 22px;
+  border-radius: 9px;
+  margin-bottom: 14px;
+}
+.iReportTitle span {
+  font-size: 11px;
+  color: #f8cb76;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+.iReportTitle h2 {
+  color: white;
+  margin: 5px 0 0;
+  font-size: 24px;
+}
+.iReportTitle p {
+  color: #e5f0ec;
+  margin-top: 3px;
+}
+.iReport .iKpis {
+  gap: 7px;
+}
+.iReport .iKpis > div {
+  padding: 10px;
+}
+.iReport .iKpis strong {
+  font-size: 19px;
+}
+.iReportMiddle {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+  align-items: center;
+}
+.iReportMiddle svg {
+  max-height: 255px;
+  border-radius: 6px;
+}
+.impact.presenting .iTitle {
+  padding-block: 12px;
+}
+.impact.presenting .iKpis > div {
+  padding-block: 10px;
+}
+@media (max-width: 1000px) {
+  .iMain {
+    grid-template-columns: minmax(0, 1.55fr) minmax(305px, 1fr);
+  }
+  .iWrap {
+    width: 96%;
+  }
+  .iKpis > div {
+    padding: 12px;
+  }
+  .iKpis,
+  .iOptions {
+    gap: 8px;
+  }
+  .iSide,
+  .iChoices,
+  .iDetails section {
+    padding: 14px;
+  }
+  .iHeader button span {
+    display: none;
+  }
+}
+@media (max-width: 820px) {
+  .iWrap {
+    width: 94%;
+  }
+  .iMain,
+  .iCostGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .iKpis,
+  .iOptions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .iReportMiddle {
+    grid-template-columns: 1fr;
+  }
+  .iTimes {
+    padding: 10px 14px;
+  }
+  .iLegend small {
+    margin: 0;
+  }
+  .iTabs {
+    gap: 17px;
+  }
+  .iTabs button {
+    font-size: 13px;
+  }
+  .iObservation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .iTitle {
+    padding: 16px 0;
+  }
+  .iTitle .iActions {
+    width: 100%;
+  }
+  .iTitle button {
+    flex: 1;
+  }
+  .iKpis > div {
+    padding: 11px;
+  }
+  .iKpis small {
+    font-size: 12px;
+  }
+  .iKpis span {
+    font-size: 11px;
+  }
+}
+@media (max-width: 560px) {
+  .iMark {
+    font-size: 17px;
+    gap: 4px;
+  }
+  .iSymbol {
+    width: 24px;
+    height: 24px;
+  }
+  .iSymbol svg.lucide {
+    width: 18px;
+  }
+  .iHeader button {
+    padding: 6px;
+    width: 34px;
+  }
+  .iHeader .iWrap {
+    min-height: 54px;
+    gap: 4px;
+  }
+  .iHeader .iActions {
+    gap: 3px;
+    flex-wrap: nowrap;
+  }
+  .iForm .iCols {
+    grid-template-columns: 1fr;
+  }
+  .iUse {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .iStageHead {
+    padding: 11px 12px;
+  }
+  .iSwitch {
+    width: 100%;
+  }
+  .iSwitch button {
+    flex: 1;
+    padding: 6px;
+  }
+  .iLegend {
+    gap: 9px;
+    padding: 8px 10px;
+  }
+  .iLegend span {
+    font-size: 10px;
+  }
+  .iLegend small {
+    display: none;
+  }
+  .iOptions button {
+    padding: 10px;
+  }
+  .iOptions em {
+    font-size: 11px;
+  }
+  .iOptions strong {
+    font-size: 12px;
+  }
+  .iTimes > div {
+    gap: 7px;
+  }
+  .iTimes label {
+    width: 73px;
+  }
+  .iTimes label b {
+    font-size: 13px;
+  }
+  .iTitle button {
+    padding-inline: 7px;
+  }
+  .iTitle p {
+    font-size: 12px;
+  }
+  .iKpis strong {
+    font-size: 19px;
+  }
+  .iNorth {
+    font-size: 9px;
+    padding: 3px;
+    top: 5px;
+    right: 5px;
+  }
+  .iMapFrame.split {
+    flex-direction: column;
+  }
+  .iMapFrame.split .iMapLayer {
+    width: 100%;
+  }
+  .iMapLayer > b {
+    font-size: 9px;
+    top: 5px;
+    left: 5px;
+  }
+  .impact .modalBody {
+    padding: 14px;
+  }
+  .iStageHead h2 {
+    font-size: 16px;
+  }
+  .iObservation {
+    grid-template-columns: 1fr;
+  }
+  .iReport .iKpis > div {
+    padding: 7px;
+  }
+}
+@media (max-width: 370px) {
+  .iMark b {
+    display: none;
+  }
+  .iKpis svg {
+    display: none;
+  }
+  .iKpis strong {
+    font-size: 17px;
+  }
+  .iTitle .iActions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+  .iTitle button {
+    font-size: 12px;
+  }
+  .iKpis > div {
+    padding: 9px;
+  }
+  .iZone strong {
+    font-size: 13px;
+  }
+}
+@media print {
+  .impact {
+    background: white;
+    min-height: 0;
+  }
+  .iHeader,
+  .iDeck,
+  .iSubmit,
+  .impact dialog:not(.reportDialog) {
+    display: none !important;
+  }
+  .impact .reportDialog,
+  .impact .modalBody,
+  .impact .iReport {
+    width: 100% !important;
+    max-width: none !important;
+    position: static !important;
+    margin: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .iReport .iKpis {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .iReport .iKpis strong {
+    font-size: 16px;
+  }
+  .iReport .iKpis small,
+  .iReport .iKpis span,
+  .iReport p,
+  .iReport td,
+  .iReport th {
+    font-size: 10px;
+  }
+  .iReportMiddle {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .iReport .iScroll {
+    overflow: visible;
+  }
+  .impact .iReport td,
+  .impact .iReport th {
+    padding: 6px 3px;
+    white-space: normal;
+  }
+  .iReport .iPlot {
+    max-height: 200px;
+  }
+  .iReport .reportActions {
+    display: none !important;
+  }
+  .iReport tr {
+    break-inside: avoid;
+  }
+}

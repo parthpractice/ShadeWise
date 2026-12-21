@@ -1,0 +1,12 @@
+ShadeWise Impact | Offline review
+=================================
+1. Extract all files to a folder. Open ShadeWise-Impact.html in Chrome or Edge.
+2. Start with the fictional Nila Public School in Bengaluru. The installation budget is ₹2 lakh. Morning assembly has priority.
+3. Compare People first and Equal zones below the map. Select an activity, move the local time and try Swipe. On the priority plan the model gives assembly 28.3% mean shade and lunch 13.8%. Equal zones gives assembly 19.0% and lunch 29.4%.
+4. Select Plan settings. Try prioritising lunch or changing the budget. The assumptions are editable. Recalculate and review both gains and losses.
+5. Play tree growth. Compare the initial year with years five and ten. Open Costs & growth for the cost per additional shaded person-hour and a placement schedule.
+6. Check Confidence, then open Executive brief. Print to PDF or download the numerical samples. Field checks are for your own observations.
+7. To edit a layout, open it in the 3D editor. Save a study in the Study library before leaving. Keep location data and study files private.
+8. To review the demonstration without running the software, open ShadeWise-Walkthrough.webm in a current browser.
+
+The school, example rates, attendance figures and growth assumptions are illustrative. This example requires no account, Google key or connection. Precise building heights and ground shadows need field checks. No field results have been invented. User studies are not included in this release. See IMPACT.md for the method, inputs, limits and data sources.

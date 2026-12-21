@@ -42,3 +42,14 @@ Retain the earlier version. Match height records with independent geometry check
 6. **Document** setup, coverage observations, test scope, limitations and submission instructions.
 7. **Ship** a local ZIP, standalone keyless HTML and source evidence archive. Keep the original Atlas World release and history.
 8. **Automate** the keyless suite and ZIP build in the existing push and pull request workflow. Keep live paid sessions manual.
+
+## ShadeWise Impact · 21 December
+
+1. **Understand** the review finding that the least shaded zone may not benefit from a site-wide objective. Use a concrete question about spending ₹2 lakh at a school.
+2. **Plan** separate measurement and priority scoring, editable costs, fixed-location growth and independent validation. Archive the previous release.
+3. **Build** the Bengaluru case, four placement strategies, outdoor zone comparison, 15-year preview, cost scenarios, height sensitivity, field log, study library, presentation view, CSV and print report.
+4. **Test** time windows, budgets, overlapping shade, ties, field errors, no daylight, hostile input, portable files, responsive controls, accessibility and 3D handoff.
+5. **Review** affordability, missing data, disclosure of assumptions, network boundaries, sample accuracy and export content.
+6. **Document** the method and limits in [the study guide](IMPACT.md). Record failures, fixes and verified outcomes separately.
+7. **Ship** both keyless standalone entries, a runnable local edition, a walkthrough and a tracked-source archive. Keep publication separate from local verification.
+8. **Automate** the new unit tests and offline browser cases in the existing workflow. The source includes a repeatable keyless presentation recording script.

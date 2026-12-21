@@ -1,6 +1,19 @@
-# ShadeWise Atlas Pro
+# ShadeWise Impact
 
-**How much more of a public space will be shaded when people actually use it?** Compare design alternatives on a map, measure a priority area and take the results into a planning meeting.
+**Where should a school spend ₹2 lakh on shade?** Compare options using attendance, time of day and maintenance costs. A plan that improves morning assembly can leave the lunch courtyard with less shade.
+
+## Open the offline school case
+
+1. Open **release/ShadeWise-Impact.html** in a modern browser. No sign-in, key, installation or network is needed. For a source checkout, use the build steps below. Open **impact.html** on a hosted release or **/#impact** in development.
+2. Compare **People first** with **Equal zones**. A fictional school in Bengaluru has three different activity schedules. Select the lunch area or change **Plan settings** to reflect your own assumptions.
+3. Use **Swipe** or **Side by side**, play the sun, and move the tree-age control from 0 to 15 years. Review costs, height sensitivity and the **Executive brief**. Use **Study library** to save, import or switch projects.
+4. Open the **3D editor** for detailed editing. In Atlas, choose **Impact studio → Study library → Use current Atlas site** to run a new investment comparison on another site. The original Atlas entry point is **release/ShadeWise.html**.
+
+[School walkthrough, financial assumptions and field method](docs/IMPACT.md) · [Competition checklist](docs/SUBMISSION.md) · [Test evidence](docs/EVIDENCE.md)
+
+![Bengaluru school with occupancy-weighted alternatives and editable budget](docs/images/impact.png)
+
+The school grounds, schedules, growth and costs are illustrative. The reference latitude is in Bengaluru. The simulation estimates additional shaded person-hours during occupied daylight. It cannot establish heat safety or structural feasibility.
 
 ## Make a decision with Atlas Pro
 
@@ -104,7 +117,7 @@ On macOS or Linux use `npm` and `npx` without `.cmd`, and `export PLAYWRIGHT_BRO
 | `npm run format`                      | Apply Prettier to code and documentation                                                                              |
 | `npm run check`                       | Check formatting, lint with zero warnings allowed, run strict TypeScript, unit tests and build                        |
 | `npm test`                            | Run pure model, project and geographic tests                                                                          |
-| `npm run build`                       | Create dist, release/ShadeWise.html and release/ShadeWise-Atlas-Pro.zip                                               |
+| `npm run build`                       | Create dist, both standalone HTML files and release/ShadeWise-Atlas-Pro.zip                                           |
 | `npm run test:residential`            | Live neighbourhood checks on four Indian districts and a typed search, including a phone-sized viewport.              |
 | `npm run test:landmarks`              | Test four live Indian 3D landmark studies, shadows, height controls and project downloads in the standalone release.  |
 | `npm run test:india`                  | Opt-in, low-volume live checks on three public Indian locations using the built HTML. Requires Chromium and internet. |
@@ -116,6 +129,8 @@ On macOS or Linux use `npm` and `npx` without `.cmd`, and `export PLAYWRIGHT_BRO
 The offline file intentionally bundles the photo, city catalogue, Three.js and fonts. Expect a larger build than a network-only web viewer. Use the standalone HTML when opening from disk. Serve dist over HTTP or HTTPS.
 
 ## Model and architecture
+
+- [Impact scoring](src/model/impact.ts) uses zone-specific masks, weighted deficits and an installation budget. [Growth inputs](src/model/impactConfig.ts), [financial projections](src/model/finance.ts) and [field checks](src/model/field.ts) are separate from the UI. The Impact library uses IndexedDB on this device. Study files can contain coordinates, private geometry and any local photos. Field observations are in memory only and can be exported separately. No user geometry is uploaded by Impact.
 
 - The [Google viewer](src/PhotoView.tsx) and [renderer](src/googleScene.ts) use a local east/up/south frame, 3D Tiles, Three.js, a local Draco decoder and a visual sun-direction simulation. The [decision brief](src/model/brief.ts) separately samples planning shade at half-hour intervals. Outdoor mode excludes the combined ground-level building footprints from both plans so the area being compared stays fixed.
 
@@ -152,7 +167,7 @@ Publishing exposes all tracked files and history, including source, tests, publi
 
 3. Set **Settings → Pages → Source** to **GitHub Actions**.
 4. Open **Actions → Check and publish ShadeWise → Run workflow** on main. Pushes and pull requests check the build. A manual main run publishes after checks. The deployment job checks the public page title. Download **ShadeWise-offline** from a successful main run for the portable build.
-5. Verify the public repository and deployment in a signed-out browser. Test the initial photo, map load, placement and reporting. Copy the actual public URLs into the submission. For a publicly downloadable offline release, attach ShadeWise.html and ShadeWise-Atlas-Pro.zip to a GitHub Release. Never upload credentials. GitHub Pages can host the keyless planning workspace only.
+5. Verify the public repository and deployment in a signed-out browser. Test the initial photo, map load, placement and reporting. Copy the actual public URLs into the submission. For a publicly downloadable offline release, attach ShadeWise-Impact.html and the reviewed demo ZIP to a GitHub Release. Never upload credentials. GitHub Pages can host the keyless planning workspace only.
 
 ## Challenge evidence
 

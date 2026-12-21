@@ -7,3 +7,5 @@
 - Use native controls, visible keyboard focus, a keyboard equivalent for dragging, and reduced motion. Check desktop and small screens.
 - Use the official npm registry, lock dependencies and review changes. Run `npm run check` and `npm run test:browser` before release. Record actual outcomes including any gaps.
 - Update docs/DEVELOPMENT.md and docs/EVIDENCE.md for substantive changes. Never guess settings or results. Commit coherent milestones. Publish only reviewed content with the owner's approval.
+
+- Keep Impact available through both the hosted and keyless single-file releases. Maintain separate occupancy and priority scores. Treat costs, growth and school attendance as illustrative. Keep field measurements private and never manufacture validation evidence. Run the Impact browser suite, including the Atlas transfer, after changing either workspace.

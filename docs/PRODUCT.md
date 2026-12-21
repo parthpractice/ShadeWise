@@ -1,4 +1,4 @@
-# ShadeWise Atlas Pro · Product requirements
+# ShadeWise Impact · Product requirements
 
 A facilities manager or landscape planner needs to prioritise where a canopy or planting could improve a courtyard, school or civic space. The planner must be able to explain the trade-off to another stakeholder and keep a version of the assumptions behind the numbers.
 
@@ -27,3 +27,7 @@ A facilities manager or landscape planner needs to prioritise where a canopy or 
 - Provide an independent decision brief. Compare the study date and four seasonal reference dates, skipping duplicates. Use half-hour daylight samples in selected occupied hours. Report the gain or loss in shaded square metre-hours, coverage against a chosen target and weak periods for activity zones.
 - Outdoor mode removes the union of both plans' ground-level building bases from each sampled area. This prevents a proposed building floor from being credited as a shaded playground. Document the sampling limits and preserve height sources. Let teams inspect the weakest period and export the evidence to CSV or print.
 - The [Google viewer](GOOGLE-3D.md) requires licensed service access, internet, hardware support and regional coverage. It adds no verified height or compliance guarantee.
+
+## People and investment decisions
+
+The [Impact workspace](IMPACT.md) helps a planner compare a capped capital budget with annual upkeep. It must keep weighted priority separate from physical exposure, show all zones including losses, exclude inaccessible ground, compare restricted asset types and retain editable assumptions. The fictional Bengaluru case must run offline with no uploaded data. The planner can export a layout, review estimates at ages 0–15, save multiple local studies, inspect sensitivity to uncertain heights, and enter field observations without supplying a photo or personal data. No model output qualifies as a thermal safety, procurement or field certification.
