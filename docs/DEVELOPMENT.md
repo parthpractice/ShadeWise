@@ -96,3 +96,7 @@ During format exploration, a diagnostic chose a smaller overview than intended. 
 ## 21 December 2026 · Atlas World local release
 
 Reviewed the final browser results and evidence. All 50 unit tests, 26 browser tests and five live residential cases passed. The new height lookup reached 1,040 of 1,300 footprint rings across the five studies. These are estimates from the regional raster. No sampled house had a matched explicit OSM height tag and no physical heights were measured. Documented the difference between tests of behaviour and validation against a survey. Rechecked the previous release and full history backup. Package this edition as the independent standalone HTML and tracked-source evidence archive. No external publication was performed.
+
+## 21 December 2026 · Atlas Pro
+
+Verified the clean Atlas World release at 2d4a1d0 and backed up both files and the full history. Created a separate working repository. Plan to add an optional Google Photorealistic 3D Tiles viewer with safe provider boundaries, Indian coverage checks, and a decision brief for planning teams.
