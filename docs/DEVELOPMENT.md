@@ -106,3 +106,9 @@ Verified the clean Atlas World release at 2d4a1d0 and backed up both files and t
 - Added the optional Google Maps Photorealistic 3D Tiles viewer with a one-user local gateway, credential prompt, mobile search, coordinate entry and explicit session start. Added orbit, recenter, zoom, overhead, tilt, date and local time controls. Sunlight is a visual effect and never feeds measurements. Preserved the separate keyless planning experience.
 - Added a decision brief for occupied hours, seasonal comparisons, half-hour target checks, net shaded square metre-hours, weak periods by activity zone, outdoor-only comparisons, CSV and print. Adapted the mobile header and retained an accessible workspace shortcut.
 - Prepared a portable Node-based ZIP with a Windows launcher. Added the archive to the CI artifact and documented the service boundary. The keyless single-file release remains available. No hosted credential or live deployment was created.
+
+### Local verification and release
+
+Verified four live Indian address searches and their coverage messages. A fifth, non-preset residential test in HSR Layout, Bengaluru, mapped 260 building footprints and passed the independent planner's time, export and height-edit checks. No billing-enabled credential was available to validate a real Google stream. Measured building heights were unavailable for this sample.
+
+The production checks passed 57 Node tests. The final 30 browser checks passed after correcting two selectors associated with the new accessible workspace name and mobile dialog. Inspected the code and data flow, reviewed the dependency audit, checked local references, verified that the ZIP launches without npm and confirmed the old Atlas World backup. See the evidence log for commands, warnings and limits. The deliverables are local. A public repository, hosted build and competition form still require the owner's account.
