@@ -1,0 +1,469 @@
+.annual {
+  padding-bottom: 20px;
+}
+.annual .iPair,
+.annual .iActions {
+  flex-wrap: wrap;
+}
+.annual button,
+.yCalendar label {
+  touch-action: manipulation;
+}
+.yLoading {
+  padding: 45px;
+  text-align: center;
+}
+.yLoading progress {
+  accent-color: #12695c;
+  width: min(400px, 100%);
+  margin: 20px 0 10px;
+}
+.yBar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  scroll-margin-top: 12px;
+}
+.yBar .iSwitch {
+  background: #e3ebe8;
+  border: 1px solid #cadad5;
+  padding: 4px;
+}
+.yBar .iSwitch button {
+  color: #324f4c;
+  font-size: 13px;
+  padding-inline: 15px;
+}
+.yBar .iSwitch button[aria-pressed='true'] {
+  color: white;
+  background: #115e54;
+  box-shadow: 0 1px 3px #10302818;
+}
+.annual label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 640;
+  font-size: 13px;
+}
+.annual select,
+.annual input[type='number'] {
+  font: inherit;
+  color: #113733;
+  background: white;
+  border: 1px solid #b9cdca;
+  padding: 8px 10px;
+  border-radius: 7px;
+  min-height: 38px;
+  min-width: 0;
+  max-width: 100%;
+}
+.annual :is(summary, select, .iScroll):focus-visible {
+  outline: 3px solid #187eae;
+  outline-offset: 2px;
+}
+.annual .iStage {
+  padding: 21px;
+  overflow: visible;
+}
+.annual .iStage > p,
+.annual .iStage > .iPair p {
+  margin: 5px 0;
+}
+.yGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(330px, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+.yChart,
+.yEquity {
+  display: flex;
+  flex-direction: column;
+}
+.yChart small,
+.yEquity small {
+  color: #526865;
+}
+.yLegend,
+.yReadout {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #465d5b;
+}
+.yLegend {
+  margin: 13px 0;
+}
+.yLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.yLegend span:before {
+  content: '';
+  display: block;
+  background: #258578;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+.yLegend span + span:before {
+  background: #ad5b07;
+  height: 3px;
+  width: 14px;
+}
+.yLegend small,
+.yReadout button {
+  margin-left: auto;
+}
+.yMonths {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 2px;
+  align-items: stretch;
+}
+.impact .yMonths button {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  justify-content: end;
+  min-width: 0;
+  color: #36524f;
+  border-radius: 7px;
+  padding: 7px 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+.yMonths button b {
+  font-size: 12px;
+  font-weight: 700;
+  color: #123936;
+}
+.yMonths button[aria-pressed='true'] {
+  background: #dfede8;
+  box-shadow: inset 0 0 0 1px #83b4a9;
+}
+.yMonths button svg {
+  width: 100%;
+  max-width: 55px;
+  height: 126px;
+}
+.yReadout {
+  margin: 9px 0 5px;
+  gap: 8px;
+  border-block: 1px solid #dae5e2;
+}
+.yReadout strong {
+  font-size: 13px;
+  color: #105b50;
+}
+.yReadout button,
+.yBudget td button {
+  color: #086154;
+  font-size: 12px;
+  padding: 5px;
+}
+.impact .ySummary {
+  color: #254740;
+  font-size: 14px;
+  margin: 10px 0 2px;
+}
+.ySummary strong {
+  color: #07584d;
+}
+.annual details {
+  margin-top: auto;
+  padding-top: 12px;
+}
+.annual summary {
+  font-size: 13px;
+  color: #126054;
+  font-weight: 680;
+  cursor: pointer;
+}
+.annual details p {
+  margin-top: 8px;
+}
+.yChip {
+  border-radius: 18px;
+  padding: 6px 12px;
+  background: #dff1e9;
+  color: #075c50;
+  font-size: 13px;
+  font-weight: 700;
+}
+.yZones > div {
+  border-bottom: 1px solid #e4ebe8;
+  padding: 17px 0;
+}
+.yZones strong {
+  font-size: 14px;
+}
+.yZones b {
+  color: #0a5c50;
+  font-size: 13px;
+}
+.yZones svg {
+  display: block;
+  width: 100%;
+  height: 9px;
+  margin: 9px 0;
+}
+.yBudget,
+.yInspection {
+  margin-top: 16px;
+}
+.yTarget {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  background: #eff5f1;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 15px 0;
+}
+.yTarget > div {
+  flex: 1;
+  min-width: min(100%, 245px);
+}
+.yTarget label {
+  flex-direction: column;
+  align-items: start;
+  gap: 5px;
+}
+.yTarget input {
+  width: 100%;
+}
+.yTarget strong {
+  color: #0b5449;
+}
+.yTarget p {
+  margin-top: 4px;
+}
+.impact .yBudget td {
+  padding: 4px 8px;
+}
+.impact .yBudget td button {
+  font-size: 13px;
+}
+.yBudget .yCurrent {
+  background: #e3f2ec;
+}
+.annual .yBudget > p {
+  margin-top: 14px;
+}
+.annual .iPlot {
+  border-radius: 9px;
+}
+.yInspection .yGrid {
+  align-items: center;
+}
+.yTime {
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.yTime input {
+  flex: 1;
+  min-width: 100px;
+  accent-color: #126456;
+}
+.annual .yJump {
+  width: 100%;
+  padding: 12px 4px;
+  color: #104f47;
+  border-bottom: 1px solid #e1eae7;
+  border-radius: 0;
+  font-size: 13px;
+}
+.yInspection p {
+  margin: 12px 0;
+}
+.yInspection h3 {
+  font-size: 18px;
+}
+.yPrintMonths,
+.yCalendar > div {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
+}
+.yCalendar > div {
+  margin-top: 12px;
+}
+.impact .yCalendar label {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  cursor: pointer;
+  gap: 6px;
+}
+.yPrintMonths {
+  margin-bottom: 12px;
+}
+.yPrintMonths > div {
+  display: grid;
+  gap: 2px;
+  font-size: 12px;
+  padding: 6px;
+  background: #eef4f0;
+}
+@media (max-width: 1050px) {
+  .yGrid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(300px, 1fr);
+  }
+  .yLegend small {
+    display: none;
+  }
+  .yBar .iSwitch button {
+    padding-inline: 9px;
+  }
+  .annual .iStage {
+    padding: 16px;
+  }
+  .yMonths button b {
+    font-size: 11px;
+  }
+  .annual .iActions {
+    gap: 7px;
+  }
+}
+@media (max-width: 880px) {
+  .yGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .yBar .iActions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .yBar .iSwitch {
+    width: 100%;
+  }
+  .yBar .iSwitch button {
+    flex: 1;
+  }
+  .yCalendar > div {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .yBar .iSwitch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .yMonths {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .yMonths button svg {
+    height: 65px;
+  }
+  .yReadout {
+    padding-top: 9px;
+  }
+  .yReadout button {
+    margin-left: 0;
+  }
+  .annual .iStage {
+    padding: 14px;
+  }
+  .yTarget {
+    gap: 12px;
+    padding: 12px;
+  }
+  .yTarget label,
+  .yTarget button {
+    width: 100%;
+  }
+  .yCalendar > div,
+  .yPrintMonths {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .yZones .iPair {
+    gap: 3px;
+  }
+  .yBar label {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .yBar .iActions > .iOutline {
+    width: 100%;
+  }
+  .annual .yMetrics strong em {
+    font-size: 12px;
+  }
+  .annual .iMetrics {
+    gap: 8px;
+  }
+  .iTabs button {
+    white-space: nowrap;
+  }
+  .yJump {
+    white-space: normal;
+    text-align: left;
+  }
+  .annual .iWide {
+    white-space: normal;
+  }
+  .yLoading {
+    padding: 30px 12px;
+  }
+}
+@media print {
+  .impact:has(.annual .reportDialog) .iDeck {
+    display: block !important;
+    width: 100%;
+  }
+  .iDeck:has(.annual .reportDialog) > :not(.annual),
+  .annual:has(.reportDialog) > :not(.reportDialog) {
+    display: none !important;
+  }
+  .annual .yZones > div {
+    padding: 5px 0;
+  }
+  .annual .yZones :is(small, b, strong) {
+    font-size: 10px;
+  }
+  .annual .yZones svg {
+    margin: 4px 0;
+    height: 5px;
+  }
+  .yPrintMonths {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .annual .iReport .iPlot {
+    max-height: 190px;
+  }
+  .annual .yPrintMonths > div {
+    font-size: 10px;
+  }
+}
+
+.yCheck {
+  margin-top: 16px;
+  gap: 15px;
+}
+.yCheck p {
+  margin: 6px 0 0;
+}
+.yCheck > div {
+  min-width: min(275px, 100%);
+  flex: 1;
+}
+.yCheck strong {
+  color: #0a574b;
+}
+.impact .yCheck button {
+  min-height: 40px;
+}
+@media (max-width: 600px) {
+  .yCheck button {
+    width: 100%;
+  }
+}

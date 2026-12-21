@@ -34,8 +34,16 @@ import { ImpactMap } from './ImpactMap.tsx'
 import { ImpactSettings, StudyLibrary } from './ImpactSettings.tsx'
 import { Costs, Confidence, FieldLog, inr, pct } from './ImpactDetails.tsx'
 
+import { Annual } from './Annual.tsx'
 import './impact.css'
-const tabs = ['Site comparison', 'Costs & growth', 'Confidence', 'Field checks'] as const
+import './annual.css'
+const tabs = [
+  'Site comparison',
+  'Costs & growth',
+  'Confidence',
+  'Field checks',
+  'Annual strategy',
+] as const
 const compare = ['Proposed', 'Swipe', 'Side by side'] as const
 type Overlay = 'Plan settings' | 'Study library' | 'Send layout to Atlas?' | 'Executive brief'
 export function Impact({
@@ -48,7 +56,12 @@ export function Impact({
   send: (p: Project) => void
 }) {
   const [study, setStudy] = useState(school)
-  const [page, tab] = useState<(typeof tabs)[number]>(tabs[0]),
+  const [page, tab] = useState<(typeof tabs)[number]>(
+      document.documentElement.hasAttribute('data-intelligence') ||
+        location.hash === '#intelligence'
+        ? tabs[4]
+        : tabs[0],
+    ),
     [view, compareAs] = useState<(typeof compare)[number]>(compare[0])
   const [mode, choose] = useState<Mode>('people'),
     [age, ageAt] = useState(study.settings.horizon)
@@ -57,6 +70,10 @@ export function Impact({
   const [cut, slide] = useState(45),
     [modal, open] = useState<Overlay | null>(null),
     [present, showcase] = useState(false)
+  const annual = page === tabs[4]
+  const [revision, refresh] = useState(0)
+  const [annualView, remember] = useState<StudyFile['annualView']>()
+  const [brief, showBrief] = useState(false)
   const [checks, observations] = useState<Checked[]>([])
   const { project: p, settings: c } = study,
     s = p.site
@@ -72,10 +89,13 @@ export function Impact({
     .sort((a, b) => a.after - b.after)[0]
   const load = (next: StudyFile) => {
     setStudy(next)
+    remember(next.annualView)
+    refresh((n) => n + 1)
+    showBrief(false)
     ageAt(next.preview?.age ?? next.settings.horizon)
     setMinute(next.preview?.minute ?? next.project.site.minute)
     choose(next.preview?.mode ?? 'people')
-    tab(tabs[0])
+    if (!annual) tab(tabs[0])
     compareAs('Proposed')
     open(null)
     runClock(null)
@@ -231,7 +251,7 @@ export function Impact({
             <span className="iSymbol">
               <Sun />
             </span>
-            ShadeWise <b>Impact</b>
+            ShadeWise <b>{annual ? 'Intelligence' : 'Impact'}</b>
           </div>
           <div className="iActions">
             {!present && (
@@ -253,17 +273,19 @@ export function Impact({
                 </button>
               </>
             )}
-            <button onClick={fullscreen} aria-label={present ? 'Exit presentation' : 'Present'}>
-              {present ? <Minimize2 /> : <Maximize2 />}
-              <span>{present ? 'Exit' : 'Present'}</span>
-            </button>
+            {!annual && (
+              <button onClick={fullscreen} aria-label={present ? 'Exit presentation' : 'Present'}>
+                {present ? <Minimize2 /> : <Maximize2 />}
+                <span>{present ? 'Exit' : 'Present'}</span>
+              </button>
+            )}
             <button
               className="iGold"
-              onClick={() => dialog('Executive brief')}
-              aria-label="Executive brief"
+              onClick={() => (annual ? showBrief(true) : dialog('Executive brief'))}
+              aria-label={annual ? 'Annual brief' : 'Executive brief'}
             >
               <ChartColumn />
-              <span>Executive brief</span>
+              <span>{annual ? 'Annual brief' : 'Executive brief'}</span>
             </button>
           </div>
         </div>
@@ -271,11 +293,12 @@ export function Impact({
       <div className="iWrap iDeck">
         {!present && (
           <nav aria-label="Impact views" className="iTabs">
-            {tabs.map((t) => (
+            {[tabs[0], tabs[4], tabs[1], tabs[2], tabs[3]].map((t) => (
               <button
                 key={t}
                 aria-pressed={t === page}
                 onClick={() => {
+                  showBrief(false)
                   tab(t)
                   runClock(null)
                 }}
@@ -293,8 +316,8 @@ export function Impact({
             </p>
             <h1>{p.title}</h1>
             <p>
-              {s.date} · {s.zoneId || 'UTC ' + s.offset} · {s.width} × {s.depth} m · {c.goal}% shade
-              target · Design year {year + c.horizon}
+              {annual ? year + ' solar calendar' : s.date} · {s.zoneId || 'UTC ' + s.offset} ·{' '}
+              {s.width} × {s.depth} m · {c.goal}% shade target · Design year {year + c.horizon}
             </p>
           </div>
           <div className="iActions">
@@ -306,209 +329,230 @@ export function Impact({
             </button>
           </div>
         </div>
-        {kpis}
-        {!plan.items.length && (
-          <p className="iNotice" role="status">
-            {!review.slots
-              ? 'No occupied daylight on usable ground. Check study date, zones and attendance.'
-              : c.budget < Math.min(c.roof, c.tree)
-                ? 'No new asset fits the budget. Increase it or adjust the unit prices.'
-                : 'No clear, beneficial addition fits this plan. Try another option or revise the layout.'}
-          </p>
-        )}
-        {page === tabs[0] ? (
-          <>
-            <div className="iMain">
-              <div className="iStage">
-                <div className="iPair iStageHead">
-                  <div>
-                    <h2>{labels[mode]}</h2>
-                    <small>
-                      Preview · {year + age} · Year {age}
-                    </small>
-                  </div>
-                  <div className="iSwitch">
-                    {compare.map((type) => (
-                      <button
-                        key={type}
-                        aria-pressed={type === view}
-                        onClick={() => compareAs(type)}
-                      >
-                        {type}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <div className={'iMapFrame' + (view === 'Side by side' ? ' split' : '')}>
-                  {view === 'Side by side' && (
-                    <div className="iMapLayer">
-                      <ImpactMap study={study} minute={minute} grown={[]} cut={100} />
-                      <b>Before</b>
-                    </div>
-                  )}
-                  <div className="iMapLayer">
-                    <ImpactMap
-                      study={study}
-                      minute={minute}
-                      grown={display.grown}
-                      cut={view === 'Swipe' ? cut : 0}
-                    />
-                    {view !== 'Proposed' && (
-                      <b>{view === 'Swipe' ? 'Before  /  After' : 'After'}</b>
-                    )}
-                    <span className="iNorth">
-                      <Compass /> N ↑
-                    </span>
-                  </div>
-                  {view === 'Swipe' && (
-                    <label className="iSwipe">
-                      <MoveHorizontal />
-                      <input
-                        type="range"
-                        aria-label="Before and after split"
-                        min="0"
-                        max="100"
-                        value={cut}
-                        onChange={(e) => slide(+e.target.value)}
-                      />
-                    </label>
-                  )}
-                </div>
-                <div className="iLegend">
-                  <span>Predicted shade</span>
-                  <span>New canopy</span>
-                  <span>New tree</span>
-                  <small>
-                    {sun.light
-                      ? sun.elevation.toFixed(1) + '° sun elevation'
-                      : 'Night · no direct sun'}
-                  </small>
-                </div>
-                <div className="iTimes">
-                  <div>
-                    <button
-                      title="Play or pause local time"
-                      aria-label={running === 'time' ? 'Pause local time' : 'Play local time'}
-                      onClick={() => runClock(running === 'time' ? null : 'time')}
-                    >
-                      {running === 'time' ? <Pause /> : <Play />}
-                    </button>
-                    <label>
-                      Local time<b>{clock(minute)}</b>
-                    </label>
-                    <input
-                      type="range"
-                      aria-label="Impact local time"
-                      min={0}
-                      max={1439}
-                      value={minute}
-                      onChange={(e) => time(+e.target.value)}
-                    />
-                    <small>23:59</small>
-                  </div>
-                  <div>
-                    <button
-                      aria-label={running === 'years' ? 'Pause tree growth' : 'Play tree growth'}
-                      title="Simulate tree growth"
-                      onClick={() => runClock(running === 'years' ? null : 'years')}
-                    >
-                      {running === 'years' ? <Pause /> : <Play />}
-                    </button>
-                    <label>
-                      Tree growth
-                      <b>
-                        {year + age} · +{age}y
-                      </b>
-                    </label>
-                    <input
-                      type="range"
-                      aria-label="Tree age"
-                      min={0}
-                      max={15}
-                      value={age}
-                      onChange={(e) => changeAge(+e.target.value)}
-                    />
-                    <small>{year + 15}</small>
-                  </div>
-                </div>
-              </div>
-              <aside className="iSide">
-                <div className="iPair">
-                  <h2>Where shade goes</h2>
-                  <b className="iPill">{c.goal}% target</b>
-                </div>
-                <p>Mean outdoor shade during use. Select a zone to inspect its start time.</p>
-                {resultLine}
-                {priority && (
-                  <p className="iNotice">
-                    <b>{priority.name}</b> has the least shade at {pct(priority.after)}.{' '}
-                    {priority.after < c.goal
-                      ? 'Try prioritising this zone in Plan settings.'
-                      : 'Review the individual time samples before deciding.'}
-                  </p>
-                )}
-                <button className="iPrimary iWide" onClick={() => dialog('Send layout to Atlas?')}>
-                  <MapIcon /> Open in 3D editor <ArrowRight />
-                </button>
-                <p>
-                  Growth changes the preview. Plans are scored at year {c.horizon}. The clock moves
-                  the shadows only.
-                </p>
-              </aside>
-            </div>
-          </>
-        ) : page === tabs[1] ? (
-          <Costs study={study} plan={plan} at={review.at} age={age} change={changeAge} />
-        ) : page === tabs[2] ? (
-          <Confidence study={study} plan={plan} />
+        {annual ? (
+          <Annual
+            key={revision}
+            initial={annualView}
+            remember={remember}
+            study={study}
+            send={send}
+            brief={brief}
+            close={() => showBrief(false)}
+            apply={load}
+          />
         ) : (
-          <FieldLog study={study} rows={checks} setRows={observations} />
-        )}
-        {page !== tabs[3] && (
-          <section className="iChoices">
-            <div className="iPair">
-              <h2>Compare investments</h2>
-              <small>
-                {review.tested} eligible placements · Year {c.horizon} · {review.slots} occupied
-                zone samples
-              </small>
-            </div>
-            <div className="iOptions">
-              {review.plans.map((q) => (
-                <button
-                  key={q.mode}
-                  aria-pressed={q.mode === mode}
-                  onClick={() => {
-                    choose(q.mode)
-                    changeAge(c.horizon)
-                  }}
-                >
-                  <strong>
-                    {labels[q.mode]} <span>{q.mode === mode ? '●' : '○'}</span>
-                  </strong>
-                  <b>
-                    +{q.result.people.toFixed(1)} <em>person-hours</em>
-                  </b>
+          <>
+            {kpis}
+            {!plan.items.length && (
+              <p className="iNotice" role="status">
+                {!review.slots
+                  ? 'No occupied daylight on usable ground. Check study date, zones and attendance.'
+                  : c.budget < Math.min(c.roof, c.tree)
+                    ? 'No new asset fits the budget. Increase it or adjust the unit prices.'
+                    : 'No clear, beneficial addition fits this plan. Try another option or revise the layout.'}
+              </p>
+            )}
+            {page === tabs[0] ? (
+              <>
+                <div className="iMain">
+                  <div className="iStage">
+                    <div className="iPair iStageHead">
+                      <div>
+                        <h2>{labels[mode]}</h2>
+                        <small>
+                          Preview · {year + age} · Year {age}
+                        </small>
+                      </div>
+                      <div className="iSwitch">
+                        {compare.map((type) => (
+                          <button
+                            key={type}
+                            aria-pressed={type === view}
+                            onClick={() => compareAs(type)}
+                          >
+                            {type}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    <div className={'iMapFrame' + (view === 'Side by side' ? ' split' : '')}>
+                      {view === 'Side by side' && (
+                        <div className="iMapLayer">
+                          <ImpactMap study={study} minute={minute} grown={[]} cut={100} />
+                          <b>Before</b>
+                        </div>
+                      )}
+                      <div className="iMapLayer">
+                        <ImpactMap
+                          study={study}
+                          minute={minute}
+                          grown={display.grown}
+                          cut={view === 'Swipe' ? cut : 0}
+                        />
+                        {view !== 'Proposed' && (
+                          <b>{view === 'Swipe' ? 'Before  /  After' : 'After'}</b>
+                        )}
+                        <span className="iNorth">
+                          <Compass /> N ↑
+                        </span>
+                      </div>
+                      {view === 'Swipe' && (
+                        <label className="iSwipe">
+                          <MoveHorizontal />
+                          <input
+                            type="range"
+                            aria-label="Before and after split"
+                            min="0"
+                            max="100"
+                            value={cut}
+                            onChange={(e) => slide(+e.target.value)}
+                          />
+                        </label>
+                      )}
+                    </div>
+                    <div className="iLegend">
+                      <span>Predicted shade</span>
+                      <span>New canopy</span>
+                      <span>New tree</span>
+                      <small>
+                        {sun.light
+                          ? sun.elevation.toFixed(1) + '° sun elevation'
+                          : 'Night · no direct sun'}
+                      </small>
+                    </div>
+                    <div className="iTimes">
+                      <div>
+                        <button
+                          title="Play or pause local time"
+                          aria-label={running === 'time' ? 'Pause local time' : 'Play local time'}
+                          onClick={() => runClock(running === 'time' ? null : 'time')}
+                        >
+                          {running === 'time' ? <Pause /> : <Play />}
+                        </button>
+                        <label>
+                          Local time<b>{clock(minute)}</b>
+                        </label>
+                        <input
+                          type="range"
+                          aria-label="Impact local time"
+                          min={0}
+                          max={1439}
+                          value={minute}
+                          onChange={(e) => time(+e.target.value)}
+                        />
+                        <small>23:59</small>
+                      </div>
+                      <div>
+                        <button
+                          aria-label={
+                            running === 'years' ? 'Pause tree growth' : 'Play tree growth'
+                          }
+                          title="Simulate tree growth"
+                          onClick={() => runClock(running === 'years' ? null : 'years')}
+                        >
+                          {running === 'years' ? <Pause /> : <Play />}
+                        </button>
+                        <label>
+                          Tree growth
+                          <b>
+                            {year + age} · +{age}y
+                          </b>
+                        </label>
+                        <input
+                          type="range"
+                          aria-label="Tree age"
+                          min={0}
+                          max={15}
+                          value={age}
+                          onChange={(e) => changeAge(+e.target.value)}
+                        />
+                        <small>{year + 15}</small>
+                      </div>
+                    </div>
+                  </div>
+                  <aside className="iSide">
+                    <div className="iPair">
+                      <h2>Where shade goes</h2>
+                      <b className="iPill">{c.goal}% target</b>
+                    </div>
+                    <p>Mean outdoor shade during use. Select a zone to inspect its start time.</p>
+                    {resultLine}
+                    {priority && (
+                      <p className="iNotice">
+                        <b>{priority.name}</b> has the least shade at {pct(priority.after)}.{' '}
+                        {priority.after < c.goal
+                          ? 'Try prioritising this zone in Plan settings.'
+                          : 'Review the individual time samples before deciding.'}
+                      </p>
+                    )}
+                    <button
+                      className="iPrimary iWide"
+                      onClick={() => dialog('Send layout to Atlas?')}
+                    >
+                      <MapIcon /> Open in 3D editor <ArrowRight />
+                    </button>
+                    <p>
+                      Growth changes the preview. Plans are scored at year {c.horizon}. The clock
+                      moves the shadows only.
+                    </p>
+                  </aside>
+                </div>
+              </>
+            ) : page === tabs[1] ? (
+              <Costs study={study} plan={plan} at={review.at} age={age} change={changeAge} />
+            ) : page === tabs[2] ? (
+              <Confidence study={study} plan={plan} />
+            ) : (
+              <FieldLog study={study} rows={checks} setRows={observations} />
+            )}
+            {page !== tabs[3] && (
+              <section className="iChoices">
+                <div className="iPair">
+                  <h2>Compare investments</h2>
                   <small>
-                    {inr(q.cost.upfront)} · {q.cost.trees} {q.cost.trees === 1 ? 'tree' : 'trees'} ·{' '}
-                    {q.cost.roofs} {q.cost.roofs === 1 ? 'roof' : 'roofs'}
+                    {review.tested} eligible placements · Year {c.horizon} · {review.slots} occupied
+                    zone samples
                   </small>
-                </button>
-              ))}
-            </div>
-            <p>
-              People first uses attendance, priority and target shortfalls. Other plans can produce
-              the same layout. The search tests a limited set of positions. Figures are estimates
-              for planning, not medical or safety claims.
-            </p>
-          </section>
+                </div>
+                <div className="iOptions">
+                  {review.plans.map((q) => (
+                    <button
+                      key={q.mode}
+                      aria-pressed={q.mode === mode}
+                      onClick={() => {
+                        choose(q.mode)
+                        changeAge(c.horizon)
+                      }}
+                    >
+                      <strong>
+                        {labels[q.mode]} <span>{q.mode === mode ? '●' : '○'}</span>
+                      </strong>
+                      <b>
+                        +{q.result.people.toFixed(1)} <em>person-hours</em>
+                      </b>
+                      <small>
+                        {inr(q.cost.upfront)} · {q.cost.trees}{' '}
+                        {q.cost.trees === 1 ? 'tree' : 'trees'} · {q.cost.roofs}{' '}
+                        {q.cost.roofs === 1 ? 'roof' : 'roofs'}
+                      </small>
+                    </button>
+                  ))}
+                </div>
+                <p>
+                  People first uses attendance, priority and target shortfalls. Other plans can
+                  produce the same layout. The search tests a limited set of positions. Figures are
+                  estimates for planning, not medical or safety claims.
+                </p>
+              </section>
+            )}
+            <footer className="iPair">
+              <span>ShadeWise Impact · Local study · Illustrative prices and growth</span>
+              <button onClick={exportData}>
+                <Download /> Download samples
+              </button>
+            </footer>
+          </>
         )}
-        <footer className="iPair">
-          <span>ShadeWise Impact · Local study · Illustrative prices and growth</span>
-          <button onClick={exportData}>
-            <Download /> Download samples
-          </button>
-        </footer>
       </div>
       {modal && (
         <Modal title={modal} close={() => dialog(null)}>
@@ -516,7 +560,7 @@ export function Impact({
             <ImpactSettings study={study} apply={load} />
           ) : modal === 'Study library' ? (
             <StudyLibrary
-              study={{ ...study, preview: { mode, age, minute } }}
+              study={{ ...study, annualView, preview: { mode, age, minute } }}
               load={load}
               school={() => load(school())}
               atlas={() => load({ project: atlas, settings: defaults(atlas) })}

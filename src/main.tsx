@@ -58,7 +58,9 @@ const titles = {
 type Panel = keyof typeof titles
 function App() {
   const [workspace, switchTo] = useState<'atlas' | 'impact' | 'return'>(() =>
-    window.location.hash === '#impact' || document.documentElement.hasAttribute('data-impact')
+    window.location.hash === '#intelligence' ||
+    window.location.hash === '#impact' ||
+    document.documentElement.hasAttribute('data-impact')
       ? 'impact'
       : 'atlas',
   )

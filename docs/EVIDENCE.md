@@ -243,3 +243,7 @@ Codex used local repository inspection, PowerShell, Git cloning and SHA-256 veri
 ### Intelligence model checks · 21 December 2026
 
 Codex edited TypeScript and used the Node test runner and a local benchmark. The first cheapest-plan test expected ₹199,000. It found a ₹184,500 subset instead. Fresh daily evaluations of the five-tree, one-canopy alternative confirmed 25,058 modelled hours over 200 use days. Corrected the assertion and added an independent monthly replay. All 18 tests in node --test tests/annual.test.ts tests/impact.test.ts passed. No location service, provider account or imagery was used.
+
+### Intelligence implementation · 21 December 2026
+
+Codex used TypeScript, React, Playwright, automated axe checks, Chromium print emulation, PowerShell and Git. The first focused Chromium run passed four of five flows and reported an accessible-name mismatch. After the fix the annual dashboard and report passed the axe checks. Node checked 365 dates, a 29-day February, cancelled runs and both sampled and full-calendar estimates. The 12-sample estimate exceeded the full-date check by about 12 person-hours on the synthetic case. Chromium rendered the school brief on one A4 page in the tested configuration. This is model consistency evidence only. No field measurements were collected. Exact model identifier, speed, reasoning setting, token counts, total duration and cost are not available.

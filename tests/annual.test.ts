@@ -157,6 +157,7 @@ test('polar darkness, zero budgets, excluded zones and cancellation have explici
   const next = school()
   Object.assign(next.project.site, { lat: 89.8, lon: 0, zoneId: 'UTC', offset: 0 })
   next.settings.openMonths = Array.from({ length: 12 }, (_, i) => i === 0)
+  next.settings.days = 20
   next.settings.budget = 0
   next.settings.uses[1].people = 0
   const dark = await analyseYear(next)
@@ -182,4 +183,46 @@ test('CSV has twelve monthly sets, cost steps and no user-entered strings', () =
   const rows = curveCSV(data).split('\n')
   assert.equal(rows.length, 9)
   assert.ok(rows.every((l) => l.split(',').length === 13))
+})
+
+test('annual view settings round-trip, reject bad choices and constrain calendar capacity', () => {
+  const plan = school()
+  plan.annualView = { goal: 'equity', month: 8, cap: 300000, target: 20000, minute: 420 }
+  assert.deepEqual(parseStudy(stringifyStudy(plan)).annualView, plan.annualView)
+  for (const v of [
+    { goal: 'unknown' },
+    { month: -1 },
+    { minute: 1440 },
+    { cap: 1e9 },
+    { target: 0 },
+  ]) {
+    const candidate = JSON.parse(stringifyStudy(plan))
+    Object.assign(candidate.annualView, v)
+    assert.throws(() => parseStudy(JSON.stringify(candidate)), /annual view/)
+  }
+  plan.settings.openMonths = Array.from({ length: 12 }, (_, i) => i === 1)
+  plan.settings.days = 29
+  assert.throws(() => checkInputs(plan.project, plan.settings), /28/)
+  plan.project.site.date = '2028-02-29'
+  assert.doesNotThrow(() => checkInputs(plan.project, plan.settings))
+})
+test('calendar replay uses all 365 dates and reproduces every mid-month measurement', async () => {
+  const { verifyDates, dateCSV } = await import('../src/model/calendar.ts')
+  const run = await verifyDates(s, main, data.reference)
+  assert.equal(run.rows.length, 365)
+  assert.equal(dateCSV(run).split('\n').length, 366)
+  assert.equal(run.rows.at(-1)?.date, '2026-12-31')
+  for (const m of main.monthly) close(run.rows.find((r) => r.date === m.date)!.selected, m.people)
+  assert.ok(run.selectedHours > run.referenceHours)
+  close(run.delta, run.selectedHours - main.annual)
+  const feb = school()
+  feb.project.site.date = '2028-02-29'
+  feb.settings.openMonths = Array.from({ length: 12 }, (_, i) => i === 1)
+  feb.settings.days = 19
+  const one = await analyseYear(feb)
+  const leap = await verifyDates(feb, one.reference, one.reference)
+  assert.equal(leap.rows.length, 29)
+  assert.equal(leap.rows.at(-1)?.date, '2028-02-29')
+  close(leap.selectedHours, leap.referenceHours)
+  close(leap.selectedHours, (leap.rows.reduce((t, r) => t + r.selected, 0) * 19) / 29)
 })

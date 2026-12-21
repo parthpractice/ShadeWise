@@ -20,7 +20,7 @@ for (const entry of readdirSync('dist', { recursive: true, withFileTypes: true }
   const path = (entry.parentPath + '/' + entry.name).replaceAll('\\', '/')
   assert.match(
     path,
-    /^dist\/(?:index\.html|impact\.html|_headers|THIRD-PARTY\.txt|(?:assets|draco)\/[\w.-]+\.(?:js|css|wasm|woff2|png))$/,
+    /^dist\/(?:index\.html|impact\.html|intelligence\.html|_headers|THIRD-PARTY\.txt|(?:assets|draco)\/[\w.-]+\.(?:js|css|wasm|woff2|png))$/,
   )
   files[path] = readFileSync(path)
 }

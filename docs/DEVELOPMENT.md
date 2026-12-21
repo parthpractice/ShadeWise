@@ -140,3 +140,9 @@ Preserved Impact in its own directory, checked its release hashes and cloned the
 ### Annual calculation engine
 
 Combined the occupied half-hour grids for the 15th of each month. Compared fixed, collision-checked plans under eight capital limits in the Bengaluru case. Added a zone-target fairness search and actual incremental installation costs. The 240-layout pool includes the original study-day plan and lower-cost subsets. Cached masks preserve the existing daily union logic.
+
+### Interactive planning and daily verification · 21 December 2026
+
+Built the annual dashboard, four ranking objectives, spending scenarios, target preview, calendar controls, equity bars, three CSV outputs and an annual print view. Added local study restoration and transfer into the existing editable 3D scene. An optional replay uses all dates in active months, including leap day when applicable. It leaves the search rankings unchanged. The 2026 school replay yielded about 25,465 hours for the annual design and 23,833 for the April layout over 200 assumed use days.
+
+The browser check caught a mismatch between the month buttons’ visible text and accessible names. The controls now expose the visible label and a more precise tooltip. Removed an unused type import flagged by TypeScript and ESLint. Added validation for calendars with too few days, malformed saved choices and cancellations. No dependencies changed.

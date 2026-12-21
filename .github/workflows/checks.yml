@@ -32,6 +32,7 @@ jobs:
           path: |
             release/ShadeWise.html
             release/ShadeWise-Impact.html
+            release/ShadeWise-Intelligence.html
             release/ShadeWise-Atlas-Pro.zip
           if-no-files-found: error
       - uses: actions/upload-pages-artifact@v3
@@ -63,3 +64,5 @@ jobs:
         run: |
           curl --fail --location --silent --show-error --retry 5 --retry-all-errors "$SITE_URL" --output public-index.html
           grep -Fq '<title>ShadeWise' public-index.html
+          curl --fail --location --silent --show-error --retry 5 --retry-all-errors "${SITE_URL%/}/intelligence.html" --output public-annual.html
+          grep -Fq 'data-intelligence' public-annual.html

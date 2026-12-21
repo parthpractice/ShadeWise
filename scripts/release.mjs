@@ -100,4 +100,11 @@ const impact = offline
 if (!impact.includes('<html data-impact')) throw Error('Missing impact entry point.')
 writeFileSync('release/ShadeWise-Impact.html', impact)
 writeFileSync('dist/impact.html', withPolicy(html, hosted).replace(/<html\b/i, '<html data-impact'))
-console.log('Packaged both planners in dist and as separate standalone HTML files')
+function intelligencePage(page) {
+  return page
+    .replace(/<html\b/i, '<html data-impact data-intelligence')
+    .replace(/<title>.*?<\/title>/, '<title>ShadeWise Intelligence — Annual shade strategy</title>')
+}
+writeFileSync('release/ShadeWise-Intelligence.html', intelligencePage(offline))
+writeFileSync('dist/intelligence.html', intelligencePage(withPolicy(html, hosted)))
+console.log('Packaged Atlas, Impact and Intelligence for hosted and standalone use')

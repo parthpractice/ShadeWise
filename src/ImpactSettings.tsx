@@ -11,6 +11,7 @@ import {
   parseStudy,
   stringifyStudy,
 } from './model/impactConfig.ts'
+import { months } from './model/annual.ts'
 import { offsetOn } from './model/project.ts'
 import { validDate } from './model/solar.ts'
 import { download } from './Files.tsx'
@@ -32,6 +33,7 @@ export function ImpactSettings({
     const form = new FormData(e.currentTarget)
     const num = (key: string) => Number(form.get(key))
     const next: Inputs = {
+      openMonths: months.map((_, i) => form.has('month' + i)),
       budget: num('budget'),
       tree: num('tree'),
       roof: num('roof'),
@@ -56,7 +58,8 @@ export function ImpactSettings({
     const title = String(form.get('title')).trim()
     try {
       if (!title || !validDate(date)) throw Error('Enter a project name and valid study date.')
-      checkInputs(p, next)
+      if (!next.openMonths?.some(Boolean)) throw Error('Choose at least one active month.')
+      checkInputs({ ...p, site: { ...p.site, date } }, next)
       const offset = p.site.zoneId
         ? (offsetOn(date, p.site.zoneId) ?? p.site.offset)
         : p.site.offset
@@ -179,6 +182,22 @@ export function ImpactSettings({
           </div>
         </fieldset>
       ))}
+      <fieldset className="yCalendar">
+        <legend>Annual strategy calendar</legend>
+        <p>Select active months. Use days are shared equally across these months.</p>
+        <div>
+          {months.map((name, i) => (
+            <label key={name}>
+              <input
+                type="checkbox"
+                name={'month' + i}
+                defaultChecked={c.openMonths?.[i] ?? true}
+              />
+              {name}
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <h3>Costs and growth assumptions</h3>
       <p>
         Illustrative rupees. Replace with local quotes including tax, labour and irrigation. Only

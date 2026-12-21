@@ -44,7 +44,15 @@ export type Inputs = {
   openMonths?: boolean[]
   uses: Use[]
 }
+export type AnnualView = {
+  goal: import('./annual.ts').Objective
+  cap: number
+  month: number
+  minute: number
+  target: number
+}
 export type StudyFile = {
+  annualView?: AnnualView
   project: Project
   settings: Inputs
   preview?: { mode: import('./impact.ts').Mode; age: number; minute: number }
@@ -161,6 +169,15 @@ export function checkInputs(p: Project, c: Inputs) {
     !whole(c.rate, 50, 150)
   )
     throw Error('Check the budget, prices, goal and growth settings.')
+  if (c.openMonths) {
+    const year = Number(p.site.date.slice(0, 4))
+    const available = c.openMonths.reduce(
+      (n, open, i) => n + (open ? new Date(Date.UTC(year, i + 1, 0)).getUTCDate() : 0),
+      0,
+    )
+    if (c.days > available)
+      throw Error('Reduce use days to ' + available + ' or fewer, or select more active months.')
+  }
   for (const u of c.uses)
     if (
       !u ||
@@ -183,6 +200,7 @@ export function stringifyStudy(study: StudyFile) {
     project: JSON.parse(serializeProject(study.project)),
     settings: study.settings,
     preview: study.preview,
+    annualView: study.annualView,
   })
 }
 export function parseStudy(text: string): StudyFile {
@@ -202,7 +220,37 @@ export function parseStudy(text: string): StudyFile {
       !inRange(preview.minute, 0, 1439))
   )
     throw Error('Invalid preview.')
-  return { project, settings: raw.settings, ...(preview ? { preview } : {}) }
+  const a = raw.annualView
+  if (
+    a !== undefined &&
+    (!a ||
+      !['volume', 'equity', 'priority', 'floor'].includes(a.goal) ||
+      !Number.isInteger(a.cap) ||
+      !inRange(a.cap, 0, 100000000) ||
+      !Number.isInteger(a.minute) ||
+      !inRange(a.minute, 0, 1439) ||
+      !Number.isInteger(a.month) ||
+      !inRange(a.month, 0, 11) ||
+      !Number.isInteger(a.target) ||
+      !inRange(a.target, 1, 9999999999))
+  )
+    throw Error('Invalid annual view.')
+  return {
+    project,
+    settings: raw.settings,
+    ...(preview ? { preview } : {}),
+    ...(a
+      ? {
+          annualView: {
+            goal: a.goal,
+            cap: a.cap,
+            month: a.month,
+            minute: a.minute,
+            target: a.target,
+          },
+        }
+      : {}),
+  }
 }
 // Illustrative, bounded growth assumptions. Only new trees age. Existing trees stay fixed.
 export function mature(a: Item, c: Inputs, year: number): Item {

@@ -20,7 +20,10 @@ export function Modal({
   return (
     <dialog
       className={
-        title === 'Export report' || title === 'Decision brief' || title === 'Executive brief'
+        title === 'Export report' ||
+        title === 'Decision brief' ||
+        title === 'Executive brief' ||
+        title === 'Annual brief'
           ? 'reportDialog'
           : ''
       }
