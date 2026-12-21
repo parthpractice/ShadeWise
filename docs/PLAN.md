@@ -2,7 +2,7 @@
 
 ## Final submission schedule
 
-- **21 December** — Check the portal cutoff and submission requirements. Keep the tested Impact build ready. Review the public files and history before publishing.
+- **21 December** — Check the portal cutoff and submission requirements. Keep the verified Intelligence and previous Impact builds ready. Review the public files and history before publishing.
 - **22 December** — Publish the reviewed repository and the runnable release or hosted site. Open both links signed out, run the Bengaluru example and confirm the evidence matches the submitted commit. Submit and save the receipt.
 - **23 December** — Use the time before the confirmed cutoff for any upload or access issues. Check the receipt and public links.
 
@@ -61,3 +61,14 @@ Retain the earlier version. Match height records with independent geometry check
 6. **Document** the method and limits in [the study guide](IMPACT.md). Record failures, fixes and verified outcomes separately.
 7. **Ship** both keyless standalone entries, a runnable local edition, a walkthrough and a tracked-source archive. Keep publication separate from local verification.
 8. **Automate** the new unit tests and offline browser cases in the existing workflow. The source includes a repeatable keyless presentation recording script.
+
+## Intelligence edition · 21 December
+
+1. **Understand** how one day's layout can underperform in another season and how site totals can hide underserved groups.
+2. **Plan** a fixed physical design, monthly timetables, investment alternatives and an explicit zone goal. Preserve the previous edition.
+3. **Build** pooled placement searches, an index weighted toward the weakest zone, spend previews, daily replay, export and Atlas handoff.
+4. **Test** daylight, leap years, closed months, target search, restored assumptions, monthly versus daily results, keyboard operation, print and responsive layouts.
+5. **Review** costs, cap enforcement, missing observations, false precision, accessibility labels and the boundary around private drawings.
+6. **Document** the [methods and limitations](INTELLIGENCE.md), recorded results and reproducible case.
+7. **Ship** an offline HTML file, checked demonstration ZIP, local Atlas release and evidence snapshot. Account publication remains separate.
+8. **Automate** all model and browser tests on pushes and pull requests. Verify the annual entry in the manual Pages workflow.

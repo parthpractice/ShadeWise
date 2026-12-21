@@ -1,0 +1,10 @@
+SHADEWISE INTELLIGENCE
+An offline shade investment study
+
+1. Extract this folder. Open ShadeWise-Intelligence.html in a current desktop browser. No installation, key or account is needed for this example.
+2. Start with the synthetic Bengaluru school. Switch between Most hours and Shade equity. Select a month to compare the two layouts.
+3. Click Check every date for a second estimate. Each active month has equal weight. The 200 assumed days are spread over those months.
+4. Try the 25,000 annual extra person-hour target. Preview lowest cost. Inspect the layout, change the time and open Annual brief for printing.
+5. Use Plan settings for local prices, the calendar, attendance and growth. Save locally in Study library or download a study file.
+
+ShadeWise-Walkthrough.webm shows the working example. INTELLIGENCE.md explains the estimates. The simulation is for planning and requires on-site checks. Do not publish private study files.

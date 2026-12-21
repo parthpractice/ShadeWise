@@ -146,3 +146,7 @@ Combined the occupied half-hour grids for the 15th of each month. Compared fixed
 Built the annual dashboard, four ranking objectives, spending scenarios, target preview, calendar controls, equity bars, three CSV outputs and an annual print view. Added local study restoration and transfer into the existing editable 3D scene. An optional replay uses all dates in active months, including leap day when applicable. It leaves the search rankings unchanged. The 2026 school replay yielded about 25,465 hours for the annual design and 23,833 for the April layout over 200 assumed use days.
 
 The browser check caught a mismatch between the month buttons’ visible text and accessible names. The controls now expose the visible label and a more precise tooltip. Removed an unused type import flagged by TypeScript and ESLint. Added validation for calendars with too few days, malformed saved choices and cancellations. No dependencies changed.
+
+### Local handoff
+
+Completed the offline Intelligence entry, annual planning guide and demo recording. Generated the Atlas ZIP and verified a separate demonstration ZIP. The case, monthly results, selected budget and report are visible in a 79-second recorded walkthrough. Kept prior Impact browser entry points and existing site tools. The owner still needs to publish a reviewed public repository, verify account-specific requirements and submit before the confirmed deadline.

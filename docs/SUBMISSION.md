@@ -4,15 +4,15 @@ The entrant confirmed **23 December 2026** as the submission deadline. Verify th
 
 ## Paste-ready description
 
-ShadeWise Impact helps planners decide where a limited shade budget will benefit people most. An interactive Bengaluru school case compares canopy and tree placements using attendance, occupied hours, priorities and costs. Watch the shadows change, simulate 15 years of tree growth and see which zones gain or lose shade. Review five- and ten-year spending, test the effects of uncertain building heights, check a measured shadow and export a decision brief. The keyless planner works offline. The fictional school and illustrative prices can be replaced with a local study.
+ShadeWise Intelligence helps schools decide where trees and canopies can provide the most useful shade for a limited budget. A synthetic Bengaluru school case compares fixed layouts across twelve months, then checks the chosen plan against every calendar date. Planners can set a spending limit, find the lowest tested cost for a shade target and see how the least-served activity zone fares. Interactive shadows, tree growth, a transparent Shade Equity Index and a printable investment brief make the trade-offs visible. The planning workflow runs offline without an account or API key.
 
 ## Recommended opening demonstration
 
-1. Open **ShadeWise-Impact.html**. Ask where a school with ₹2 lakh should spend its budget. Identify the fictional school, the three groups and their different hours.
-2. Compare **Equal zones** and **People first**. The people-first option prioritises assembly. Point out both the improvement there and the loss at lunch. Explain that the total is slightly lower and costs more. Do not claim a universal winner.
-3. Use **Swipe** and **Play tree growth**. Show the 0-, 5- and 10-year results. Show installation and care separately.
-4. Open **Confidence**. Describe the ±20% height test and how to collect real measurements. Close with **Executive brief** and an export.
-5. Use the [case study guide](IMPACT.md) for limitations. Keep the keyless walkthrough recording available. A second demonstration can use the original Atlas editor. Show Google imagery only with verified provider access and local coverage.
+1. Open **ShadeWise-Intelligence.html**. Give the fictional Bengaluru school a ₹2 lakh installation budget. Show the April layout and the annual layout at the same cost.
+2. Select **Shade equity** and explain why a planner might accept a lower total to improve the least-served zone and the weakest month. Return to **Most hours**.
+3. Click **Check every date**. Report the modelled totals for 200 use days. Explain the gap between twelve samples and 365 daily calculations.
+4. Enter 25,000 in **Budget intelligence**, preview the lowest tested cost and inspect the placement map. Show the difference between ₹1,84,500 installation and ₹9,850 annual care.
+5. Open **Annual brief**. Keep the keyless recording ready and the [annual method](INTELLIGENCE.md) available for questions. The [study-day guide](IMPACT.md) covers the growth, field-check and comparison tools. Show Google imagery only with verified access and local coverage.
 
 ## Residential demonstration
 
@@ -36,7 +36,7 @@ Choose **Explore India in 3D**, then Qutb Minar and **Open site**. Inspect the p
 - [ ] Review the public contents for confidential information, private paths and unintended personal information.
 - [ ] Follow the [publishing instructions](../README.md). Verify that a signed-out visitor can open the repository, history, AGENTS.md, tests, README and evidence.
 - [ ] Verify the latest GitHub Actions run for the submitted commit. Copy the actual repository URL and the latest commit ID from GitHub.
-- [ ] Verify the Pages URL in a signed-out window at desktop and phone widths. If using the release route, attach the generated ShadeWise-Impact.html or the demonstration ZIP to a public GitHub Release or use the submission form's supported file upload. Check that a signed-out visitor can download it. A local path or a private workflow artifact is not a public URL.
+- [ ] Verify the Pages URL including the intelligence.html entry in a signed-out window at desktop and phone widths. If using the release route, attach the generated ShadeWise-Intelligence.html or the demonstration ZIP to a public GitHub Release or use the submission form's supported file upload. Check that a signed-out visitor can download it. A local path or a private workflow artifact is not a public URL.
 - [ ] Attach the evidence archive if the form allows files, or link to [the evidence log](EVIDENCE.md) in the public repository. Add verified publication details to the submission. Do not include credentials, private account screens or invented usage totals.
 - [ ] Paste the project name and description, fill in actual public URLs, declare Codex use truthfully and check the portal's remaining required fields. Submit before the cutoff and keep the receipt.
 

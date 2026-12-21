@@ -1,4 +1,4 @@
-# ShadeWise Impact · Product requirements
+# ShadeWise Intelligence · Product requirements
 
 A facilities manager or landscape planner needs to prioritise where a canopy or planting could improve a courtyard, school or civic space. The planner must be able to explain the trade-off to another stakeholder and keep a version of the assumptions behind the numbers.
 
@@ -31,3 +31,7 @@ A facilities manager or landscape planner needs to prioritise where a canopy or 
 ## People and investment decisions
 
 The [Impact workspace](IMPACT.md) helps a planner compare a capped capital budget with annual upkeep. It must keep weighted priority separate from physical exposure, show all zones including losses, exclude inaccessible ground, compare restricted asset types and retain editable assumptions. The fictional Bengaluru case must run offline with no uploaded data. The planner can export a layout, review estimates at ages 0–15, save multiple local studies, inspect sensitivity to uncertain heights, and enter field observations without supplying a photo or personal data. No model output qualifies as a thermal safety, procurement or field certification.
+
+## Annual planning requirements
+
+The same assets must remain fixed across the full annual comparison. Planners can exclude closed months, compare an annual strategy with the original study day, check all active dates, and see the difference between weighted priorities and unweighted hours. Show the cost of reaching a requested annual target or a clear shortfall. Separate capital, care and marginal spending. Give each eligible zone a voice and disclose the weakest zone, coverage target and missing samples. Carry the selected design to an editable site and a printable brief. Use local data and controls. The [annual guide](INTELLIGENCE.md) defines the assumptions and trade-offs.

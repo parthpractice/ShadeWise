@@ -1,4 +1,21 @@
-# ShadeWise Impact
+# ShadeWise Intelligence
+
+**How much shade can ₹2 lakh buy across a school year?** The offline planner evaluates fixed layouts using attendance, the path of the sun, installation costs and a Shade Equity Index. It shows what each choice means for the least-served activity zone.
+
+## Try the annual planner
+
+1. Open **release/ShadeWise-Intelligence.html** from the runnable release. No account or network is required for the synthetic Bengaluru example. For a source checkout, follow **Run from source** below. Use **/#intelligence** during development or **intelligence.html** on the hosted build.
+2. Switch between **Most hours**, **Shade equity**, **Weakest month** and **Priority hours**. Select a month and choose **Inspect map** to inspect the area, clock and proposed assets. **Check every date** replays both fixed layouts for the active calendar.
+3. Set a target of **25,000** extra person-hours in **Budget intelligence**. Preview the lowest tested spend, compare annual care, then open **Annual brief** to print the selected layout. The separate study-day workspace remains available in **Site comparison**.
+4. Change months, attendance, costs and growth in **Plan settings**. Use **Study library** to save locally or exchange a study file. Avoid sharing private plans.
+
+[Method, example results and recording instructions](docs/INTELLIGENCE.md) · [Checklist and paste-ready description](docs/SUBMISSION.md) · [Codex evidence](docs/EVIDENCE.md)
+
+![Annual alternatives and zone coverage for the illustrative school](docs/images/intelligence.png)
+
+The quick search estimates 25,477 additional person-hours over 200 use days at ₹1,99,000, compared with 23,733 for the April plan at the same price. Checking all 365 dates gives 25,465 and 23,833 respectively. These are modelled estimates for the synthetic case. A bounded search can miss better designs. The equity score describes zone coverage against a chosen goal and has no independent demographic or safety validation.
+
+## Impact study-day workspace
 
 **Where should a school spend ₹2 lakh on shade?** Compare options using attendance, time of day and maintenance costs. A plan that improves morning assembly can leave the lunch courtyard with less shade.
 
@@ -117,7 +134,7 @@ On macOS or Linux use `npm` and `npx` without `.cmd`, and `export PLAYWRIGHT_BRO
 | `npm run format`                      | Apply Prettier to code and documentation                                                                              |
 | `npm run check`                       | Check formatting, lint with zero warnings allowed, run strict TypeScript, unit tests and build                        |
 | `npm test`                            | Run pure model, project and geographic tests                                                                          |
-| `npm run build`                       | Create dist, both standalone HTML files and release/ShadeWise-Atlas-Pro.zip                                           |
+| `npm run build`                       | Create dist, all three standalone HTML files and release/ShadeWise-Atlas-Pro.zip                                      |
 | `npm run test:residential`            | Live neighbourhood checks on four Indian districts and a typed search, including a phone-sized viewport.              |
 | `npm run test:landmarks`              | Test four live Indian 3D landmark studies, shadows, height controls and project downloads in the standalone release.  |
 | `npm run test:india`                  | Opt-in, low-volume live checks on three public Indian locations using the built HTML. Requires Chromium and internet. |
@@ -129,6 +146,8 @@ On macOS or Linux use `npm` and `npx` without `.cmd`, and `export PLAYWRIGHT_BRO
 The offline file intentionally bundles the photo, city catalogue, Three.js and fonts. Expect a larger build than a network-only web viewer. Use the standalone HTML when opening from disk. Serve dist over HTTP or HTTPS.
 
 ## Model and architecture
+
+- [Annual strategy](src/Annual.tsx) presents a [fixed-layout search, equity calculation and spending curve](src/model/annual.ts). The [daily cross-check](src/model/calendar.ts) replays each active date with independently rebuilt daylight masks. Tests cover the [calculation](tests/annual.test.ts) and [end-to-end interactions](tests/annual.spec.ts).
 
 - [Impact scoring](src/model/impact.ts) uses zone-specific masks, weighted deficits and an installation budget. [Growth inputs](src/model/impactConfig.ts), [financial projections](src/model/finance.ts) and [field checks](src/model/field.ts) are separate from the UI. The Impact library uses IndexedDB on this device. Study files can contain coordinates, private geometry and any local photos. Field observations are in memory only and can be exported separately. No user geometry is uploaded by Impact.
 
@@ -146,6 +165,8 @@ The offline file intentionally bundles the photo, city catalogue, Three.js and f
 Limits include 64 objects per plan, eight zones, site width 16–300 m, depth 12–300 m, design object heights 0.5–250 m, mapped height overrides 1–900 m above ground and above the building base, dates in 2000–2099 and offsets −12 to +14 in quarter hours. Very small features and low solar angles are less reliable. No surveying, heat prediction, weather, terrain, atmospheric refraction or leaf-transmission analysis is provided. Verify heights, dimensions and field conditions before committing funds.
 
 ## Security and privacy
+
+Annual analysis runs locally. No new runtime dependencies or network services are required. The three annual CSV files use dates, numbers and fixed headings. The JSON study may contain private geometry, place names and photos. Keep it on a trusted device. No remote service receives the study through annual analysis. The separately opted-in Atlas address and map services have their own data flows.
 
 The [local Google gateway](scripts/atlas-server.mjs) is optional. It accepts only local requests for the current tileset, never exposes the service key to the viewer and does not persist Google's imagery. Use it only on a trusted machine. Starting a Google session shares requests with Google and may cost money. Do not publish or forward the gateway. The [security and deployment guide](docs/GOOGLE-3D.md) describes the limits.
 
@@ -166,8 +187,8 @@ Publishing exposes all tracked files and history, including source, tests, publi
    ```
 
 3. Set **Settings → Pages → Source** to **GitHub Actions**.
-4. Open **Actions → Check and publish ShadeWise → Run workflow** on main. Pushes and pull requests check the build. A manual main run publishes after checks. The deployment job checks the public page title. Download **ShadeWise-offline** from a successful main run for the portable build.
-5. Verify the public repository and deployment in a signed-out browser. Test the initial photo, map load, placement and reporting. Copy the actual public URLs into the submission. For a publicly downloadable offline release, attach ShadeWise-Impact.html and the reviewed demo ZIP to a GitHub Release. Never upload credentials. GitHub Pages can host the keyless planning workspace only.
+4. Open **Actions → Check and publish ShadeWise → Run workflow** on main. Pushes and pull requests check the build. A manual main run publishes after checks. The deployment job checks the public page title and the annual planner entry. Download **ShadeWise-offline** from a successful main run for the portable build.
+5. Verify the public repository and deployment in a signed-out browser. Open **intelligence.html** under the published project URL and test the annual case, map, budget and report. Copy the actual public URLs into the submission. For a publicly downloadable offline release, attach ShadeWise-Intelligence.html and ShadeWise-Intelligence-Demo.zip to a GitHub Release. Never upload credentials. GitHub Pages can host the keyless planning workspace only.
 
 ## Challenge evidence
 
