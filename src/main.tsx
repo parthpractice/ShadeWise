@@ -2,6 +2,8 @@ import { useState, useMemo, useRef, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   ArrowRight,
+  Globe2,
+  ChartNoAxesCombined,
   Check,
   ChevronDown,
   CircleHelp,
@@ -30,9 +32,14 @@ import { Files } from './Files.tsx'
 import { Timeline } from './Timeline.tsx'
 import { Analysis, Report } from './Analysis.tsx'
 import '@fontsource-variable/dm-sans'
+import { PhotoView } from './PhotoView.tsx'
+import { DecisionBrief } from './DecisionBrief.tsx'
 import './style.css'
+import './pro.css'
 
 const titles = {
+  photo: 'Google 3D viewer',
+  brief: 'Decision brief',
   settings: 'Site settings',
   help: 'How it works',
   location: 'Find an address',
@@ -51,7 +58,9 @@ function App() {
   const [p, set] = useState<Project>(plaza)
   const [past, back] = useState<Project[]>([]),
     [future, ahead] = useState<Project[]>([])
-  const [panel, open] = useState<Panel | null>(null)
+  const [panel, open] = useState<Panel | null>(() =>
+    window.location.hash === '#google' ? 'photo' : null,
+  )
   const [editable, view] = useState(true),
     [playing, play] = useState(false)
   const [draft, draftItem] = useState<Item>()
@@ -196,7 +205,12 @@ function App() {
           </svg>
           ShadeWise
         </div>
-        <button className="projectName" onClick={() => show('menu')}>
+        <button
+          title="Workspace"
+          aria-label={'Workspace · ' + p.title}
+          className="projectName"
+          onClick={() => show('menu')}
+        >
           <FolderOpen />
           <span>{p.title}</span>
           <ChevronDown />
@@ -210,6 +224,24 @@ function App() {
           >
             <Search />
             <span>Search address</span>
+          </button>
+          <button
+            className="proAction"
+            aria-label="Google 3D"
+            title="Google 3D"
+            onClick={() => show('photo')}
+          >
+            <Globe2 />
+            <span>Google 3D</span>
+          </button>
+          <button
+            className="proAction briefAction"
+            aria-label="Decision brief"
+            title="Decision brief"
+            onClick={() => show('brief')}
+          >
+            <ChartNoAxesCombined />
+            <span>Decision brief</span>
           </button>
           <button
             className="undo"
@@ -253,7 +285,7 @@ function App() {
         </div>
       </header>
       <main>
-        <h1 className="sr">ShadeWise Atlas World solar planning studio</h1>
+        <h1 className="sr">ShadeWise Atlas Pro solar planning studio</h1>
         <div className="workspace">
           <section className="viewArea" aria-label="Three-dimensional site model">
             <SiteMap
@@ -388,7 +420,16 @@ function App() {
       </main>
       {panel && (
         <Modal title={title} key={panel} close={() => open(null)}>
-          {panel === 'menu' ? (
+          {panel === 'photo' ? (
+            <PhotoView project={p} />
+          ) : panel === 'brief' ? (
+            <DecisionBrief
+              project={model}
+              jump={(date, minute, offset) => {
+                commit({ ...p, site: { ...p.site, date, minute, offset } })
+              }}
+            />
+          ) : panel === 'menu' ? (
             <div className="list">
               <button onClick={() => show('files')}>
                 <FolderOpen />

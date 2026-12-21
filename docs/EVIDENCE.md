@@ -1,6 +1,6 @@
 # Codex evidence log
 
-This independent edition is **ShadeWise Atlas 3D**. The preceding Atlas edition is archived separately. The earlier ShadeWise 2 release is preserved. The first entries describe the earlier illustrated planner. The geographic revision and its validation follow the original lifecycle record. Older screenshots and instructions remain available in the earlier commits.
+This independent edition is **ShadeWise Atlas Pro**. The preceding Atlas World, Atlas 3D and Atlas editions have separate histories. The earlier ShadeWise 2 release is preserved. The first entries describe the earlier illustrated planner. The geographic revision and its validation follow the original lifecycle record. Older screenshots and instructions remain available in the earlier commits.
 
 ## 19 December 2026
 
@@ -193,3 +193,12 @@ Percentages refer to the whole modelled study area including building footprints
 ## 21 December 2026 · Atlas Pro
 
 Inspected Git history, tooling, project instructions and published Map Tiles guidance. Used Git and PowerShell to back up and clone Atlas World. The first automatic approval review timed out. The scoped backup retry succeeded. No project credential was present. Model identifier, speed, reasoning level, time spent, tokens and cost are not available.
+
+### Build, test and review methods
+
+- Tools used included Codex editing, Git, PowerShell, official developer documentation, npm, Node.js, TypeScript, Vite and Playwright Chromium. The environment identified Codex based on GPT-6. A selectable model ID, reasoning level, speed setting, token total, elapsed effort and cost are not available. No extra agents were used.
+- Reviewed the [Google renderer and usage documentation](GOOGLE-3D.md). Added NASA AMMOS 3D Tiles Renderer from the official npm registry and pinned the previously transitive fflate dependency for packaging. Reused Three.js and its Draco distribution. Chose a separate loopback service to keep the key out of browser code. Reviewed the published attribution assets. Shipping a public multi-user proxy is outside this edition.
+- Checked the official interactive coverage map with browser automation. A first Hyderabad lookup did not resolve. A repeat search for Kukatpally succeeded. Hardware rendering showed blue surface coverage at the San Francisco comparison site. None was visible around the four India areas inspected. See [districts and method](GOOGLE-3D.md). A coverage map is indicative. A restricted billing-enabled key was unavailable, so no actual Google tile stream, billable root request or real photogrammetric shadow was tested.
+- Ran `node scripts/check-viewer-india.mjs`. Live Photon responses matched Koramangala, Kailash Colony, Kukatpally and Lokhandwala within the test radius. The viewer displayed its warning for each and contacted no other external host. This checks neighbourhood selection, not rooftop precision.
+- Tested the actual 3D renderer and gateway offline using an artificial GLB and a generated test credential. Exercised loading, credit display, time playback, orbit and recenter. Tested same-origin restrictions, opaque child paths, key isolation, error sanitisation, session propagation, oversize responses and cooldown. Added mobile search, input validation, offline startup, CSV and PDF-generation checks.
+- Fixed initial typing and selector issues, improved dark-view control contrast and restored the workspace shortcut at small widths. A combined Windows write exceeded command length. Splitting it into project-local edits succeeded.

@@ -1,5 +1,5 @@
 // Produce both a hosted static bundle and a single offline HTML file from one build.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { basename } from 'node:path'
 const read = (p) => readFileSync(p, 'utf8')
@@ -26,6 +26,7 @@ const packages = [
   'lucide-react',
   '@fontsource-variable/dm-sans',
   'three',
+  '3d-tiles-renderer',
   '@mapbox/point-geometry',
   'pbf',
   'fflate',
@@ -42,10 +43,16 @@ const notices =
     )
     .join('\n\n') +
   '\n\npmtiles\n' +
-  read('docs/PMTiles-LICENSE.txt')
+  read('docs/PMTiles-LICENSE.txt') +
+  '\n\nDraco decoder. Copyright The Draco Authors. Apache License 2.0 as reproduced above for 3d-tiles-renderer. https://github.com/google/draco\nGoogle Maps logo © Google. Used for attribution only.\n'
+mkdirSync('dist/draco', { recursive: true })
+for (const file of ['draco_wasm_wrapper.js', 'draco_decoder.wasm'])
+  copyFileSync('node_modules/three/examples/jsm/libs/draco/gltf/' + file, 'dist/draco/' + file)
 const restriction =
   "default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src https://storage.googleapis.com/storage/v1/b/open-buildings-temporal-data/o/ https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com https://tiles.openfreemap.org https://photon.komoot.io https://server.arcgisonline.com https://static.arcgis.com; img-src data: blob:; font-src 'self' data:; "
-const hosted = restriction + "script-src 'self'; style-src 'self'"
+const hosted =
+  restriction.replace('connect-src ', "connect-src 'self' blob: data: ") +
+  "script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'"
 function withPolicy(source, policy) {
   return source.replace(
     '<meta charset="UTF-8" />',

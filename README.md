@@ -1,6 +1,20 @@
-# ShadeWise Atlas World
+# ShadeWise Atlas Pro
 
 **How much more of a public space will be shaded when people actually use it?** Compare design alternatives on a map, measure a priority area and take the results into a planning meeting.
+
+## Make a decision with Atlas Pro
+
+1. Build the source below or extract **release/ShadeWise-Atlas-Pro.zip**. With Node.js 24 installed, double-click **Start Atlas Pro.cmd** in the extracted folder. Press Enter to skip the optional Google key. The ZIP needs no npm installation. For the simplest offline start, open **release/ShadeWise.html**.
+2. Choose an activity zone and try an alternative shade structure. Open **Decision brief**. Choose the hours people use the site, your shade target and whether to exclude building footprints. Compare the selected day and four seasonal dates, skipping duplicates. Inspect the weakest period directly on the plan.
+3. Use **Review CSV** for the half-hour evidence or **Print brief / PDF** for a client meeting. Include the source and height assumptions. Ten extra square metres of shade sustained for two hours adds 20 square metre-hours.
+
+![Decision brief comparing seasonal shade and activity zones](docs/images/brief.png)
+
+## View actual Google 3D imagery where available
+
+The optional **Google 3D** workspace streams Google Maps Photorealistic 3D Tiles through a local Node service. Search by address, enter coordinates, or choose the active site. Start a session explicitly to orbit the scene and preview changing sunlight. Captured shadows remain in the imagery. The separate planning model provides all measurements and exports.
+
+**Check coverage before enabling billing.** The public coverage map showed no blue surface coverage in the Bengaluru, Delhi, Hyderabad and Mumbai residential districts inspected on 21 December 2026. The viewer may show only terrain there. A Google key cannot add missing coverage. A live Google stream has not been verified in this release. Read the [local setup, billing, privacy and India checks](docs/GOOGLE-3D.md) before using the viewer. The public static site and standalone HTML host the keyless planner only.
 
 ## Explore a residential area
 
@@ -83,23 +97,27 @@ npm.cmd run test:browser
 
 On macOS or Linux use `npm` and `npx` without `.cmd`, and `export PLAYWRIGHT_BROWSERS_PATH="$PWD/.local/browsers"`. The Linux browser dependencies are listed in the [workflow](.github/workflows/checks.yml). Browser tests require port 4173 and WebGL 2. A software browser renderer is sufficient. If hardware acceleration is unavailable the app provides a simplified overhead fallback without orbit or the heatmap.
 
-| Command                            | Result                                                                                                                |
-| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `npm run format`                   | Apply Prettier to code and documentation                                                                              |
-| `npm run check`                    | Check formatting, lint with zero warnings allowed, run strict TypeScript, unit tests and build                        |
-| `npm test`                         | Run pure model, project and geographic tests                                                                          |
-| `npm run build`                    | Create a hosted build in dist and a standalone release/ShadeWise.html                                                 |
-| `npm run test:residential`         | Live neighbourhood checks on four Indian districts and a typed search, including a phone-sized viewport.              |
-| `npm run test:landmarks`           | Test four live Indian 3D landmark studies, shadows, height controls and project downloads in the standalone release.  |
-| `npm run test:india`               | Opt-in, low-volume live checks on three public Indian locations using the built HTML. Requires Chromium and internet. |
-| `npm run test:browser`             | Exercise the production planner, offline file, data exchange, print view, assistive rules and responsive sizes        |
-| `npm run preview`                  | Serve dist locally on loopback                                                                                        |
-| `node scripts/screenshots.mjs`     | Reproduce the bundled demo screenshots after building                                                                 |
-| `npm audit --audit-level=moderate` | Query known npm advisories                                                                                            |
+| Command                               | Result                                                                                                                |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `npm run pro`                         | Start the local edition after building. Press Enter at the hidden prompt to use the keyless planner.                  |
+| `node scripts/check-viewer-india.mjs` | Manually check live residential search and viewer warnings in India. No Google tile requests.                         |
+| `npm run format`                      | Apply Prettier to code and documentation                                                                              |
+| `npm run check`                       | Check formatting, lint with zero warnings allowed, run strict TypeScript, unit tests and build                        |
+| `npm test`                            | Run pure model, project and geographic tests                                                                          |
+| `npm run build`                       | Create dist, release/ShadeWise.html and release/ShadeWise-Atlas-Pro.zip                                               |
+| `npm run test:residential`            | Live neighbourhood checks on four Indian districts and a typed search, including a phone-sized viewport.              |
+| `npm run test:landmarks`              | Test four live Indian 3D landmark studies, shadows, height controls and project downloads in the standalone release.  |
+| `npm run test:india`                  | Opt-in, low-volume live checks on three public Indian locations using the built HTML. Requires Chromium and internet. |
+| `npm run test:browser`                | Exercise the production planner, offline file, data exchange, print view, assistive rules and responsive sizes        |
+| `npm run preview`                     | Serve dist locally on loopback                                                                                        |
+| `node scripts/screenshots.mjs`        | Reproduce the bundled demo screenshots after building                                                                 |
+| `npm audit --audit-level=moderate`    | Query known npm advisories                                                                                            |
 
 The offline file intentionally bundles the photo, city catalogue, Three.js and fonts. Expect a larger build than a network-only web viewer. Use the standalone HTML when opening from disk. Serve dist over HTTP or HTTPS.
 
 ## Model and architecture
+
+- The [Google viewer](src/PhotoView.tsx) and [renderer](src/googleScene.ts) use a local east/up/south frame, 3D Tiles, Three.js, a local Draco decoder and a visual sun-direction simulation. The [decision brief](src/model/brief.ts) separately samples planning shade at half-hour intervals. Outdoor mode excludes the combined ground-level building footprints from both plans so the area being compared stays fixed.
 
 - [Atlas services](src/atlas.ts) and [map calculations](src/model/atlas.ts) validate geocoding responses, wrap tile columns at the date line and crop a map window in Web Mercator. A fixed list of providers is used. The imagery layer can be toggled without a network request.
 
@@ -113,6 +131,8 @@ The offline file intentionally bundles the photo, city catalogue, Three.js and f
 Limits include 64 objects per plan, eight zones, site width 16–300 m, depth 12–300 m, design object heights 0.5–250 m, mapped height overrides 1–900 m above ground and above the building base, dates in 2000–2099 and offsets −12 to +14 in quarter hours. Very small features and low solar angles are less reliable. No surveying, heat prediction, weather, terrain, atmospheric refraction or leaf-transmission analysis is provided. Verify heights, dimensions and field conditions before committing funds.
 
 ## Security and privacy
+
+The [local Google gateway](scripts/atlas-server.mjs) is optional. It accepts only local requests for the current tileset, never exposes the service key to the viewer and does not persist Google's imagery. Use it only on a trusted machine. Starting a Google session shares requests with Google and may cost money. Do not publish or forward the gateway. The [security and deployment guide](docs/GOOGLE-3D.md) describes the limits.
 
 Startup is local. No automatic geolocation, analytics, cookies, paid APIs, secrets or project upload are required. Static hosting still receives ordinary page and asset requests. The production connection policy allows the Google Research Open Buildings Temporal bucket for regional estimates, the Overture Maps public buildings archive on AWS for nearby height data, Photon for submitted search text, OpenFreeMap for nearby vector tiles, and Esri for imagery tiles and credit metadata. The providers receive your network address. No search is sent while typing. Avoid sensitive addresses. Coordinates, site photos, saved designs and downloads may be sensitive. Keep them off public repositories. Users can delete saved revisions. A shared browser profile provides no account isolation.
 
@@ -132,7 +152,7 @@ Publishing exposes all tracked files and history, including source, tests, publi
 
 3. Set **Settings → Pages → Source** to **GitHub Actions**.
 4. Open **Actions → Check and publish ShadeWise → Run workflow** on main. Pushes and pull requests check the build. A manual main run publishes after checks. The deployment job checks the public page title. Download **ShadeWise-offline** from a successful main run for the portable build.
-5. Verify the public repository and deployment in a signed-out browser. Test the initial photo, map load, placement and reporting. Copy the actual public URLs into the submission. For a publicly downloadable offline release, attach ShadeWise.html to a GitHub Release.
+5. Verify the public repository and deployment in a signed-out browser. Test the initial photo, map load, placement and reporting. Copy the actual public URLs into the submission. For a publicly downloadable offline release, attach ShadeWise.html and ShadeWise-Atlas-Pro.zip to a GitHub Release. Never upload credentials. GitHub Pages can host the keyless planning workspace only.
 
 ## Challenge evidence
 

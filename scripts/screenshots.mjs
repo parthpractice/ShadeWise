@@ -6,6 +6,7 @@ try {
   const browser = await chromium.launch({ headless: true })
   try {
     for (const [name, width, height] of [
+      ['brief', 1440, 1180],
       ['tower', 1440, 900],
       ['planner', 1440, 900],
       ['mobile', 390, 844],
@@ -15,6 +16,20 @@ try {
       const page = await browser.newPage({ viewport: { width, height } })
       await page.goto('http://127.0.0.1:4179/', { waitUntil: 'networkidle' })
       await page.getByTestId('coverage').waitFor()
+      if (name === 'brief') {
+        await page.getByRole('button', { name: 'Decision brief' }).click()
+        await page.getByRole('button', { name: 'Review CSV' }).waitFor()
+        await page.getByRole('button', { name: 'Review CSV' }).evaluate(
+          (el) =>
+            new Promise((resolve) => {
+              const ready = () => {
+                if (!el.hasAttribute('disabled')) resolve(true)
+                else globalThis.requestAnimationFrame(ready)
+              }
+              ready()
+            }),
+        )
+      }
       if (name === 'tower') {
         const button = (label) => page.getByRole('button', { name: label, exact: true })
         await button('Explore India in 3D').click()

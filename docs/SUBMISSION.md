@@ -4,7 +4,14 @@ The entrant supplied **22 December 2026** as the deadline. Confirm the official 
 
 ## Paste-ready description
 
-ShadeWise Atlas World helps planners compare shade in neighbourhoods, campuses and public spaces. Search an address, view available satellite imagery and see how reconstructed buildings cast shadows through the day. Inspect a roof to distinguish recorded heights from satellite and map estimates. Where data are available, the planner combines local footprints with regional 2023 building-height predictions. Alternatively, search the offline catalogue of 34,298 places or enter exact coordinates. Model trees, canopies and buildings, compare shade across activity zones and map accumulated hours of shade. Evaluate canopy placements for a single time or across the working day. Save local revisions and share a report, CSV or GeoJSON. Core analysis works offline without an account.
+ShadeWise Atlas Pro helps schools and communities decide where shade will matter most. Search for a site, compare tree, canopy and building plans, and test shade targets during occupied hours. A decision brief compares up to five dates, highlights weak periods and exports a printable summary and half-hour CSV. Every building height carries a source or estimate. The keyless planner runs offline with local examples. An optional Google Maps Photorealistic 3D Tiles viewer supports visual review in covered areas. Measurements come from the independent planning model.
+
+## Recommended opening demonstration
+
+1. Open the offline Boston study, select a busy activity zone and try a suggested canopy.
+2. Open **Decision brief**. Set the hours and target. Compare the change across dates. Show the outdoor-only option and jump to the weakest sample.
+3. Export the brief. For an India example, explain the available source and confidence as you inspect a neighbourhood.
+4. Only demonstrate the live Google viewer if you have verified coverage and billing access. Do not claim Google building coverage at the four residential sites. The [viewer guide](GOOGLE-3D.md) records the exact scope of testing.
 
 ## Residential demonstration
 
@@ -40,4 +47,4 @@ From the project root after building and committing, create an archive from trac
 git archive --format=zip --output=release/ShadeWise-evidence.zip HEAD
 ```
 
-The archive contains a source snapshot, documentation, screenshots, tests and the workflow. Use the public Git repository to inspect commit history. The runnable offline HTML is a separate file.
+The archive contains a source snapshot, documentation, screenshots, tests and the workflow. Use the public Git repository to inspect commit history. The runnable offline HTML and local Atlas Pro ZIP are separate files. Keep all credentials out of public materials.

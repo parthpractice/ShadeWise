@@ -29,7 +29,9 @@ jobs:
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           name: ShadeWise-offline
-          path: release/ShadeWise.html
+          path: |
+            release/ShadeWise.html
+            release/ShadeWise-Atlas-Pro.zip
           if-no-files-found: error
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'

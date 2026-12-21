@@ -31,3 +31,14 @@ Retain the earlier version. Match height records with independent geometry check
 6. **Document** regional coverage, survey limitations and reproducible tests.
 7. **Ship** the portable file and evidence archive while preserving the prior history.
 8. **Automate** offline fixtures on pushes and pull requests. Keep provider checks opt-in.
+
+## Atlas Pro · 21 December
+
+1. **Understand** the difference between a textured Google scene, an inferred planning model and surveyed heights. Check public coverage for residential areas.
+2. **Plan** separate visual and numerical workspaces. Keep the keyless study available in every release.
+3. **Build** the local tile gateway and viewer, direct address search, coverage warnings, seasonal decision brief, outdoor comparison and packaged launcher.
+4. **Test** gateway boundaries, attribution, a local GLB fixture, mobile search, ZIP startup, seasonal calculations, PDF generation and CSV. Exercise live public district searches separately.
+5. **Review** location disclosures, attribution, session costs, credentials, data rights, and the lack of live Google validation.
+6. **Document** setup, coverage observations, test scope, limitations and submission instructions.
+7. **Ship** a local ZIP, standalone keyless HTML and source evidence archive. Keep the original Atlas World release and history.
+8. **Automate** the keyless suite and ZIP build in the existing push and pull request workflow. Keep live paid sessions manual.

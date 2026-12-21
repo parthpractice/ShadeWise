@@ -100,3 +100,9 @@ Reviewed the final browser results and evidence. All 50 unit tests, 26 browser t
 ## 21 December 2026 · Atlas Pro
 
 Verified the clean Atlas World release at 2d4a1d0 and backed up both files and the full history. Created a separate working repository. Plan to add an optional Google Photorealistic 3D Tiles viewer with safe provider boundaries, Indian coverage checks, and a decision brief for planning teams.
+
+### Viewer and planning workflow
+
+- Added the optional Google Maps Photorealistic 3D Tiles viewer with a one-user local gateway, credential prompt, mobile search, coordinate entry and explicit session start. Added orbit, recenter, zoom, overhead, tilt, date and local time controls. Sunlight is a visual effect and never feeds measurements. Preserved the separate keyless planning experience.
+- Added a decision brief for occupied hours, seasonal comparisons, half-hour target checks, net shaded square metre-hours, weak periods by activity zone, outdoor-only comparisons, CSV and print. Adapted the mobile header and retained an accessible workspace shortcut.
+- Prepared a portable Node-based ZIP with a Windows launcher. Added the archive to the CI artifact and documented the service boundary. The keyless single-file release remains available. No hosted credential or live deployment was created.

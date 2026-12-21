@@ -2,7 +2,7 @@
 
 ## Scope
 
-ShadeWise 2 supports a local, single-planner workflow. A facilities team can pass around saved files and reports. It has no shared accounts, sign-in, access controls, simultaneous editing, tenant isolation, managed backup or organisation-wide audit trail. Use an approved device and authorised storage for any private project.
+ShadeWise Atlas Pro supports a local, single-planner workflow. A facilities team can pass around saved files and reports. It has no shared accounts, sign-in, access controls, simultaneous editing, tenant isolation, managed backup or organisation-wide audit trail. Use an approved device and authorised storage for any private project.
 
 ## Preparing a defensible study
 
@@ -22,3 +22,10 @@ ShadeWise 2 supports a local, single-planner workflow. A facilities team can pas
 ## Recovery
 
 A missing network layer does not prevent opening a saved project or using a local image. If browser storage is unavailable or cleared, open a previously downloaded JSON in Project library. Undo can recover recent changes only while the same page remains loaded. Keep separately versioned backups. Never send potentially sensitive study files to a public issue tracker.
+
+## Review meeting and commercial readiness
+
+1. Set the period visitors actually use the site. Compare the same outdoor area under both plans. Use the seasonal table to spot weeks where a single-date plan may fail. Samples are estimates at half-hour intervals, not a full annual calculation.
+2. Check the weakest zone in person. Record local building dimensions, time zone, season, weather and actual shade observations. Attach the project file, exported CSV and printed brief to the review. Keep sensitive files in approved storage.
+3. If Google 3D is appropriate, review [licensing, costs, coverage and local operation](GOOGLE-3D.md) first. The loopback gateway is for one trusted local user only. Do not expose it on a network.
+4. Before selling a hosted service, prioritise a licensed survey or city model with verified vertical accuracy, independently measured prediction errors at representative sites, and an authenticated team workspace with project permissions, deletion controls, backups and a cost ceiling. The current release does not provide those services.

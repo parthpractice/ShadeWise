@@ -1,4 +1,4 @@
-# ShadeWise Atlas 3D · Product requirements
+# ShadeWise Atlas Pro · Product requirements
 
 A facilities manager or landscape planner needs to prioritise where a canopy or planting could improve a courtyard, school or civic space. The planner must be able to explain the trade-off to another stakeholder and keep a version of the assumptions behind the numbers.
 
@@ -20,3 +20,10 @@ A facilities manager or landscape planner needs to prioritise where a canopy or 
 - One local planner at a time. The workspace has no identity service, shared database, organisational roles or background synchronization. A saved revision is a convenience on the same browser and origin.
 - Meshes and map heights are planning estimates. The study assumes horizontal ground. It does not model heat stress, safety, structural load, utility locations, moving shadows in photographic pixels or regulatory compliance.
 - Do not approve construction from this output alone. Check the [data sources](DATA.md), obtain surveyed dimensions and compare against real field observations. The commercial pilot checklist is in [OPERATIONS.md](OPERATIONS.md).
+
+## Atlas Pro acceptance criteria
+
+- Search by address or coordinates without loading satellite imagery or planning buildings. Require a separate explicit action before the first potentially billable Google request. Show coverage guidance, provider attribution, the selected point and estimated time zone. Show an error on failure and keep the planning project intact.
+- Provide an independent decision brief. Compare the study date and four seasonal reference dates, skipping duplicates. Use half-hour daylight samples in selected occupied hours. Report the gain or loss in shaded square metre-hours, coverage against a chosen target and weak periods for activity zones.
+- Outdoor mode removes the union of both plans' ground-level building bases from each sampled area. This prevents a proposed building floor from being credited as a shaded playground. Document the sampling limits and preserve height sources. Let teams inspect the weakest period and export the evidence to CSV or print.
+- The [Google viewer](GOOGLE-3D.md) requires licensed service access, internet, hardware support and regional coverage. It adds no verified height or compliance guarantee.
