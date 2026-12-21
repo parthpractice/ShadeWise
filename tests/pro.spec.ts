@@ -123,7 +123,7 @@ test('no credentials or Google request on a static release, all four India areas
   })
   await page.goto('/')
   await page.getByRole('button', { name: /^Workspace/ }).click()
-  await expect(page.getByRole('button', { name: 'Guided study' })).toBeVisible()
+  await expect(page.getByRole('dialog').getByRole('button', { name: 'Guided study' })).toBeVisible()
   await page.keyboard.press('Escape')
   await page.getByRole('button', { name: 'Google 3D', exact: true }).click()
   await expect(page.getByText('Local setup required')).toBeVisible()

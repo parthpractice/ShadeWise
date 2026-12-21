@@ -199,7 +199,7 @@ test('guided review and resettable study', async ({ page }) => {
   await expect(page.getByText('Canopy preview')).toBeVisible()
   await button(page, 'Finish').click()
   await button(page, 'Cancel').click()
-  await button(page, 'City Hall Plaza').click()
+  await button(page, 'Workspace · City Hall Plaza').click()
   await button(page, 'Restore Boston study').click()
   await button(page, 'Restore study').click()
   await expect(coverage(page)).toHaveText('28.4%')
