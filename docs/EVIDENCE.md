@@ -255,3 +255,21 @@ Codex used TypeScript, React, Playwright, automated axe checks, Chromium print e
 - npm.cmd run test:browser -- --timeout=120000 passed all 42 Chromium tests. This included six new annual cases, the prior school and Atlas flows, and a launch of the extracted Atlas ZIP with the new annual entry. Simulated provider responses and artificial 3D assets are used for automated checks. No paid Google session was started.
 - npm.cmd audit --audit-level=moderate reported zero known vulnerabilities. Pattern checks covered 122 tracked files, Git history, distribution HTML and 112 local Markdown links. No flagged credentials, private paths or broken local references were found. These checks are limited in scope and cannot guarantee security.
 - node scripts/record-intelligence.mjs recorded the real local UI with no external requests or page errors. node scripts/package-intelligence.mjs verified all five demonstration ZIP entries. A separate offline Chromium launch opened the extracted app and sampled playback of the 79.36-second, 1440 × 1050 WebM. A desktop screenshot is in [the README](../README.md). No private study or provider imagery was used in this recording.
+
+### Geographic checks · 21 December 2026
+
+The repeatable offline command `node scripts/check-annual.mjs` checked transfer from the Atlas sample and replayed the twelve monthly gains independently at each coordinate pair. All 60 comparisons passed with an absolute tolerance of 0.0000001 person-hours. For the same synthetic school, installation budget and 200 assumed days, the annual search produced these estimates.
+
+| Solar coordinates | Layouts tested | Annual additional person-hours | Shade Equity Index |
+| ----------------- | -------------: | -----------------------------: | -----------------: |
+| Bengaluru         |            240 |                       25,477.0 |               66.5 |
+| Mumbai            |            217 |                       26,194.1 |               72.5 |
+| Delhi             |            229 |                       24,857.5 |               73.5 |
+| Chennai           |            222 |                       24,836.3 |               64.9 |
+| Hyderabad         |            232 |                       25,295.9 |               66.9 |
+
+These are sensitivity checks. They say nothing about real school performance or citywide coverage. Separately, `npm.cmd run test:india` passed live public-place searches, map imagery, footprints, morning and afternoon shade, IST and playback checks for Bengaluru, Mumbai and Delhi.
+
+The live `npm.cmd run test:residential` checks passed in Koramangala, Kailash Colony, KPHB Colony, Lokhandwala and HSR Layout. They exercised the residential height sources, user-entered changes, camera focus and restore flow. The test used inferred building heights where authoritative measurements were unavailable. No Google Photorealistic 3D Tiles session, personal addresses, uploaded drawings or private credentials were used.
+
+The live `npm.cmd run test:landmarks` checks passed for Gateway of India, India Gate, Qutb Minar and Charminar. They exercised the selected landmark heights, map context, shadow changes, restoration and saved results. The three opt-in geography commands together passed 12 scenarios. Public provider availability and data can change. The final local review covered 123 tracked files and 113 local Markdown references. GitHub publication, CI on the remote, public hosting and the contest submission remain unverified.

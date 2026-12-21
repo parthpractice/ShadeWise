@@ -150,3 +150,9 @@ The browser check caught a mismatch between the month buttons’ visible text an
 ### Local handoff
 
 Completed the offline Intelligence entry, annual planning guide and demo recording. Generated the Atlas ZIP and verified a separate demonstration ZIP. The case, monthly results, selected budget and report are visible in a 79-second recorded walkthrough. Kept prior Impact browser entry points and existing site tools. The owner still needs to publish a reviewed public repository, verify account-specific requirements and submit before the confirmed deadline.
+
+### Geographic regression checks · 21 December 2026
+
+The annual planner accepted the existing Atlas City Hall Plaza study. Repeated the school experiment with five coordinate pairs. These runs deliberately hold the school geometry and schedule fixed to isolate solar differences. Saved the offline check as scripts/check-annual.mjs.
+
+All 12 live geography scenarios passed across named public places, residential districts and landmarks. The checks used the public data paths of the existing Atlas edition. They did not verify Google Photorealistic 3D Tiles coverage or surveyed heights. Rebuilt the tracked-source evidence archive after adding the repeatable annual coordinate check.

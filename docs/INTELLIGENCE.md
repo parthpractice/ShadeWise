@@ -56,6 +56,8 @@ The target finder checks every tested layout, including costs between the visibl
 
 See [model tests](../tests/annual.test.ts), [browser flows](../tests/annual.spec.ts) and [release instructions](../README.md). The [annual search](../src/model/annual.ts) shares the [daily grid](../src/model/impact.ts). The [calendar replay](../src/model/calendar.ts) rebuilds each date independently of the search masks. Exports use numeric zone IDs instead of personal or user-entered names. Google 3D data never enters the calculation.
 
+After building, run `node scripts/check-annual.mjs` for an offline Atlas transfer and a five-city solar check. The script reuses the same fictional campus at Bengaluru, Mumbai, Delhi, Chennai and Hyderabad coordinates. It compares each monthly gain with a fresh daily calculation. Only the solar inputs change. No actual school or citywide survey is implied.
+
 To regenerate the optional recording and demonstration ZIP, run the following after a successful build with Playwright Chromium and its FFmpeg installed. Run the Intelligence recording last if also reproducing earlier editions, since the recording path is shared.
 
 ```powershell
