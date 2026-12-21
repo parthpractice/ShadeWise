@@ -273,3 +273,7 @@ These are sensitivity checks. They say nothing about real school performance or 
 The live `npm.cmd run test:residential` checks passed in Koramangala, Kailash Colony, KPHB Colony, Lokhandwala and HSR Layout. They exercised the residential height sources, user-entered changes, camera focus and restore flow. The test used inferred building heights where authoritative measurements were unavailable. No Google Photorealistic 3D Tiles session, personal addresses, uploaded drawings or private credentials were used.
 
 The live `npm.cmd run test:landmarks` checks passed for Gateway of India, India Gate, Qutb Minar and Charminar. They exercised the selected landmark heights, map context, shadow changes, restoration and saved results. The three opt-in geography commands together passed 12 scenarios. Public provider availability and data can change. The final local review covered 123 tracked files and 113 local Markdown references. GitHub publication, CI on the remote, public hosting and the contest submission remain unverified.
+
+## 21 December 2026 · Decision Intelligence
+
+Codex used project inspection, PowerShell, Git and SHA-256 checks to preserve the previous edition. Planned a guided decision, stress tests, procurement report, observation workflow and offline delivery. Exact model identifier, reasoning setting, speed, usage, cost and total duration are not available. No publication credentials or field readings were supplied.

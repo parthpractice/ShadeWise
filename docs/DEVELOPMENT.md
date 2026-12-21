@@ -156,3 +156,7 @@ Completed the offline Intelligence entry, annual planning guide and demo recordi
 The annual planner accepted the existing Atlas City Hall Plaza study. Repeated the school experiment with five coordinate pairs. These runs deliberately hold the school geometry and schedule fixed to isolate solar differences. Saved the offline check as scripts/check-annual.mjs.
 
 All 12 live geography scenarios passed across named public places, residential districts and landmarks. The checks used the public data paths of the existing Atlas edition. They did not verify Google Photorealistic 3D Tiles coverage or surveyed heights. Rebuilt the tracked-source evidence archive after adding the repeatable annual coordinate check.
+
+## 21 December 2026 · ShadeWise Decision Intelligence
+
+Started an independent edition from verified commit 50b70e3. Retained the original installation, repository history and a checked local archive. Plan to lead with a guided school investment decision, stress-test fixed designs, prepare a printable procurement proposal, support genuine field evidence and verify the release. Keep the existing entry points usable. The owner supplied 23 December as the deadline.
