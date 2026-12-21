@@ -165,3 +165,27 @@ Understand and plan. The new edition must work beyond named landmarks, including
 ### Residential implementation
 
 Used official data documentation, public manifests, HTTP byte ranges, the browser renderer, Playwright, Git, TypeScript and npm. Compared tagged footprint coverage to publicly available 2023 satellite-derived height data. Selected the independently licensed Google Research data. Did not extract geometry or heights from Google Maps or Google Earth. [Residential methodology](RESIDENTIAL.md) records assumptions and references. Live imagery checks were local and excluded from the tracked evidence. Model selection, speed, reasoning controls, tokens, duration and cost are not available.
+
+### 20 December 2026 · Live residential checks
+
+Used the standalone HTML in Chromium. Reproduced the opt-in `npm.cmd run test:residential` checks in two groups with `node scripts/residential.mjs --districts --inspect` and `node scripts/residential.mjs --search-only --inspect`. The inspection option writes local diagnostic images to the ignored working folder. The HSR Layout search was run after the median correction and before the phone inspector collapse and source link update. The four district cases were repeated after those interface changes. All five passed. The tests use neighbourhood names and public map centres. The HSR Layout match was the BDA Complex area, not a verification of any private door number.
+
+| Area                         | Mapped rings | Supplementary outlines included | Satellite estimates | Shade at 08:00 | Shade at 16:00 |
+| ---------------------------- | -----------: | ------------------------------: | ------------------: | -------------: | -------------: |
+| Koramangala, Bengaluru       |          260 |                              29 |                 181 |          76.1% |          61.3% |
+| Kailash Colony, New Delhi    |          260 |                               9 |                 224 |          67.8% |          65.2% |
+| KPHB Colony, Hyderabad       |          260 |                              45 |                 216 |          81.6% |          72.3% |
+| Lokhandwala, Mumbai          |          260 |                              47 |                 199 |          90.4% |          67.1% |
+| HSR Layout search, Bengaluru |          260 |                              30 |                 220 |          52.0% |          47.8% |
+
+At these five centres 1,040 of the 1,300 retained footprint rings used 2023 satellite estimates. The sample reached the display limit of 260 per view. None had a matched explicit OSM height tag or published landmark. The rest used other estimates. The tests verified that the app retrieved data, displayed satellite imagery and a 3D view, used IST, animated time, recalculated shade, focused a building, changed and restored the height, and exported a readable project without the satellite mosaic. The Hyderabad run used 390 × 844. The phone view, desktop views and selected building were inspected visually. The estimates are not measurements and the tests did not compare against a survey.
+
+Percentages refer to the whole modelled study area including building footprints, on 21 June 2026 in local time. Weather, terrain, omitted trees, roof structures and construction since the data capture can change observed shadows. Identical queries can resolve differently as services update.
+
+## 21 December 2026 · Atlas World release verification
+
+- Collected the completed Chromium run and checked the browser result file. `npm.cmd run test:browser` passed 26 of 26 tests, including the height inspector and restore flow at 390 and 1366 pixels. Other tests cover responsive widths from 320 to 1440 pixels, keyboard input, automated accessibility rules, network loss, project exchange and standalone use.
+- `npm.cmd run check` passed formatting, ESLint, TypeScript, all 50 Node tests and the production build after formatting the new browser test. The nine new unit tests cover region lookup, UTM conversion, footprint conflicts, sampling, provenance, missing and noisy data, projections, range validation and decompression. The earlier solar reference cases remain in the suite.
+- The generated standalone file is 4,819,430 bytes. Vite reported large-bundle and Lucide module-directive warnings. These did not prevent the production build or standalone checks. `npm.cmd audit --audit-level=moderate` reported zero known vulnerabilities. This was an automated check, not a third-party security audit.
+- Reviewed 75 tracked files, 63 local Markdown references, fetch origins, generated policies and project history. The checks flagged no secret patterns, private paths, unsafe application APIs or missing local references. `git diff --check b3cb3f2 HEAD` passed. Verified the prior Atlas 3D history bundle and matching hashes of both release files.
+- Local build and packaging only. No Git remote is configured in this copy. Public GitHub, hosted CI, a live URL and competition submission are unverified. Tools used for this step were the terminal, Git, Node and Playwright results. Exact model, speed, reasoning setting, token counts, elapsed work time and cost are not available.
