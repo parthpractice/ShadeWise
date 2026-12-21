@@ -235,3 +235,7 @@ Inspected the project instructions, review materials, source tree and runtime. U
 ### 21 December 2026 · Submission planning
 
 The entrant confirmed the submission date of 23 December 2026. Used the project documents, Git and PowerShell to update the schedule and checklist. The date comes from the entrant. Portal cutoff time and time zone are not available. Model identifier, reasoning setting, service speed, elapsed time, token counts and cost are not available.
+
+## 21 December 2026 · Intelligence planning
+
+Codex used local repository inspection, PowerShell, Git cloning and SHA-256 verification. Scope includes annual optimisation, budget analysis and a transparent Shade Equity Index. Source revision b45b422. Exact model identifier, speed, reasoning setting, token counts, run duration and cost are not available. No external publication.

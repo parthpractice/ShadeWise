@@ -132,3 +132,7 @@ Recorded a captioned browser walkthrough using only the school application, remo
 ### 21 December 2026 · Submission deadline correction
 
 The entrant confirmed 23 December 2026 as the deadline, superseding the previous date. Updated the delivery plan and submission checklist to target 22 December for submission. The exact portal cutoff time and time zone remain unverified. No application code changed.
+
+## 21 December 2026 · ShadeWise Intelligence
+
+Preserved Impact in its own directory, checked its release hashes and cloned the clean commit into an independent working copy. Kept a verified local archive of its history and builds. Plan to evaluate a fixed layout across the school year, compare spending limits, and measure shade equity against the planner’s goal. Verify model invariants, Bengaluru results, browser interactions, accessibility and release files before handing over. Submission deadline supplied by the owner is 23 December 2026.
