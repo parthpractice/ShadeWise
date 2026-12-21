@@ -136,3 +136,7 @@ The entrant confirmed 23 December 2026 as the deadline, superseding the previous
 ## 21 December 2026 · ShadeWise Intelligence
 
 Preserved Impact in its own directory, checked its release hashes and cloned the clean commit into an independent working copy. Kept a verified local archive of its history and builds. Plan to evaluate a fixed layout across the school year, compare spending limits, and measure shade equity against the planner’s goal. Verify model invariants, Bengaluru results, browser interactions, accessibility and release files before handing over. Submission deadline supplied by the owner is 23 December 2026.
+
+### Annual calculation engine
+
+Combined the occupied half-hour grids for the 15th of each month. Compared fixed, collision-checked plans under eight capital limits in the Bengaluru case. Added a zone-target fairness search and actual incremental installation costs. The 240-layout pool includes the original study-day plan and lower-cost subsets. Cached masks preserve the existing daily union logic.

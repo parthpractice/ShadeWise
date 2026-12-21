@@ -65,7 +65,7 @@ function raster(polys: Polygon[], z: ReturnType<typeof zones>[number]) {
   coverage(polys, z, cols, rows, mask)
   return mask
 }
-function frames(study: StudyFile, factor = 1) {
+export function frames(study: StudyFile, factor = 1) {
   const { settings: c } = study,
     { site: s, items } = scaled(study, factor)
   const areas = zones(s),
@@ -117,7 +117,8 @@ function newCells(a: Item, f: Slot, grid: Grid) {
   for (let j = 0; j < n; j++) if (mask[j] && !f.mask[j]) cells.push(j)
   return cells
 }
-function options(grid: Grid, c: Inputs) {
+const emptyCells = new Uint16Array(0)
+export function options(grid: Grid, c: Inputs) {
   const { site: s, items, areas, slots } = grid
   const buildings = (s.blocks ?? []).map((b) => {
     const xs = b.points.map((p) => p.x),
@@ -175,7 +176,10 @@ function options(grid: Grid, c: Inputs) {
       )
         continue
       const grown = mature(item, c, c.horizon)
-      const hits = slots.map((f) => newCells(grown, f, grid))
+      const hits = slots.map((f) => {
+        const cells = newCells(grown, f, grid)
+        return cells.length ? Uint16Array.from(cells) : emptyCells
+      })
       candidates.push({ item, price, space, hits })
     }
   }
@@ -188,7 +192,13 @@ function nextId(items: Item[]) {
   return id
 }
 // Greedy portfolios with two deterministic ranking rules. Exact ties keep lattice order.
-function pick(grid: Grid, c: Inputs, pool: Option[], mode: Mode, value: boolean) {
+export function pick(
+  grid: Grid,
+  c: Inputs,
+  pool: Option[],
+  mode: Mode | 'volume' | 'fair',
+  value: boolean,
+) {
   const selected: Option[] = [],
     items: Item[] = []
   const used = grid.slots.map(() => new Uint8Array(n))
@@ -200,6 +210,22 @@ function pick(grid: Grid, c: Inputs, pool: Option[], mode: Mode, value: boolean)
     let best: Option | undefined,
       score = 0,
       raw = 0
+    // The fairness pass scores the change in capped zone attainment, including
+    // the floor. Omit zones with no usable daylight. Each has one vote.
+    const served = grid.areas.map(() => 0)
+    if (mode === 'fair')
+      grid.slots.forEach((f, i) => {
+        served[f.zone] += (f.base + gains[i]) / f.ground / samples[f.zone]
+      })
+    const attainment = (delta: number[]) => {
+      const ratios = served
+        .map((v, i) => Math.min(1, ((v + delta[i]) * 100) / c.goal))
+        .filter((_, i) => samples[i])
+      return ratios.length
+        ? Math.min(...ratios) + ratios.reduce((a, b) => a + b, 0) / ratios.length
+        : 0
+    }
+    const current = mode === 'fair' ? attainment(served.map(() => 0)) : 0
     for (const opt of pool) {
       if (
         opt.price > budget ||
@@ -208,17 +234,25 @@ function pick(grid: Grid, c: Inputs, pool: Option[], mode: Mode, value: boolean)
       )
         continue
       let extra = 0
+      const delta = mode === 'fair' ? served.map(() => 0) : null
       opt.hits.forEach((cells, i) => {
         if (!cells.length) return
         let add = 0
         for (const j of cells) if (!used[i][j]) add++
         const f = grid.slots[i]
+        if (delta) {
+          delta[f.zone] += add / f.ground / samples[f.zone]
+          return
+        }
         const gap = Math.max(0, (c.goal / 100) * f.ground - f.base - gains[i])
         extra +=
-          mode === 'equal'
-            ? add / f.ground / samples[f.zone]
-            : ((add + Math.min(gap, add)) * f.weight) / f.ground
+          mode === 'volume'
+            ? (add * c.uses[f.zone].people) / f.ground
+            : mode === 'equal'
+              ? add / f.ground / samples[f.zone]
+              : ((add + Math.min(gap, add)) * f.weight) / f.ground
       })
+      if (delta) extra = attainment(delta) - current
       const rank = value ? extra / opt.price : extra
       if (rank > score + 1e-12) {
         best = opt
@@ -250,18 +284,28 @@ function choose(grid: Grid, c: Inputs, pool: Option[], mode: Mode) {
     ? b.items
     : a.items
 }
-function evaluate(grid: Grid, c: Inputs, plan: Item[], year: number) {
+// Use cached candidate masks for repeated annual comparisons. A cell shared
+// by several objects contributes once, in exactly the same grid as the daily report.
+export function evaluate(grid: Grid, c: Inputs, plan: Item[], year: number, cached?: Option[]) {
   const grown = plan.map((a) => mature(a, c, year))
-  const readings = grid.slots.map((f) => {
-    const union = new Set<number>()
-    for (const a of grown) for (const j of newCells(a, f, grid)) union.add(j)
+  const seen = new Uint16Array(n)
+  const readings = grid.slots.map((f, i) => {
+    let count = 0
+    for (let k = 0; k < grown.length; k++) {
+      const cells = cached ? cached[k].hits[i] : newCells(grown[k], f, grid)
+      for (const j of cells)
+        if (seen[j] !== i + 1) {
+          seen[j] = i + 1
+          count++
+        }
+    }
     return {
       minute: f.minute,
       zone: f.zone,
       before: f.base / f.ground,
-      after: (f.base + union.size) / f.ground,
-      added: union.size / f.ground,
-      area: (union.size / n) * grid.areas[f.zone].w * grid.areas[f.zone].d,
+      after: (f.base + count) / f.ground,
+      added: count / f.ground,
+      area: (count / n) * grid.areas[f.zone].w * grid.areas[f.zone].d,
     }
   })
   const byZone = grid.areas.map((z, i) => {

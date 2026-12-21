@@ -239,3 +239,7 @@ The entrant confirmed the submission date of 23 December 2026. Used the project 
 ## 21 December 2026 · Intelligence planning
 
 Codex used local repository inspection, PowerShell, Git cloning and SHA-256 verification. Scope includes annual optimisation, budget analysis and a transparent Shade Equity Index. Source revision b45b422. Exact model identifier, speed, reasoning setting, token counts, run duration and cost are not available. No external publication.
+
+### Intelligence model checks · 21 December 2026
+
+Codex edited TypeScript and used the Node test runner and a local benchmark. The first cheapest-plan test expected ₹199,000. It found a ₹184,500 subset instead. Fresh daily evaluations of the five-tree, one-canopy alternative confirmed 25,058 modelled hours over 200 use days. Corrected the assertion and added an independent monthly replay. All 18 tests in node --test tests/annual.test.ts tests/impact.test.ts passed. No location service, provider account or imagery was used.

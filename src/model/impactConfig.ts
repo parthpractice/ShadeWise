@@ -41,6 +41,7 @@ export type Inputs = {
   clear: boolean
   spread: number
   rate: number
+  openMonths?: boolean[]
   uses: Use[]
 }
 export type StudyFile = {
@@ -140,6 +141,11 @@ export function checkInputs(p: Project, c: Inputs) {
   if (
     !c ||
     typeof c.clear !== 'boolean' ||
+    (c.openMonths !== undefined &&
+      (!Array.isArray(c.openMonths) ||
+        c.openMonths.length !== 12 ||
+        Array.from(c.openMonths).some((v) => typeof v !== 'boolean') ||
+        !c.openMonths.some(Boolean))) ||
     !Array.isArray(c.uses) ||
     c.uses.length !== areas.length ||
     typeof c.kind !== 'string' ||
