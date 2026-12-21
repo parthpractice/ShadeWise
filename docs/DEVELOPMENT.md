@@ -112,3 +112,7 @@ Verified the clean Atlas World release at 2d4a1d0 and backed up both files and t
 Verified four live Indian address searches and their coverage messages. A fifth, non-preset residential test in HSR Layout, Bengaluru, mapped 260 building footprints and passed the independent planner's time, export and height-edit checks. No billing-enabled credential was available to validate a real Google stream. Measured building heights were unavailable for this sample.
 
 The production checks passed 57 Node tests. The final 30 browser checks passed after correcting two selectors associated with the new accessible workspace name and mobile dialog. Inspected the code and data flow, reviewed the dependency audit, checked local references, verified that the ZIP launches without npm and confirmed the old Atlas World backup. See the evidence log for commands, warnings and limits. The deliverables are local. A public repository, hosted build and competition form still require the owner's account.
+
+## 21 December 2026 · ShadeWise Impact
+
+Cloned the reviewed release into an independent repository. Archived the original release files and Git bundle locally. Plan to combine an illustrative Indian school, occupancy-weighted placement, editable rupee costs, growth projections, sensitivity checks, validation and comparative reports. Preserve the original planner and its offline release path.
