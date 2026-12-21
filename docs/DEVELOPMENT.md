@@ -160,3 +160,7 @@ All 12 live geography scenarios passed across named public places, residential d
 ## 21 December 2026 · ShadeWise Decision Intelligence
 
 Started an independent edition from verified commit 50b70e3. Retained the original installation, repository history and a checked local archive. Plan to lead with a guided school investment decision, stress-test fixed designs, prepare a printable procurement proposal, support genuine field evidence and verify the release. Keep the existing entry points usable. The owner supplied 23 December as the deadline.
+
+### Fixed-layout stress tests
+
+Added single-factor and combined cases to the school study. Keep the same positions in every month, account for the worst individual tree loss without an installation refund, isolate care and contingency, and omit inapplicable cases. The two base designs meet both thresholds in four and two of eleven cases respectively. These are deterministic scenarios, not probabilities.

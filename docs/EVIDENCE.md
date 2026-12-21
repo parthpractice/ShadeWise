@@ -277,3 +277,7 @@ The live `npm.cmd run test:landmarks` checks passed for Gateway of India, India 
 ## 21 December 2026 · Decision Intelligence
 
 Codex used project inspection, PowerShell, Git and SHA-256 checks to preserve the previous edition. Planned a guided decision, stress tests, procurement report, observation workflow and offline delivery. Exact model identifier, reasoning setting, speed, usage, cost and total duration are not available. No publication credentials or field readings were supplied.
+
+### Model verification · 21 December 2026
+
+Codex wrote the stress and bill-of-quantities calculations in TypeScript. Ran node --test tests/risk.test.ts. Seven focused tests passed, including independent monthly timing and tree-loss replays, exclusion handling, cancellation, expense reconciliation and synthetic field-summary tests. For 25,000 person-hours and a ₹2 lakh study budget the ₹1,99,000 layout had 4 of 11 cases within both limits. The ₹1,84,500 alternative had 2. A 15% installation increase produces a ₹28,850 gap for the first option. No real field measurement is implied.
