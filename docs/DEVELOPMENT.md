@@ -2,7 +2,7 @@
 
 ## 19 December 2026 · Understand and plan
 
-The specified project directory was empty, without a repository or project instructions. Checked the local date against the 22 December deadline. Git, Node and npm were available. GitHub CLI and the checked deployment CLIs were absent. No GitHub or hosting token was detected by the presence checks. No public URL was supplied.
+The specified project directory was empty, without a repository or project instructions. Checked the local date against the original deadline estimate, later corrected on 21 December. Git, Node and npm were available. GitHub CLI and the checked deployment CLIs were absent. No GitHub or hosting token was detected by the presence checks. No public URL was supplied.
 
 Prioritised a local, static, no-account site planner, a reproducible comparison and a runnable release. Keep examples fictional and run all calculations locally. Begin a new repository with a project-only placeholder Git identity because no author was configured.
 
@@ -128,3 +128,7 @@ The initial school search allowed trunks on the centre of the assembly court. Ad
 The reviewed school example compares equal weighting against a ₹1,99,000 assembly-priority installation of six Neem trees and a canopy. At age five the model estimates 129.6 extra shaded person-hours on the study day. The illustrative five-year cost is ₹2,54,500 and ten-year cost is ₹3,10,000. Reported the lower lunch shade alongside the assembly benefit. Verified the executive brief on one A4 page, the new offline entry, project save and import, charts, headers, teaching example and preserved Atlas workflow.
 
 Recorded a captioned browser walkthrough using only the school application, removed blank startup frames and verified playback and the five-file review kit. A cold browser run exceeded the previous one-minute timeout in the existing landmark export check. That case passed on its own and the complete suite passed on rerun with additional timeout headroom. No real school, organisation, third-party field observation or deployment was represented as verified.
+
+### 21 December 2026 · Submission deadline correction
+
+The entrant confirmed 23 December 2026 as the deadline, superseding the previous date. Updated the delivery plan and submission checklist to target 22 December for submission. The exact portal cutoff time and time zone remain unverified. No application code changed.

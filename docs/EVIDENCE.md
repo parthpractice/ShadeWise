@@ -11,7 +11,7 @@ Environment identified the assistant as Codex based on GPT-6. Exact selectable m
 - Request summary: create an individual challenge entry for exploring shade in school and community spaces, with documented calculations, validation, evidence and a runnable release.
 - Capabilities used: scoped directory and tool inspection, PowerShell, Git, requirements analysis and Markdown authoring.
 - Findings: empty project, no Git repository, Node 26.13.1, npm 11.20.0, Git 2.53.0. No authenticated publishing route established. No application tests yet.
-- Decision: commit small milestones, use a static app and restrict project artifacts and caches to this folder. The submission cutoff supplied by the entrant is 22 December 2026. Exact competition window and final eligibility must be confirmed by the entrant.
+- Decision: commit small milestones, use a static app and restrict project artifacts and caches to this folder. The entrant later corrected the submission date on 21 December. Exact competition window and final eligibility must be confirmed by the entrant.
 
 ### Build and test · calculation modules
 
@@ -231,3 +231,7 @@ Inspected the project instructions, review materials, source tree and runtime. U
 - `npm.cmd audit --audit-level=moderate` returned zero known vulnerabilities. Git source and release checks reviewed 111 tracked files and 94 internal Markdown references, known credential patterns, private paths, risky browser APIs, provider origins and production CSP. No matching issues were found. This is an automated and manual engineering review, not an external audit. Checked the source Git bundle and confirmed all 23 preserved distribution files still matched their original hashes.
 - `node scripts/record-impact.mjs` captured the working offline app with captions and no external requests or reported browser errors. The initial 77.4-second recording contained a blank lead-in. Used the project-local Playwright FFmpeg executable to trim to the first usable keyframe. Checked the opening, several intermediate frames and final report in Chromium. Final WebM playback measured 72.28 seconds at 1440 × 1050. `node scripts/package-impact.mjs` verified all five archive entries by byte comparison. The generated school report preview was one A4 page. Timings here reflect tool output, not session duration.
 - No publication credentials or Git remote were configured for the new copy. Public repository, hosted CI, live deployment and competition submission are unverified. The separate Google 3D feature received keyless regression coverage only. No live Google stream, school audit, arborist forecast, supplier quote, pole survey or user endorsement is claimed. Model identifier, reasoning configuration, service speed, token usage, total work time and cost are not available.
+
+### 21 December 2026 · Submission planning
+
+The entrant confirmed the submission date of 23 December 2026. Used the project documents, Git and PowerShell to update the schedule and checklist. The date comes from the entrant. Portal cutoff time and time zone are not available. Model identifier, reasoning setting, service speed, elapsed time, token counts and cost are not available.

@@ -1,6 +1,6 @@
 # ShadeWise submission checklist
 
-The entrant supplied **22 December 2026** as the deadline. Confirm the official cutoff time, individual challenge window, current form labels and any file limits before submitting. Do not wait until the last hour.
+The entrant confirmed **23 December 2026** as the submission deadline. Verify the exact cutoff time and time zone, individual challenge window, form fields and attachment limits in the invitation or submission portal. Aim to submit on **22 December** and keep the receipt.
 
 ## Paste-ready description
 

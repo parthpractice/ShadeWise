@@ -1,4 +1,12 @@
-# Delivery plan · 19–22 December 2026
+# Delivery plan · 19–23 December 2026
+
+## Final submission schedule
+
+- **21 December** — Check the portal cutoff and submission requirements. Keep the tested Impact build ready. Review the public files and history before publishing.
+- **22 December** — Publish the reviewed repository and the runnable release or hosted site. Open both links signed out, run the Bengaluru example and confirm the evidence matches the submitted commit. Submit and save the receipt.
+- **23 December** — Use the time before the confirmed cutoff for any upload or access issues. Check the receipt and public links.
+
+## Lifecycle
 
 | Stage      | Work and acceptance                                                                                          |
 | ---------- | ------------------------------------------------------------------------------------------------------------ |
