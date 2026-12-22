@@ -172,3 +172,7 @@ Built a map-led opening, moving hourly shadows, routes to Atlas and annual analy
 ### Decision Intelligence release · 22 December 2026
 
 Created the decision guide, updated submission text, and packaged the working application, itemised sample proposal, blank field sheet and captioned walkthrough. Print emulation verified three A4 pages for the sample and one for the blank worksheet. Visually reviewed desktop, phone, print and video frames. Reviewed the archive with networking disabled. Verified five static entry points under a local project subdirectory at phone width. A GitHub remote, published site, partner endorsement, measured field observations and contest receipt are not available.
+
+### Final regression · 22 December 2026
+
+After the opening change, `npm.cmd run check` passed formatting, lint, strict type checking, all 84 unit tests and the production build. The final `npm.cmd run test:browser -- --timeout=120000` run passed all 47 Chromium tests in 3.2 minutes. The 131 total tests count each test once. The build retains warnings about bundle size and Lucide module directives. There is no configured Git remote. The owner still needs to publish, check public access and submit.
