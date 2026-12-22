@@ -40,7 +40,7 @@ test('the extracted ZIP starts a keyless local service and opens the planner wit
     await expect(page.getByText('Local setup required')).toBeVisible()
     expect(external).toEqual([])
     await page.goto(url + 'intelligence.html')
-    await expect(page.locator('.yMetrics')).toContainText('25,477', { timeout: 30000 })
+    await expect(page.locator('.yMetrics')).toContainText('15,601', { timeout: 30000 })
     expect(external).toEqual([])
     const decoder = await page.request.get(url + 'draco/draco_decoder.wasm')
     expect(decoder.ok()).toBeTruthy()

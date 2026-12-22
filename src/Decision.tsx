@@ -42,13 +42,17 @@ import { inr, pct } from './ImpactDetails.tsx'
 import { clock } from './model/brief.ts'
 import { ImpactMap } from './ImpactMap.tsx'
 import { download } from './Files.tsx'
-import { zones } from './model/site.ts'
+import { conflicts } from './model/clearance.ts'
+import { delhi, referenceScenes } from './model/showcase.ts'
+import type { Project } from './model/project.ts'
+import aerial from './data/boston.jpg?inline'
 import { sunAt } from './model/solar.ts'
 export type DecisionNav = {
   screen?: 'overview' | 'risk' | 'proposal'
   go: (v: 'overview' | 'risk' | 'proposal' | 'annual' | 'field') => void
   settings: () => void
   explore: () => void
+  example: (project: Project) => void
   checks: Checked[]
 }
 type Props = DecisionNav & {
@@ -129,11 +133,58 @@ function Header({ p, title }: { p: Props; title: string }) {
     </div>
   )
 }
+function PublicSites({ open }: { open: (project: Project) => void }) {
+  const { reference, base, plan, lengths } = useMemo(referenceScenes, [])
+  return (
+    <section className="pSites" aria-label="Real locations">
+      <article>
+        <img src={aerial} alt="Boston City Hall Plaza aerial from MassGIS" />
+        <div>
+          <small>REAL AERIAL · MASSGIS 2025</small>
+          <h3>Boston City Hall Plaza</h3>
+          <p>
+            {pct(base.fraction)} → {pct(plan.fraction)} modelled shade at 16:30. Compare the
+            illustrative design with the baseline over an actual aerial.
+          </p>
+          <button className="iOutline" onClick={() => open(reference)}>
+            Compare Boston in 3D <ArrowRight />
+          </button>
+        </div>
+      </article>
+      <article>
+        <div>
+          <small>NEW DELHI · 72.5 M PUBLISHED HEIGHT</small>
+          <h3>Qutb Minar</h3>
+          <p>
+            15 April · level ground, simplified monument. Projected tip distance from the centre at
+            three local times.
+          </p>
+          <dl>
+            {lengths.map((v, i) => (
+              <div key={i}>
+                <dt>{['09:00', '12:30', '16:00'][i]}</dt>
+                <dd>{v?.toFixed(1)} m</dd>
+              </div>
+            ))}
+          </dl>
+          <button className="iOutline" onClick={() => open(delhi())}>
+            Explore Delhi in 3D <ArrowRight />
+          </button>
+        </div>
+      </article>
+      <p>
+        Examples open in Atlas. Undo restores the previous Atlas scene. Your planning study stays
+        open. Both examples work offline.
+      </p>
+    </section>
+  )
+}
 function Overview({ p }: { p: Props }) {
   const { c, sample, grown } = params(p),
     { plan, data } = p
   const [playing, play] = useState(false),
-    [before, compare] = useState(false)
+    [before, compare] = useState(false),
+    [limits, toggleLimits] = useState(false)
   const sun = sunAt({ ...sample.project.site, minute: p.minute })
   const set = p.changeTime
   const minute = p.minute
@@ -169,17 +220,31 @@ function Overview({ p }: { p: Props }) {
               <button aria-pressed={before} onClick={() => compare(true)}>
                 Existing
               </button>
+              <button aria-pressed={limits} onClick={() => toggleLimits(!limits)}>
+                Clearances
+              </button>
               <button aria-pressed={!before} onClick={() => compare(false)}>
                 Proposed
               </button>
             </div>
           </div>
           <div className="dCampus">
-            <ImpactMap study={sample} grown={before ? [] : grown} minute={minute} />
+            <ImpactMap
+              study={sample}
+              grown={before ? [] : grown}
+              minute={minute}
+              clearances={limits}
+            />
             <span className="dNorth">
               <Compass />N
             </span>
           </div>
+          {limits && (
+            <p className="pKey">
+              Red outlines mark protected ground. Dark squares show pits and post pads. Only
+              proposed work is screened.
+            </p>
+          )}
           <div className="dTimeline">
             <button
               className="dPlay"
@@ -237,7 +302,17 @@ function Overview({ p }: { p: Props }) {
           <div className="dFigure">+{fmt(plan.annual)}</div>
           <p>shaded person-hours across {c.days} use days</p>
           <div className="dChange">
-            {delta(diff)} hours versus the {p.study.project.site.date} People first layout.{' '}
+            {p.valid && (
+              <strong className="pVerdict">
+                {plan.annual < Number(p.target)
+                  ? fmt(Number(p.target) - plan.annual) +
+                    ' hours short of ' +
+                    fmt(Number(p.target)) +
+                    ' · revise the brief'
+                  : 'Estimated gain meets the hours target'}
+              </strong>
+            )}
+            {delta(diff)} hours versus the study-day layout.{' '}
             {plan.equity === null
               ? 'No eligible daylight samples.'
               : gap
@@ -273,8 +348,10 @@ function Overview({ p }: { p: Props }) {
             Stress-test this plan <ArrowRight />
           </button>
           <p className="dFine">
-            {data.plans.length} layouts tested · monthly samples · illustrative costs and growth.
-            Verify clearances on site.
+            {data.plans.length} layouts tested · 5-minute intervals · illustrative prices.
+            {plan.items.some((a) => a.mount)
+              ? ' Cantilever requires structural review.'
+              : ' Verify clearances on site.'}
           </p>
         </section>
       </div>
@@ -304,6 +381,7 @@ function Overview({ p }: { p: Props }) {
           <ArrowRight />
         </button>
       </div>
+      <PublicSites open={p.example} />
       <div className="iPair dNote">
         <p>
           Based on the {p.study.project.site.date.slice(0, 4)} solar calendar. Results are estimates
@@ -327,6 +405,9 @@ export function Decision(p: Props) {
       if (q && !list.some((r) => r.plan.key === q.key)) list.push({ name, plan: q })
     }
     add('Lowest target cost', cheapest)
+    const value = leastCost(data.plans, plan.annual * 0.95)
+    if (value && value.cost.upfront < plan.cost.upfront)
+      add('At least 95% of selected hours', value)
     add('Most hours · study budget', best(data.plans, study.settings.budget, 'volume'))
     add('Shade equity', best(data.plans, study.settings.budget, 'equity'))
     add('Study day', data.reference)
@@ -480,11 +561,20 @@ function Guidance({ run, p }: { run: Exposure; p: Props }) {
     v = assess(run, c.budget, Number(p.target))
   const safer = leastCost(p.data.plans, (Number(p.target) * c.days) / countDays(c.days))
   const base = v.rows[0]
+  const value = leastCost(p.data.plans, p.plan.annual * 0.95)
   return (
     <div className="dGuidance">
       <h3>Before committing funds</h3>
       <ul>
+        {value && value.cost.upfront < p.plan.cost.upfront && (
+          <li>
+            Save {inr(p.plan.cost.upfront - value.cost.upfront)} by choosing the{' '}
+            {inr(value.cost.upfront)} layout. Its estimate is {fmt(value.annual)} extra hours, at
+            least 95% of the selected gain.
+          </li>
+        )}
         <li>
+          {v.sensitive ? 'Check the sampling difference before relying on this result. ' : ''}
           {base.pass
             ? 'The base plan meets both thresholds.'
             : 'The base plan misses at least one threshold.'}{' '}
@@ -558,6 +648,24 @@ function Reserve({ p }: { p: Props }) {
     </section>
   )
 }
+function PrecisionCheck({ p, run }: { p: Props; run: Exposure }) {
+  const v = assess(run, p.study.settings.budget, Number(p.target))
+  return (
+    <p className="pCheck">
+      <strong>
+        Time-step check ·{' '}
+        {v.flips
+          ? 'Target result changes'
+          : v.sensitive
+            ? 'Review sensitivity'
+            : 'Same target result'}
+      </strong>{' '}
+      {fmt(p.plan.annual)} hours at 5 min · {fmt(run.refinedHours)} at 1 min · difference{' '}
+      {Math.abs(v.difference).toFixed(1)} hours. Same design and monthly dates. This measures
+      sampling sensitivity only.{v.sensitive ? ' Withhold approval pending a closer check.' : ''}
+    </p>
+  )
+}
 function Resilience({ p, rows }: { p: Props; rows: Row[] }) {
   const c = p.study.settings,
     run = rows[0].run,
@@ -594,6 +702,7 @@ function Resilience({ p, rows }: { p: Props; rows: Row[] }) {
           <span>{assets(p.plan)}</span>
         </div>
       </div>
+      <PrecisionCheck p={p} run={run} />
       <div className="dBox">
         <div className="iPair">
           <h2>Compare fixed layouts</h2>
@@ -623,7 +732,7 @@ function Resilience({ p, rows }: { p: Props; rows: Row[] }) {
                 <small>
                   Lowest {fmt(a.worst.hours)} · {cases[a.worst.id]}
                 </small>
-                {i !== 0 && plan === p.cheapest && (
+                {i !== 0 && plan === best(p.data.plans, plan.cost.upfront, 'volume') && (
                   <button
                     onClick={() => {
                       p.setCap(plan.cost.upfront)
@@ -695,15 +804,10 @@ function Proposal({ p, entry }: { p: Props; entry: Row }) {
     study = p.study,
     field = fieldSummary(p.checks)
   const [include, permit] = useState(false)
-  const flagged = q.items.flatMap((item, i) =>
-    item.kind === 'tree' &&
-    zones(site).some((z) => Math.abs(item.x - z.x) <= z.w / 2 && Math.abs(item.y - z.y) <= z.d / 2)
-      ? [i + 1]
-      : [],
-  )
+  const flagged = q.items.filter((a) => conflicts(a, site, c.clear).length > 0)
   const title = (n: number, name: string) => (
     <div className="dReportHead">
-      <small>SHADEWISE / DECISION INTELLIGENCE · {n} / 3</small>
+      <small>SHADEWISE / PRECISION · {n} / 3</small>
       <h2>{name}</h2>
       <p>
         {study.project.title} · {study.project.place} · {site.date.slice(0, 4)} solar calendar ·
@@ -753,9 +857,13 @@ function Proposal({ p, entry }: { p: Props; entry: Row }) {
             </strong>
           </p>
           <p>
-            {v.rows[0].pass
-              ? 'Meets the base target and study budget.'
-              : 'Review the base target or funding before proceeding.'}{' '}
+            {v.sensitive
+              ? 'Hold for a sampling review.'
+              : v.rows[0].pass
+                ? 'Meets the base target and study budget.'
+                : q.annual < Number(p.target)
+                  ? 'Hold for review. Shortfall of ' + fmt(Number(p.target) - q.annual) + ' hours.'
+                  : 'Installation exceeds the study budget.'}{' '}
             This fixed layout adds an estimated <b>{fmt(q.annual)} shaded person-hours</b> across{' '}
             {c.days} use days, {delta(q.annual - p.data.reference.annual)} versus the study-day
             layout. {v.passed} of {v.total} tested conditions meet both thresholds.
@@ -907,7 +1015,13 @@ function Proposal({ p, entry }: { p: Props; entry: Row }) {
                   {grown.map((a, i) => (
                     <tr key={a.id}>
                       <td>{i + 1}</td>
-                      <td>{a.kind === 'tree' ? species[c.kind].label : 'Canopy'}</td>
+                      <td>
+                        {a.kind === 'tree'
+                          ? species[c.kind].label
+                          : a.mount
+                            ? 'Cantilever · ' + a.mount
+                            : 'Canopy'}
+                      </td>
                       <td>{a.x}</td>
                       <td>{a.y}</td>
                       <td>
@@ -920,13 +1034,13 @@ function Proposal({ p, entry }: { p: Props; entry: Row }) {
               </table>
             </div>
           )}
-          {flagged.length > 0 && (
-            <p className="dClear">
-              <strong>Clearance check</strong> · Tree centres {flagged.join(', ')} fall inside
-              activity boundaries. Confirm play space, accessible paths and safety setbacks.
-              Relocate conflicting assets and rerun before approval.
-            </p>
-          )}
+          <p className="dClear">
+            <strong>Clearance check</strong> · {flagged.length} new assets conflict with mapped
+            exclusions or activities. {site.protectedAreas?.length ?? 0} protected areas.{' '}
+            {q.items.some((a) => a.mount)
+              ? 'Two post pads on the named long edge. Confirm cantilever loads, footing space and cost with an engineer.'
+              : 'Verify pad placement and utilities on site.'}
+          </p>
           <h3>Suggested delivery sequence</h3>
           <ol>
             <li>
@@ -959,6 +1073,7 @@ function Proposal({ p, entry }: { p: Props; entry: Row }) {
             the full year with no installation refund.
           </small>
           <Guidance p={p} run={run} />
+          <PrecisionCheck p={p} run={run} />
           <h3>Model and field evidence</h3>
           <p>
             {include && field
@@ -973,10 +1088,10 @@ function Proposal({ p, entry }: { p: Props; entry: Row }) {
               : 'No field observations included. Check a measured pole at several local times before relying on this estimate.'}
           </p>
           <p>
-            Direct sun and level ground. Every occupied daylight half-hour on the 15th represents
-            its time window. Active months have equal weight. Each zone uses a 40 × 28 grid and
-            uniform attendance. The equity index equally weights mean and minimum zone attainment,
-            capped per zone at 100%. It is a project measure.
+            Direct sun and level ground. Five-minute midpoints on the 15th. Active months have equal
+            weight. Each zone uses a 40 × 28 grid and uniform attendance. The equity index equally
+            weights mean and minimum zone attainment, capped per zone at 100%. It is a project
+            measure.
           </p>
           <p>
             {p.data.plans.length} candidate layouts including subsets. Only new trees grow, at{' '}

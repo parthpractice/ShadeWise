@@ -262,8 +262,8 @@ export function Confidence({ study, plan }: Props) {
         <h2>How the planner makes a choice</h2>
         <p>
           ShadeWise tests a regular grid and positions around activity zones. It excludes
-          collisions, reserves mature crown space and checks the installation budget. Every half
-          hour it counts new shade on a 40 × 28 grid per zone, excluding ground-level buildings.
+          collisions, reserves mature crown space and checks the installation budget. Every five
+          minutes it counts new shade on a 40 × 28 grid per zone, excluding ground-level buildings.
           Occupants are assumed uniformly distributed over outdoor ground during their stated hours.
         </p>
         <p>

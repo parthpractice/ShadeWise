@@ -1,3 +1,4 @@
+import { conflicts } from './model/clearance.ts'
 import { useEffect, useRef, useState, type ReactNode, type FormEvent } from 'react'
 import { Building2, Check, TentTree, Trash2, TreeDeciduous, X } from 'lucide-react'
 import { names, validItem, numeric, type Item, type Site } from './model/site.ts'
@@ -86,7 +87,11 @@ export function Editor({
   save: (a: Item) => void
   remove: () => void
 }) {
-  const [error, setError] = useState('')
+  const [error, setError] = useState(() =>
+    item.kind !== 'building' && conflicts(item, site).length
+      ? 'Choose a position outside ' + conflicts(item, site).join(', ') + '.'
+      : '',
+  )
   const tree = item.kind === 'tree'
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -109,13 +114,28 @@ export function Editor({
       )
       return
     }
+    if (a.kind !== 'building') {
+      const blocked = conflicts(a, site)
+      if (blocked.length) {
+        setError(
+          'Keep the planting pit or canopy supports clear of ' +
+            blocked.join(', ') +
+            '. Move the centre or revise the site boundaries.',
+        )
+        return
+      }
+    }
     save(a)
   }
   return (
     <form onSubmit={submit}>
       <p>
         Dimensions are in metres. Position the centre from the west and north edges. Check for
-        overlaps before using a plan.
+        overlaps before using a plan.{' '}
+        {item.mount &&
+          'Cantilever supports are on the ' +
+            item.mount +
+            ' edge. Confirm engineering and footing clearance.'}
       </p>
       <div className="fields">
         <Field label={tree ? 'Crown diameter (m)' : 'Width (m)'} name="w" value={item.w} />
@@ -190,12 +210,13 @@ export function Help() {
       </p>
       <h3>Placement and privacy</h3>
       <p>
-        We compare a 6 × 4 m canopy at a 9 × 7 grid and zone centres. Choose one time or the 09–17
-        daylight average. We skip object bounds and select the first highest mean zone gain. You may
-        find better positions elsewhere. Submitting a search sends the query to Photon. Opening a
-        result or loading a map reveals nearby tile indices to OpenFreeMap and, for satellite views,
-        Esri. These providers receive your network address. No drawing is uploaded. Local files,
-        saved revisions and exports can include sensitive coordinates. Save before reloading.
+        We compare a 6 × 4 m canopy on a 9 × 7 grid plus zone centres and edges. Choose one time or
+        the 09–17 daylight average. We skip object bounds and conflicting pads and select the first
+        highest mean zone gain. You may find better positions elsewhere. Submitting a search sends
+        the query to Photon. Opening a result or loading a map reveals nearby tile indices to
+        OpenFreeMap and, for satellite views, Esri. These providers receive your network address. No
+        drawing is uploaded. Local files, saved revisions and exports can include sensitive
+        coordinates. Save before reloading.
       </p>
       <h3>Sources</h3>
       <p>

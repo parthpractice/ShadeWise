@@ -31,6 +31,31 @@ export function Validation({ rows }: { rows: Checked[] }) {
           : 'Review outliers and repeat the observations on a different day.'}{' '}
         These user-entered readings check pole shadows only.
       </p>
+      <details className="fieldSteps">
+        <summary>How to run a field test</summary>
+        <ol>
+          <li>
+            With permission, use an open, level site. In Atlas, load that site, then use Study
+            library → Use current Atlas site. Confirm coordinates and time zone before measuring.
+          </li>
+          <li>
+            Stand a measured pole vertically. Check it with a level. Mark the base, then the tip of
+            its shadow. Record the date and local time to the minute.
+          </li>
+          <li>
+            Measure the distance along the ground and bearing from base to tip, clockwise from true
+            north. Skip indistinct tips and near-zero shadows.
+          </li>
+          <li>
+            Take morning, midday and afternoon readings before checking the model. Repeat on another
+            day. Keep outliers and record possible causes.
+          </li>
+          <li>
+            Compare errors with your tape and compass precision. Retain the full CSV privately. The
+            anonymous summary omits site coordinates.
+          </li>
+        </ol>
+      </details>
       <div className="iActions">
         <button className="iOutline" onClick={() => window.print()}>
           <Printer />
@@ -177,6 +202,11 @@ export function Validation({ rows }: { rows: Checked[] }) {
               '°.'
             : 'No recorded measurements.'}{' '}
           Pole checks do not verify building heights or safety.
+        </p>
+        <p>
+          Use a level surface and a vertical pole. Record at least three clear tips at different
+          local times. Measure from base to tip clockwise from true north. Keep original
+          observations and repeat on another day.
         </p>
         <p>Notes and uncertainty ___________________________________________</p>
       </div>

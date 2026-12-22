@@ -52,10 +52,14 @@ const compare = ['Proposed', 'Swipe', 'Side by side'] as const
 type Overlay = 'Plan settings' | 'Study library' | 'Send layout to Atlas?' | 'Executive brief'
 export function Impact({
   atlas,
+  example,
+  homeRequest,
   leave,
   send,
 }: {
   atlas: Project
+  homeRequest: number
+  example: (p: Project) => void
   leave: (search?: boolean) => void
   send: (p: Project) => void
 }) {
@@ -97,6 +101,16 @@ export function Impact({
     )
     window.scrollTo(0, 0)
   }
+  useEffect(() => {
+    if (homeRequest > 0) {
+      tab(tabs[5])
+      runClock(null)
+      open(null)
+      showBrief(false)
+      showcase(false)
+      window.scrollTo(0, 0)
+    }
+  }, [homeRequest])
   const [revision, refresh] = useState(0)
   const [annualView, remember] = useState<StudyFile['annualView']>()
   const [brief, showBrief] = useState(false)
@@ -273,13 +287,21 @@ export function Impact({
     <div className={'impact' + (present ? ' presenting' : '')}>
       <header className="iHeader">
         <div className="iWrap">
-          <div className={decision ? 'iMark dBrand' : 'iMark'}>
+          <button
+            type="button"
+            aria-label={`ShadeWise ${decision ? 'Precision' : annual ? 'Intelligence' : 'Impact'} home`}
+            title="Home"
+            className={decision ? 'iMark dBrand' : 'iMark'}
+            onClick={() => {
+              if (present) void fullscreen()
+              go('overview')
+            }}
+          >
             <span className="iSymbol">
               <Sun />
             </span>
-            ShadeWise{' '}
-            <b>{decision ? 'Decision Intelligence' : annual ? 'Intelligence' : 'Impact'}</b>
-          </div>
+            ShadeWise <b>{decision ? 'Precision' : annual ? 'Intelligence' : 'Impact'}</b>
+          </button>
           <div className="iActions">
             {!present && (
               <>
@@ -388,6 +410,7 @@ export function Impact({
             checks={checks}
             settings={() => dialog('Plan settings')}
             explore={() => leave(true)}
+            example={example}
             key={revision}
             initial={annualView}
             remember={remember}
@@ -713,11 +736,11 @@ export function Impact({
                 </table>
               </div>
               <p>
-                Outdoor zone means use half-hour daylight samples, illustrative costs and uniform
-                occupancy. Exposure is measured in person-hours, not unique visitors. Overlapping
-                groups must be entered only once. The bounded search does not guarantee an optimum.
-                Confirm dimensions, heights, costs and safety in the field. No Google tiles are
-                included.
+                Outdoor zone means use five-minute daylight intervals, illustrative costs and
+                uniform occupancy. Exposure is measured in person-hours, not unique visitors.
+                Overlapping groups must be entered only once. The bounded search does not guarantee
+                an optimum. Confirm dimensions, heights, costs and safety in the field. No Google
+                tiles are included.
               </p>
               <div className="reportActions">
                 <button className="iPrimary" onClick={() => window.print()}>

@@ -150,6 +150,7 @@ function Dashboard({
   checks,
   settings,
   explore,
+  example,
   study,
   send,
   brief,
@@ -167,7 +168,9 @@ function Dashboard({
   const [target, setTarget] = useState(() =>
     String(
       initial?.target ??
-        Math.max(1, Math.floor(best(data.plans, c.budget, 'volume').annual / 1000) * 1000),
+        (p.place === 'Bengaluru, India · Synthetic campus'
+          ? 25000
+          : Math.max(1, Math.floor(best(data.plans, c.budget, 'volume').annual / 1000) * 1000)),
     ),
   )
   const [confirm, transfer] = useState(false)
@@ -306,6 +309,7 @@ function Dashboard({
           checks,
           settings,
           explore,
+          example,
           study,
           plan,
           data,
@@ -486,8 +490,8 @@ function Dashboard({
             </p>
             <p>
               The 40 × 28 grid per zone counts overlapping shadows once. We check occupied
-              half-hours in daylight, use local monthly offsets where available and give a dark
-              month zero gain. Existing trees stay fixed. This bounded search can miss better
+              five-minute midpoints in daylight, use local monthly offsets where available and give
+              a dark month zero gain. Existing trees stay fixed. This bounded search can miss better
               placements. Change months in Plan settings.
             </p>
           </details>
@@ -763,9 +767,9 @@ function Dashboard({
               </p>
             )}
             <p>
-              Half-hour daylight samples on level ground. Index = 50% mean + 50% minimum of eligible
-              zones’ annual shade relative to goal, capped per zone at 100%. This project metric
-              does not predict health outcomes.
+              Five-minute daylight samples on level ground. Index = 50% mean + 50% minimum of
+              eligible zones’ annual shade relative to goal, capped per zone at 100%. This project
+              metric does not predict health outcomes.
             </p>
             <div className="reportActions">
               <button className="iPrimary" onClick={() => window.print()}>

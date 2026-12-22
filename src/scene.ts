@@ -1,3 +1,4 @@
+import { supports } from './model/clearance.ts'
 import { massing } from './architecture.ts'
 import * as T from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
@@ -181,9 +182,10 @@ function structure(a: Item, preview: boolean) {
         box(root, w * 0.16, 0.48, d * 0.2, w * (0.1 + i * 0.22), h + 0.36, -d * 0.18, 0xf7f5ed)
   } else {
     const cols = Math.max(1, Math.round(w / 6))
-    for (let j = 0; j <= cols; j++)
-      for (const side of [-1, 1])
-        box(root, 0.155, h, 0.155, w * (j / cols - 0.5), h / 2, side * d * 0.5, 0x283638)
+    for (const pad of supports(a)) {
+      box(root, 0.155, h, 0.155, pad.x - a.x, h / 2, pad.y - a.y, 0x283638)
+      if (a.mount) box(root, 0.2, 0.24, d, pad.x - a.x, h - 0.17, 0, 0x283638)
+    }
     for (let i = 0; i < cols; i++) {
       const geo = new T.PlaneGeometry(w / cols, d, 12, 12)
       geo.rotateX(-Math.PI / 2)
@@ -360,7 +362,7 @@ export class Viewport {
         this.modelCache.delete(id)
       }
     for (const a of all) {
-      const key = [a.kind, a.w, a.d, a.h, a === preview].join('/')
+      const key = [a.kind, a.mount, a.w, a.d, a.h, a === preview].join('/')
       let entry = this.modelCache.get(a.id)
       if (entry?.key !== key) {
         if (entry) {

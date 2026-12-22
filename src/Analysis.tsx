@@ -34,7 +34,7 @@ export function Chart({
   jump?: (m: number) => void
 }) {
   const [hover, set] = useState<number | null>(null)
-  const selected = rows[Math.min(47, Math.round((hover ?? minute) / 30))]
+  const selected = rows[Math.min(47, Math.max(0, Math.floor((hover ?? minute) / 30)))]
   const y = (n: number | null) => 82 - (n ?? 0) * 77
   const x = (m: number) => (m / 1440) * 300
   const line = (key: 'plan' | 'base') => rows.map((r) => x(r.minute) + ',' + y(r[key])).join(' ')
@@ -47,12 +47,13 @@ export function Chart({
         role="img"
         onPointerMove={(e) => {
           const box = e.currentTarget.getBoundingClientRect()
-          set(Math.round(((e.clientX - box.left) / box.width) * 47) * 30)
+          set(Math.floor(((e.clientX - box.left) / box.width) * 48) * 30 + 15)
         }}
         onClick={(e) => {
           const box = e.currentTarget.getBoundingClientRect()
           jump?.(
-            Math.max(0, Math.min(47, Math.round(((e.clientX - box.left) / box.width) * 47))) * 30,
+            Math.max(0, Math.min(47, Math.floor(((e.clientX - box.left) / box.width) * 48))) * 30 +
+              15,
           )
         }}
       >

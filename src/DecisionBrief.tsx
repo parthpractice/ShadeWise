@@ -241,8 +241,8 @@ export function DecisionBrief({
             {p.context === false ? 'Building context is off. ' : ''}Confirm heights and roof shapes
             on site.
             <p>
-              Planning model only. Samples start every 30 minutes, excluding night. One extra square
-              metre shaded for one hour adds 1 m²·h. Seasonal dates are examples.{' '}
+              Planning model only. Each half-hour is sampled at its midpoint in daylight. One extra
+              square metre shaded for one hour adds 1 m²·h. Seasonal dates are examples.{' '}
               {outdoor
                 ? 'Both plans exclude permanent building bases from either scenario.'
                 : 'Includes ground beneath buildings.'}{' '}

@@ -28,6 +28,11 @@ export function ImpactSettings({
     p = study.project,
     areas = zones(p.site)
   const [error, setError] = useState('')
+  const [limits, setLimits] = useState(() => p.site.protectedAreas ?? [])
+  const locked =
+    p.place === 'Bengaluru, India · Synthetic campus' && p.site.width === 84 && p.site.depth === 54
+      ? 7
+      : 0
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const form = new FormData(e.currentTarget)
@@ -47,6 +52,7 @@ export function ImpactSettings({
       kind: String(form.get('kind')) as Species,
       spread: num('spread'),
       clear: form.has('clear'),
+      cantilever: form.has('cantilever'),
       uses: areas.map((_, i) => ({
         people: num('people' + i),
         start: num('start' + i),
@@ -59,11 +65,25 @@ export function ImpactSettings({
     try {
       if (!title || !validDate(date)) throw Error('Enter a project name and valid study date.')
       if (!next.openMonths?.some(Boolean)) throw Error('Choose at least one active month.')
-      checkInputs({ ...p, site: { ...p.site, date } }, next)
+      const protectedAreas = limits.map((z, i) =>
+        i < locked
+          ? z
+          : {
+              name: String(form.get('limitName' + i)).trim(),
+              x: num('x' + i),
+              y: num('y' + i),
+              w: num('w' + i),
+              d: num('d' + i),
+            },
+      )
+      checkInputs({ ...p, site: { ...p.site, date, protectedAreas } }, next)
       const offset = p.site.zoneId
         ? (offsetOn(date, p.site.zoneId) ?? p.site.offset)
         : p.site.offset
-      apply({ project: { ...p, title, site: { ...p.site, date, offset } }, settings: next })
+      apply({
+        project: { ...p, title, site: { ...p.site, date, offset, protectedAreas } },
+        settings: next,
+      })
     } catch (err) {
       setError((err as Error).message)
     }
@@ -233,8 +253,77 @@ export function ImpactSettings({
       </div>
       <label className="iCheck">
         <input type="checkbox" name="clear" defaultChecked={c.clear} />
-        Keep new trunks out of the central 70% of each zone’s width and depth
+        Increase trunk setback from 1 m to 1.5 m around all activities and exclusions
       </label>
+      <label className="iCheck">
+        <input type="checkbox" name="cantilever" defaultChecked={c.cantilever ?? false} />
+        Allow conceptual cantilevers on two posts along one long edge. Verify structural feasibility
+        and replace the illustrative canopy price.
+      </label>
+      <h3>Protected ground · {limits.length} areas</h3>
+      <p>
+        All activity zones exclude planting pits and post pads. Reserve paths, courts and utilities
+        here to also prevent roof overhangs. Use centre coordinates in metres east and south from
+        the north-west corner of the {p.site.width} × {p.site.depth} m site.
+      </p>
+      {locked > 0 && (
+        <p>
+          School exclusions ·{' '}
+          {limits
+            .slice(0, locked)
+            .map((z) => z.name)
+            .join(' · ')}
+        </p>
+      )}
+      {limits.map((z, i) =>
+        i < locked ? null : (
+          <fieldset key={i} className="iCols">
+            <legend>Exclusion {i + 1}</legend>
+            <label>
+              Area name
+              <input name={'limitName' + i} maxLength={42} required defaultValue={z.name} />
+            </label>
+            {(['x', 'y', 'w', 'd'] as const).map((k, j) => (
+              <label key={k}>
+                {['East', 'South', 'Width', 'Depth'][j]} (m)
+                <input
+                  type="number"
+                  name={k + i}
+                  required
+                  min={j < 2 ? 0 : 0.1}
+                  max={j % 2 ? p.site.depth : p.site.width}
+                  step="any"
+                  defaultValue={z[k]}
+                />
+              </label>
+            ))}
+          </fieldset>
+        ),
+      )}
+      <button
+        type="button"
+        className="iOutline"
+        disabled={limits.length >= 24}
+        onClick={() =>
+          setLimits([
+            ...limits,
+            {
+              name: 'Pedestrian route',
+              x: p.site.width / 2,
+              y: p.site.depth / 2,
+              w: 2,
+              d: p.site.depth,
+            },
+          ])
+        }
+      >
+        Add protected area
+      </button>
+      {limits.length > locked && (
+        <button type="button" className="iOutline" onClick={() => setLimits(limits.slice(0, -1))}>
+          Remove last area
+        </button>
+      )}
       <div className="iSubmit">
         {error && <p role="alert">{error}</p>}
         <button className="iPrimary">

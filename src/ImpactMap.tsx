@@ -1,3 +1,4 @@
+import { supports } from './model/clearance.ts'
 import { useId } from 'react'
 import { corners, contextShadows, shadow, type Polygon } from './model/geometry.ts'
 import { zones, type Item, type Rect } from './model/site.ts'
@@ -131,6 +132,7 @@ export function ImpactMap({
   cut = 0,
   showNames = true,
   numbered = false,
+  clearances = false,
 }: {
   study: StudyFile
   grown: Item[]
@@ -138,6 +140,7 @@ export function ImpactMap({
   cut?: number
   showNames?: boolean
   numbered?: boolean
+  clearances?: boolean
 }) {
   const id = 'i' + useId().replace(/[^a-zA-Z0-9]/g, '')
   const { items, site: s } = scaled(study)
@@ -202,6 +205,34 @@ export function ImpactMap({
           </g>
         )}
         {add && grown.map((a) => <ObjectPlan key={a.id} item={a} newWork />)}
+        {clearances && (
+          <g data-testid="protected-ground">
+            {s.protectedAreas?.map((z, i) => (
+              <rect
+                key={i}
+                {...box(z)}
+                fill="#bb4930"
+                fillOpacity=".22"
+                stroke="#9f281a"
+                strokeWidth={0.2 * u}
+                strokeDasharray={u * 0.65}
+              />
+            ))}
+          </g>
+        )}
+        {add &&
+          (clearances || numbered) &&
+          grown.flatMap((a) =>
+            supports(a, study.settings.clear).map((pad, i) => (
+              <rect
+                key={a.id + 'pad' + i}
+                {...box(pad)}
+                stroke="white"
+                strokeWidth={0.18 * u}
+                fill="#07383a"
+              />
+            )),
+          )}
         {!sun.light && <rect width={w} height={h} fill="#061b32" opacity=".68" />}
       </g>
     )

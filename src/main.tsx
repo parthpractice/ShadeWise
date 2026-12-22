@@ -1,3 +1,4 @@
+import { conflicts } from './model/clearance.ts'
 import { useState, useMemo, useRef, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
@@ -68,6 +69,11 @@ function App() {
       : 'atlas',
   )
   const impact = workspace === 'impact'
+  const [homeRequest, requestHome] = useState(0)
+  function home() {
+    requestHome((n) => n + 1)
+    switchView(true)
+  }
   function switchView(active: boolean) {
     switchTo(active ? 'impact' : 'return')
     window.scrollTo(0, 0)
@@ -167,6 +173,13 @@ function App() {
     edit(fit({ ...item, ...position }, s))
   }
   function change(a: Item) {
+    if (panel !== 'edit' && a.kind !== 'building') {
+      const blocked = conflicts(a, s)
+      if (blocked.length) {
+        edit(a)
+        return
+      }
+    }
     const items = p.proposal.some((i) => i.id === a.id)
       ? p.proposal.map((i) => (i.id === a.id ? a : i))
       : [...p.proposal, a]
@@ -217,6 +230,11 @@ function App() {
         <div hidden={!impact}>
           <Impact
             atlas={p}
+            homeRequest={homeRequest}
+            example={(project) => {
+              load(project)
+              switchView(false)
+            }}
             leave={(find) => {
               switchView(false)
               if (find) show('location')
@@ -231,7 +249,13 @@ function App() {
       {!impact && (
         <>
           <header className="appHeader">
-            <div className="brand">
+            <button
+              type="button"
+              aria-label="ShadeWise home"
+              title="Home"
+              className="brand"
+              onClick={home}
+            >
               <svg viewBox="0 0 38 38" width="34" height="34" aria-hidden="true">
                 <circle cx="19" cy="19" r="16" fill="#f9bd55" />
                 <path d="M1 16H37M1 21H37M1 26H37M1 31H37" stroke="#182228" strokeWidth="2.5" />
@@ -239,7 +263,7 @@ function App() {
                 <path d="m8 34 18-17 9 9" stroke="#f9bd55" fill="none" strokeWidth="3" />
               </svg>
               ShadeWise
-            </div>
+            </button>
             <button
               title="Workspace"
               aria-label={'Workspace · ' + p.title}

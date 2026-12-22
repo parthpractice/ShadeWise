@@ -34,7 +34,9 @@
 }
 @media (max-width: 370px) {
   .appHeader .brand {
-    display: none;
+    display: flex;
+    width: 26px;
+    padding: 0;
   }
   .appHeader .nav button {
     width: 30px;
@@ -1049,5 +1051,49 @@
   }
   .iReport tr {
     break-inside: avoid;
+  }
+}
+
+.appHeader button.brand,
+.impact .iHeader button.iMark {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  width: auto;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font-weight: 730;
+}
+.impact .iHeader button.iMark {
+  font-size: 22px;
+  gap: 7px;
+}
+.impact .iHeader button.iMark span.iSymbol {
+  display: grid;
+}
+.appHeader button.brand:hover,
+.impact .iHeader button.iMark:hover {
+  color: #ffcb6a;
+}
+.impact button.iMark:focus-visible,
+.appHeader button.brand:focus-visible {
+  outline: 3px solid #ffcc65;
+  outline-offset: 3px;
+}
+@media (max-width: 880px) {
+  .impact .iHeader button.iMark {
+    font-size: 16px;
+    gap: 4px;
+  }
+}
+@media (max-width: 370px) {
+  .appHeader button.brand {
+    max-width: 25px;
+    flex: none;
+  }
+  .appHeader .nav {
+    gap: 2px;
   }
 }
