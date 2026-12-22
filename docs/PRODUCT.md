@@ -1,4 +1,4 @@
-# ShadeWise Decision Intelligence · Product requirements
+# ShadeWise Precision · Product requirements
 
 A facilities manager or landscape planner needs to prioritise where a canopy or planting could improve a courtyard, school or civic space. The planner must be able to explain the trade-off to another stakeholder and keep a version of the assumptions behind the numbers.
 
@@ -39,3 +39,7 @@ The same assets must remain fixed across the full annual comparison. Planners ca
 ## Investment decisions
 
 Open into a working synthetic example with moving shadows, costs and activity coverage. Compare the same assets under explicit stress cases against a capital budget and person-hour target. Keep reserve previews reversible. Explain the limits of scenario counts. Provide numbered locations, itemised prices, upkeep, seasonal benefits, risks, phasing and optional user-entered field evidence. No approval, survey or temperature claims.
+
+## Precision requirements
+
+The school keeps the 25,000-hour ambition even if every tested option falls short. An interval comparison must flag changed threshold decisions. The site protects circulation, sports and road space and permits additional named no-build rectangles. Show support locations and identify designs requiring cantilever engineering. The logo restores the study overview from every workspace. Real-location examples identify their source and geometry assumptions. The field workflow starts blank and explains how to collect and report readings safely.

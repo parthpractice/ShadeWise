@@ -1,66 +1,39 @@
-# ShadeWise Decision Intelligence
+# ShadeWise Precision
 
-**Where should a school invest ₹2 lakh in shade, and what happens if its assumptions are wrong?**
+**Should a school spend ₹2 lakh on a shade plan that misses its target?**
 
-Compare fixed designs through the seasons. Find underserved activity zones, test the cost of delays or tree loss, then print a proposal for a facilities team.
+A fictional Bengaluru school asks for 25,000 additional shaded person-hours over 200 days. The original estimate looked promising. Rechecking the calculation at shorter intervals and excluding the court and paths changes the recommendation. The strongest affordable design tested adds about **15,601** hours. The smaller option saves **₹29,000** while retaining more than 99% of that benefit. Both fall short. The printed proposal explains why the school should revisit its brief before approving a purchase.
 
-![Interactive campus shadows and investment decision](docs/images/decision.png)
+![ShadeWise Precision opening view with campus shade, budget and two public examples](docs/images/decision.png)
 
 ## Start here
 
-1. **Open the planner.** Use the hosted project root or open **release/ShadeWise-Decision-Intelligence.html** in a built release. For a fresh clone, follow **Run from source** below. The synthetic Bengaluru example works without an account, network, key or upload.
-2. **Watch the shadows.** Switch between **Existing** and **Proposed** and play the clock. Select **Optimise my campus** to change attendance, schedule, prices and growth.
-3. **Stress-test the investment.** Open **Risk & resilience**. Compare the cheaper layout under a shorter calendar. Check what fits with a 15% price reserve.
-4. **Review the plan.** Open **Investment proposal** for numbered locations, quantities, risks and costs. Print a blank observation sheet from **Field checks**.
+1. Extract **ShadeWise-Precision-Demo.zip** and open **ShadeWise-Precision.html**, or use the hosted project root. The synthetic campus, Delhi monument and Boston aerial comparison operate offline. For a fresh clone, follow **Run from source** below.
+2. Compare **Existing** and **Proposed**, turn on **Clearances** and play the clock. Roof edges and planting space matter. Toggle the cantilever assumption under **Plan settings** and add no-build rectangles for a pedestrian route, court or utility.
+3. Open **Risk & resilience**. Change the target to 15,604 to see a decision that flips between five-minute and one-minute sampling. Restore 25,000. **Inspect this cost** compares a less expensive design.
+4. Open **Investment proposal** and print or save the three-page sample with its numbered plan, quantities, care costs, stress cases and remaining checks. The estimate is for planning. Confirm support and foundation feasibility, prices and local clearances with qualified professionals.
+5. Select the **ShadeWise logo** from any workspace to return to your overview without discarding the study. Try **Explore Delhi in 3D** or **Compare Boston in 3D**. Return to the previous Atlas project with Undo.
+6. Open **Field checks** and follow the [field guide](docs/FIELD-GUIDE.md). The sample contains no measured observations. Anonymous summaries are optional. Keep the original CSV and site details private.
 
-[Decision guide](docs/DECISION.md) · [Codex evidence](docs/EVIDENCE.md) · [Competition submission](docs/SUBMISSION.md) · [Requirements](docs/PRODUCT.md) · [Engineering plan](docs/PLAN.md)
+## What the school comparison reveals
 
-## What the example demonstrates
+| Year-five fixed design              | Installation | Annual care | Additional person-hours |
+| ----------------------------------- | -----------: | ----------: | ----------------------: |
+| Three trees and one cantilever      |    ₹1,55,500 |      ₹7,350 |                  15,601 |
+| One tree and one cantilever         |    ₹1,26,500 |      ₹4,850 |                  15,472 |
+| Study-day choice over the same year |    ₹1,41,000 |      ₹6,100 |                  15,350 |
 
-| Fixed design            | Installation | Added shaded person-hours per 200 days | At 199 days | Cases meeting both limits |
-| ----------------------- | -----------: | -------------------------------------: | ----------: | ------------------------: |
-| Five trees + one canopy |    ₹1,84,500 |                                 25,058 |      24,933 |                   2 of 11 |
-| Six trees + one canopy  |    ₹1,99,000 |                                 25,477 |      25,350 |                   4 of 11 |
+The first design gains 15,605 hours when checked at one-minute intervals on the same monthly dates. **Annual strategy → Check every date** produces 15,672 at five-minute intervals over all 365 dates, weighted to 200 use days. These differences measure numerical sensitivity. Real conditions may differ substantially. All locations, attendance, site dimensions and prices in the school case are illustrative.
 
-One fewer day takes the lower-cost option below 25,000 hours. A 15% price increase takes the six-tree option ₹28,850 over budget. These are estimates for a fictional site at year five. Scenario counts have no assigned probability. Confirm clearances, measured geometry and quotations before a purchase.
+The search compares 41 layouts in the supplied case, of which 33 fall within budget. It cannot guarantee a global optimum. No tested option reaches 25,000. At the original budget, none of the eleven stress cases for the selected layout meets both thresholds. Counts are not probabilities.
 
-![Budget safeguards and stress analysis](docs/images/resilience.png)
+![Risk comparison, time-step verification and lower-cost alternative](docs/images/resilience.png)
 
-The root and **decision.html** open the decision workspace. **intelligence.html** opens the annual view, **impact.html** opens the study-day comparison, and **atlas.html** opens the editor. The loopback Atlas launcher still opens its map workspace. Select **Impact studio → Overview** there.
+Read the [numerical review](docs/VERIFICATION.md). Explore the [decision guide](docs/DECISION.md), [annual planning](docs/INTELLIGENCE.md), [study-day workflow](docs/IMPACT.md), [operations](docs/OPERATIONS.md) and [submission checklist](docs/SUBMISSION.md). Run `node scripts/check-annual.mjs` after the production build and browser setup to reproduce the five-city synthetic comparison and Atlas transfer. The offline entry points **ShadeWise-Intelligence.html** and **ShadeWise-Impact.html** open the annual and study-day workspaces directly.
 
-## Annual planning companion
+## What Precision checks
 
-**How much shade can ₹2 lakh buy across a school year?** The offline planner evaluates fixed layouts using attendance, the path of the sun, installation costs and a Shade Equity Index. It shows what each choice means for the least-served activity zone.
-
-## Try the annual planner
-
-1. Open **release/ShadeWise-Intelligence.html** from the runnable release. No account or network is required for the synthetic Bengaluru example. For a source checkout, follow **Run from source** below. Use **/#intelligence** during development or **intelligence.html** on the hosted build.
-2. Switch between **Most hours**, **Shade equity**, **Weakest month** and **Priority hours**. Select a month and choose **Inspect map** to inspect the area, clock and proposed assets. **Check every date** replays both fixed layouts for the active calendar.
-3. Set a target of **25,000** extra person-hours in **Budget intelligence**. Preview the lowest tested spend, compare annual care, then open **Annual brief** to print the selected layout. The separate study-day workspace remains available in **Site comparison**.
-4. Change months, attendance, costs and growth in **Plan settings**. Use **Study library** to save locally or exchange a study file. Avoid sharing private plans.
-
-[Method, example results and recording instructions](docs/INTELLIGENCE.md) · [Checklist and paste-ready description](docs/SUBMISSION.md) · [Codex evidence](docs/EVIDENCE.md)
-
-![Annual alternatives and zone coverage for the illustrative school](docs/images/intelligence.png)
-
-The quick search estimates 25,477 additional person-hours over 200 use days at ₹1,99,000, compared with 23,733 for the April plan at the same price. Checking all 365 dates gives 25,465 and 23,833 respectively. These are modelled estimates for the synthetic case. A bounded search can miss better designs. The equity score describes zone coverage against a chosen goal and has no independent demographic or safety validation.
-
-## Impact study-day workspace
-
-**Where should a school spend ₹2 lakh on shade?** Compare options using attendance, time of day and maintenance costs. A plan that improves morning assembly can leave the lunch courtyard with less shade.
-
-## Open the offline school case
-
-1. Open **release/ShadeWise-Impact.html** in a modern browser. No sign-in, key, installation or network is needed. For a source checkout, use the build steps below. Open **impact.html** on a hosted release or **/#impact** in development.
-2. Compare **People first** with **Equal zones**. A fictional school in Bengaluru has three different activity schedules. Select the lunch area or change **Plan settings** to reflect your own assumptions.
-3. Use **Swipe** or **Side by side**, play the sun, and move the tree-age control from 0 to 15 years. Review costs, height sensitivity and the **Executive brief**. Use **Study library** to save, import or switch projects.
-4. Open the **3D editor** for detailed editing. In Atlas, choose **Impact studio → Study library → Use current Atlas site** to run a new investment comparison on another site. The original Atlas entry point is **release/ShadeWise.html**.
-
-[School walkthrough, financial assumptions and field method](docs/IMPACT.md) · [Competition checklist](docs/SUBMISSION.md) · [Test evidence](docs/EVIDENCE.md)
-
-![Bengaluru school with occupancy-weighted alternatives and editable budget](docs/images/impact.png)
-
-The school grounds, schedules, growth and costs are illustrative. The reference latitude is in Bengaluru. The simulation estimates additional shaded person-hours during occupied daylight. It cannot establish heat safety or structural feasibility.
+The [integration model](src/model/impact.ts) counts each occupied five-minute interval at its midpoint, applies duration and merges shade overlaps. The [clearance model](src/model/clearance.ts) excludes marked surfaces and checks support pads. Its named routes persist with the study. The [regressions](tests/precision.test.ts) include the earlier seven-asset design. The [browser tests](tests/precision.spec.ts) verify Home, exclusions and sensitive targets. Modelled canopy supports are conceptual. A cantilever may require different pricing and foundations from a four-post roof. The calculator assumes the entered price for either option.
 
 ## Make a decision with Atlas Pro
 
@@ -191,8 +164,8 @@ The offline file intentionally bundles the photo, city catalogue, Three.js and f
 - [Solar position](src/model/solar.ts) uses the Meeus-based NOAA solar calculator with Julian centuries, UTC year rollover, longitude, declination and the equation of time. Elevation and clockwise azimuth are calculated at the selected minute. Ten-minute bands approximate the timeline. Polar day and night are supported. Named city offsets are evaluated at 12:00 UTC for the chosen date. A single study day uses one offset and cannot represent a clock transition within the day.
 - [Geometry](src/model/geometry.ts) and [site rules](src/model/site.ts) use metres east and south from the northwest corner. Projection length is height divided by the tangent of elevation. A solid building includes its footprint and walls. For concave footprints the model combines the ground outline with projected wall faces. Interior courtyard holes are omitted. Trees use an opaque crown disc at 75% of their height. The canopy calculation uses a thin horizontal roof.
 - [Geographic context](src/world.ts) decodes up to four provider tiles on demand. [Three.js rendering](src/scene.ts) and [map interactions](src/Map.tsx) share an orthographic camera. The detailed appearance of walls, leaves and fabric is illustrative. Source photos can contain captured shadows that do not move. Only computed geometry contributes to the figures.
-- [Project calculations](src/model/project.ts) sample a union of shadow polygons once per cell. Instantaneous coverage uses a 384 × 240 grid, with 96 × 64 per zone. At least half means mostly shaded. The chart uses 144 × 96 and the heatmap 180 × 128. Night samples are blank in the CSV and excluded from the 09–17 average. The profile marker follows the nearest half hour. Ground under buildings counts towards coverage.
-- [Placement](src/model/placement.ts) checks a 9 × 7 lattice plus zone centres. It excludes overlapping object and mapped building bounds, calculates new shade after overlaps and scores the mean percentage-point increase equally across zones and selected daylight times. First tie wins. Roads, underground utilities, pedestrian safety and structural constraints are outside the model.
+- [Project calculations](src/model/project.ts) sample a union of shadow polygons once per cell. Instantaneous coverage uses a 384 × 240 grid, with 96 × 64 per zone. At least half means mostly shaded. The chart uses 144 × 96 and the heatmap 180 × 128. Night samples are blank in the CSV and excluded from the 09–17 average. The profile marker uses the midpoint of each half hour. Ground under buildings counts towards coverage.
+- [Placement](src/model/placement.ts) checks a 9 × 7 lattice plus zone centres and edges. It excludes overlapping object and mapped building bounds, calculates new shade after overlaps and scores the mean percentage-point increase equally across zones and selected daylight times. First tie wins. Roads, underground utilities, pedestrian safety and structural constraints are outside the model.
 - [Project library](src/Files.tsx) stores explicit local snapshots and validates imported v2 files. [Analysis and reporting](src/Analysis.tsx) export CSV and GeoJSON. Tree exports represent bounding rectangles. Local metric conversion is approximate. GeoJSON generation declines polar and date-line-crossing sites to avoid misleading geometry.
 
 Limits include 64 objects per plan, eight zones, site width 16–300 m, depth 12–300 m, design object heights 0.5–250 m, mapped height overrides 1–900 m above ground and above the building base, dates in 2000–2099 and offsets −12 to +14 in quarter hours. Very small features and low solar angles are less reliable. No surveying, heat prediction, weather, terrain, atmospheric refraction or leaf-transmission analysis is provided. Verify heights, dimensions and field conditions before committing funds.
@@ -211,6 +184,8 @@ Imported projects are bounded by file size, schema, counts, geometry, image data
 
 ## Publish a reviewed version
 
+The build creates **release/ShadeWise-Precision-Web.zip** for a static host. Its root contains index.html, four other entries, local assets, notices and a headers file for compatible hosts. The build checks every entry against the files in dist. For GitHub Pages the supplied workflow publishes dist directly. The demo ZIP contains the recording and reports and is separate from the website.
+
 Publishing exposes all tracked files and history, including source, tests, public geographic samples, screenshots and evidence. Review these before pushing. The original local commits use a project-only placeholder author. Check whether your competition account must be linked.
 
 1. Create an empty public GitHub repository named **ShadeWise**. Do not initialise it with additional files.
@@ -223,7 +198,7 @@ Publishing exposes all tracked files and history, including source, tests, publi
 
 3. Set **Settings → Pages → Source** to **GitHub Actions**.
 4. Open **Actions → Check and publish ShadeWise → Run workflow** on main. Pushes and pull requests check the build. A manual main run publishes after checks. The deployment job checks the root decision page and the annual entry. Download **ShadeWise-offline** from a successful main run for the portable build.
-5. Verify the public repository and deployment in a signed-out browser. Test the project root, map, annual case, risk tab and proposal. Copy the actual public URLs into the submission. For a publicly downloadable offline release, attach ShadeWise-Decision-Intelligence.html and ShadeWise-Decision-Intelligence-Demo.zip to a GitHub Release. Never upload credentials. GitHub Pages can host the keyless planning workspace only.
+5. Verify the public repository and deployment in a signed-out browser. Test the project root, map, annual case, risk tab and proposal. Copy the actual public URLs into the submission. For a publicly downloadable offline release, attach ShadeWise-Precision.html and ShadeWise-Precision-Demo.zip to a GitHub Release. Never upload credentials. GitHub Pages can host the keyless planning workspace only.
 
 ## Challenge evidence
 

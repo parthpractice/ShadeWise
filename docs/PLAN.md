@@ -83,3 +83,14 @@ Retain the earlier version. Match height records with independent geometry check
 6. **Document** the [decision guide](DECISION.md), pilot procedure and limitations.
 7. **Ship** offline HTML, sample proposal, field sheet, recording, portable package and evidence. External publication requires an account.
 8. **Automate** risk and print tests in the push and pull request workflow. Verify the decision entry on manual deployment.
+
+## Precision · 22 December 2026
+
+1. **Understand** why the school decision changes with shorter intervals and blocked activity areas.
+2. **Plan** a separate copy, preserve the previous release, and hold the budget and requested benefit fixed.
+3. **Build** midpoint integration, refined comparisons, setbacks, marked routes, consistent support geometry, Home buttons and two public examples.
+4. **Test** the previous layout, every new candidate, sensitivity warnings, field workflow, saved studies, responsive screens and printed proposal.
+5. **Review** the discrepancies, accessibility, offline operation, disclosures, dependency advisories and release contents.
+6. **Document** the revised recommendation, decision limits and genuine field-test procedure.
+7. **Ship** standalone HTML, public-host bundle, printable files, walkthrough and evidence. Public GitHub access requires the owner.
+8. **Automate** these regressions in the existing push and pull request checks. Verify the decision page after manual deployment.

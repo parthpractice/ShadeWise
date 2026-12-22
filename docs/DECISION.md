@@ -1,69 +1,60 @@
-# ShadeWise Decision Intelligence
+# ShadeWise Precision
 
-## A ₹2 lakh decision
+## The question for a school committee
 
-A fictional school in Bengaluru wants 25,000 extra shaded person-hours per year. A planner can recommend five trees and one canopy for ₹1,84,500 or add a sixth tree and spend ₹1,99,000. The lower price meets the original target by only 58 hours in the monthly estimate. Reducing 200 assumed days to 199 takes it below the target. The sixth tree gives a larger margin. Neither option covers a 15% installation increase within the original budget.
+A fictional Bengaluru school has ₹2,00,000 for installation. It asks for 25,000 additional shaded person-hours per year. A person-hour means one person in modelled shade for one hour. The same shadows matter more when the space is busy.
 
-### Try the case in two minutes
+**Hold the purchase for review.** The highest gain among the affordable designs we tested falls about 9,399 hours short. Increasing the search budget alone does not resolve the constraint in this candidate pool.
 
-1. Open **ShadeWise-Decision-Intelligence.html**. The included campus runs offline. Gold outlines mark new assets. Switch **Existing** and **Proposed**, play the clock and inspect the afternoon. The map time has no effect on the annual totals.
-2. Select **Analyse a campus**. Compare **Most hours** and **Shade equity**. Review the zone that gains least. The clock, objective and spending preview follow you to the annual screens. **Check every date** compares the selected design and the study-day design over all active dates.
-3. Under **Risk & resilience**, enter **25000**. Examine the base outcome, timetable change and tree loss. Compare the cheaper option using **Inspect this cost**. The selected spending limit controls which layout is shown. The configured study budget is used for all risk checks.
-4. Restore the study budget and try **Preview with reserve**. This selects the most hours at a limit of floor(budget × 100 / 115). That leaves room for a one-time 15% allowance rounded up to the next rupee. The reserve can reduce coverage. Review the shortfall before adopting a plan.
-5. Open **Investment proposal**. Match the numbered trees and canopy to the asset schedule, check care and funding and print or save a PDF. Export **Quantities CSV** for installation dimensions and unit prices. **Risk CSV** contains hours and expense margins. These CSVs omit location names and coordinates on Earth. Asset centres use local metre offsets.
-6. **Optimise my campus** opens the editable study assumptions. Change attendance, budget, growth, activity periods and use days, then recalculate. **Explore a location** opens Atlas search. Enter a public place only if you want to contact the optional map providers. After editing the site, select **Impact studio → Study library → Use current Atlas site → Overview**.
+| Design at year five                                  | Installation | Annual care | Added person-hours over 200 use days |
+| ---------------------------------------------------- | -----------: | ----------: | -----------------------------------: |
+| Three trees and one cantilever                       |    ₹1,55,500 |      ₹7,350 |                               15,601 |
+| One tree and one cantilever                          |    ₹1,26,500 |      ₹4,850 |                               15,472 |
+| April study-day choice, two trees and one cantilever |    ₹1,41,000 |      ₹6,100 |                               15,350 |
 
-### What the eleven cases mean
+Two more trees cost ₹29,000 initially and ₹2,500 more each year for an estimated 129 additional person-hours per year at age five. The cheaper alternative retains over 99% of the highest estimated benefit. Both need an engineer to check the concept, supports and price. Compare delivery options with the school before changing any target.
 
-All results below are estimates for the synthetic school at age five, apart from the planting case. Each design keeps the same positions. A person-hour is one person in modelled shade for one hour. The risk engine samples the 15th of each active month in the chosen study year, using local daylight half-hours. It averages the monthly estimates and multiplies by the number of use days. The optional daily replay is a separate check of sampling.
+## Demonstrate in two minutes
 
-| Case                               | Six trees and one canopy | Five trees and one canopy |
-| ---------------------------------- | -----------------------: | ------------------------: |
-| Expected conditions                |                   25,477 |                    25,058 |
-| Growth 20% slower                  |                   23,629 |                    23,364 |
-| Installation prices 15% higher     |                ₹2,28,850 |                 ₹2,12,175 |
-| All activities 30 minutes later    |                   23,359 |                    22,935 |
-| One fewer use day                  |                   25,350 |                    24,933 |
-| 190 use days                       |                   24,203 |                    23,805 |
-| Worst single tree loss             |                   23,512 |                    23,093 |
-| Lower buildings                    |                   25,652 |                    25,233 |
-| Taller buildings                   |                   25,375 |                    24,962 |
-| Planting size                      |                   18,494 |                    18,494 |
-| Combined pressure                  |                   20,584 |                    20,331 |
-| **Cases meeting hours and budget** |              **4 of 11** |               **2 of 11** |
+1. Open **ShadeWise-Precision.html**. Compare **Existing** and **Proposed**, play the clock and select **Clearances**. Red outlines protect the court, paths and road. Small dark squares mark proposed pits and pads.
+2. Open **Risk & resilience**. None of eleven scenarios satisfies both original constraints. Check the separate one-minute estimate. Use **Inspect this cost** for a cheaper alternative. Change the target to 15,000 to explore a different requirement, then restore 25,000. The reserve preview limits capital to allow for a 15% increase.
+3. Open **Investment proposal** for the numbered asset plan, quantities, annual upkeep, reserve, phasing, exclusions and verification needs. The report can be printed locally. The quantities and risk CSVs avoid Earth coordinates. Local metre offsets remain potentially sensitive.
+4. Click the **ShadeWise logo** to return to the overview. Open **Annual strategy → Check every date**. Watch the result change with finer calendar sampling. Switch to **Shade equity** and inspect the least-served zone.
+5. From home choose **Explore Delhi in 3D** for a published-height example, or **Compare Boston in 3D** for an actual MassGIS aerial with illustrative designs. Atlas Undo restores the previous scene. The Delhi geometry is simplified. Neither example proves the school case.
+6. For your own study, load an Atlas location, then choose **Impact studio → Study library → Use current Atlas site**. Edit site boundaries, attendance and local prices. Mark exclusions under **Plan settings**. The optional online providers may receive queries and map extents only on user action. Keep project files private.
 
-Hours are additional annual person-hours, rounded for display. The price-only row keeps the original shade. The combined row also includes that increase. Each case must meet the hours target and stay within the installation budget, using unrounded calculations. The count includes expected conditions. The cases are hand-selected and correlated, with no assigned incidence, so the count is not a probability, reliability certification or forecast. Compare the denominators when asset types differ.
+## Why the estimate changed
 
-- **Growth and loss.** Multiply the growth rate by 0.8. The planting case uses age zero. Test each tree separately as absent for the whole year and report the greatest annual loss. The installation cost is retained. The asset number corresponds to the printed schedule. Existing trees are held fixed.
-- **Calendar and timing.** Test one fewer day and 95% of the assumed days rounded down, minimum one. Skip duplicates. A half-hour delay moves the complete occupied window of every active group without changing its duration. Omit the timing case if it would cross midnight.
-- **Height.** Change locally drawn building heights and inferred context by the configured variation in each direction. Retain entered, published and tagged context heights. Each test recalculates existing shade at the same changed heights before measuring extra benefit.
-- **Combined pressure.** Apply the shorter calendar, slower growth, later activities and higher prices together where applicable. Tree failure, planting size and height changes are separate. Omit unavailable cases and explain the exclusions.
-- **Money.** The reserve is 15% of capital once. Ongoing care is separate. One-, five- and ten-year estimates use constant prices with no discounting, escalation, mortality replacement or contingency on care. Obtain site-specific quotes.
+The earlier version represented an entire half-hour with its starting instant. A fixed legacy layout that appeared to supply 25,477 extra hours falls below 25,000 when evaluated more often. The current search uses five-minute midpoints, including fractional minutes. Each observation contributes its actual duration. Shared shade counts once. Dark intervals add no benefit. Occupants are distributed uniformly over the outdoor part of each zone using a 40 × 28 grid.
 
-### Why a planner might change the recommendation
+The year-five layout stays fixed. The quick calculation uses the 15th of every active month with equal monthly weights. The reference year is 2026. Annual use is 200 equivalent school days. The model does not know the exact attendance calendar or weather.
 
-The sixth tree increases the base estimate by roughly 419 person-hours a year. It requires another ₹14,500 initially and ₹1,250 a year in care. A planner who expects 190 use days can see that the lowest tested design meeting 25,000 hours under that calendar costs ₹2,24,000. A school unable to increase capital should choose which activities to prioritise and examine available temporary shade. The current optimiser can miss better layouts. The application cannot approve construction.
+| Check of the same new layout               | Additional annual person-hours |
+| ------------------------------------------ | -----------------------------: |
+| Monthly dates, five-minute midpoints       |                         15,601 |
+| Monthly dates, one-minute midpoints        |                         15,605 |
+| Every calendar date, five-minute midpoints |                         15,672 |
 
-The Shade Equity Index averages a zone attainment mean and its minimum, giving each half of the score. Each zone's mean occupied daylight coverage is divided by the target and capped at 100%. Empty or unobservable zones are excluded. With no usable observations the index is unavailable. It measures spatial service in the selected zones. It has no independent demographic or health validation.
+The first two rows isolate interval choice. The first and last isolate calendar sampling. On the risk and proposal screens a target crossing or a difference greater than the larger of one hour and 1% of the base estimate triggers a review warning. This is a project decision rule. It provides neither a confidence interval nor evidence of field accuracy. Five-minute estimates drive the candidate ranking and stress cases. The one-minute calculation checks the base case.
 
-### Field evidence and pilot feedback
+## Feasibility and risk
 
-1. Obtain permission to use the site. Confirm its coordinates, clock and local date. Use **Field checks → Print field sheet** or the included blank sheet. Do not treat the school demo coordinates as your own location.
-2. Measure a known vertical pole on level ground in clear sunlight. Record height, length from base to shadow tip, true-north bearing, date and time. Repeat at three distinct times. Note uncertainty and obstructions. Avoid collecting identifiable photos, names or private addresses.
-3. Enter genuine readings in **Field checks**. Review absolute differences in metres and degrees. The bearing calculation follows the shorter angular arc. The sheet reports a mean, maximum length error and number of distinct times. A pole checks solar projection only. It does not establish real neighbourhood building heights, school attendance or thermal safety.
-4. Export before changing the study or closing the page. The original field CSV contains exact coordinates. **Anonymous summary** omits coordinates and names but retains times. The proposal includes aggregate errors only if selected. Measurements remain in this session and are excluded from saved studies.
-5. Let a facilities planner try the decision without coaching. Ask which assumption could reverse their decision. **Get feedback from a planner** supports a local text export after explicit consent. Clear identifying details before sharing anything. Feedback is excluded from proposals and is lost when leaving the tab. No observations or endorsements were supplied with this release.
+All 41 distinct tested layouts include the baseline, alternatives and prefixes. Of these, 33 fit the original budget. The search uses a finite grid and perimeter positions. Other designs may perform better. A tree reserves its mature crown against other assets, building bounds and site edges. The square pit extends 1 m each way or 1.5 m with the extra setback. Activity zones exclude pits and 1 × 1 m post pads. Protected rectangles exclude pits and entire roofs. The example reserves seven areas including the playing surface. Existing objects are context and may themselves require review.
+
+A conventional roof uses four pads. The optional 12 × 8 m cantilever uses two pads 0.5 m inside one long edge. The price is an illustration. No structural, wind-load, foundation, accessibility or utility survey has been performed. Disable the cantilever option to examine a conventional-only search. Additional route rectangles can be saved with a study.
+
+Stress scenarios cover expected conditions, slower growth, installation inflation, later occupancy, one fewer use day, shorter calendar, the worst single-tree loss, lower and taller contextual buildings, installation age and combined pressure. Inapplicable cases are omitted. Each case compares its own baseline. Counts are scenarios, not probabilities. Installation allowances are separate from recurring care and apply once. Costs assume constant prices. The Shade Equity Index gives half the score to mean goal attainment and half to the least-served eligible zone, capped at the goal. It is a planning measure with no demographic or health validation.
+
+## Field evidence
+
+There are no measured school observations. Print the blank field worksheet. Follow FIELD-GUIDE.md to record actual measurements. User-entered pole errors are optional in the proposal and cannot validate neighbourhood heights, occupancy or cooling. Private feedback is excluded from proposals.
 
 ## Verification and delivery
 
-From a source checkout follow [setup and publication](../README.md). The [model tests](../tests/risk.test.ts) independently reproduce tree loss and timing changes. [Browser tests](../tests/decision.spec.ts) cover offline navigation, change of objective, eligibility, privacy choices, print page counts and accessibility. Read the [annual methodology](INTELLIGENCE.md), [field and growth guide](IMPACT.md) and [Google viewer restrictions](GOOGLE-3D.md) for companion tools.
-
-After building with Chromium and Playwright FFmpeg installed, run these commands to reproduce the sample proposal, observation sheet, offline recording and verified demonstration archive.
+See the [field guide](FIELD-GUIDE.md), [annual method](INTELLIGENCE.md), [precision regression tests](../tests/precision.test.ts), [browser checks](../tests/precision.spec.ts) and [submission checklist](SUBMISSION.md). Recreate the sample PDF and walkthrough after a successful production build, with local Playwright Chromium and FFmpeg installed.
 
 ```powershell
 node scripts/sample-decision.mjs
 node scripts/record-decision.mjs
 node scripts/package-decision.mjs
 ```
-
-The first command updates the two synthetic screenshots in docs/images. Browser or font changes can affect page breaks. The school sample is checked at three A4 pages and the blank sheet at one. Long names or custom layouts can require additional pages.

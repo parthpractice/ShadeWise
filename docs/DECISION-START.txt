@@ -1,9 +1,10 @@
-SHADEWISE DECISION INTELLIGENCE
+SHADEWISE PRECISION
 
-1. Extract the ZIP and open ShadeWise-Decision-Intelligence.html in a current browser.
-2. Switch Existing and Proposed, then press Play shadows. The illustrated Bengaluru campus works offline.
-3. Open Risk & resilience. Compare the 25,000-hour target and ₹2 lakh budget. Try Inspect this cost and Preview with reserve.
-4. Open Investment proposal and use Print / Save PDF. The included school proposal is a sample. The field sheet is blank for genuine measurements.
-5. Use Plan settings to replace assumptions. Annual strategy compares the months. Study library stores a local copy. Optional map searches contact external providers only on request.
+1. Extract the ZIP, then open ShadeWise-Precision.html in a current browser. The school and two public examples work offline.
+2. Switch Existing and Proposed. Select Clearances, then play the shadow clock. The school is fictional.
+3. The best tested design within ₹2 lakh falls short of 25,000 extra person-hours. See Risk & resilience for the one-minute check and the lower-cost comparison.
+4. Open Investment proposal for the three-page printout. The roof needs structural review. No investment has been approved.
+5. Click the ShadeWise logo from any workspace to return home. Try the Delhi monument or Boston aerial. Explore a location contacts optional providers only when you initiate an online action.
+6. Print the blank field sheet and read FIELD-GUIDE.md before measuring. DECISION.md explains calculations, assumptions and limitations.
 
-See DECISION.md for assumptions and the captioned walkthrough for a short demonstration. This is a planning estimate. Confirm prices, geometry, planting clearances and safety on site.
+The accompanying captioned walkthrough shows the running application. No account, map key or network is required for this demonstration.

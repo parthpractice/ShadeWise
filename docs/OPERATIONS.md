@@ -34,6 +34,6 @@ A missing network layer does not prevent opening a saved project or using a loca
 
 Use the [Impact guide](IMPACT.md) to run the public demonstration. For a real engagement, record attendance in aggregate, check the opening hours and available area, confirm quotes for care as well as installation, and compare both the mean plan and priority-zone plan. Obtain site consent before collecting measurements. Retain the comparison export, the assumptions and any permitted field readings separately. Never upload a client study, a precise field location or a credential to the public example.
 
-## Decision Intelligence field pilot
+## Precision field pilot
 
-Use the [investment guide](DECISION.md). Agree on attendance, shaded activities and acceptable trade-offs. Print the observation sheet and obtain permission for site work. Report measurements separately from model scenarios. Ask a planner which option they would choose and which uncertainty matters most. Keep feedback and private data out of the public repository. Use the fictional demonstration for competition materials.
+Use the [investment guide](DECISION.md). Agree on attendance, shaded activities and acceptable trade-offs. Read the [field test guide](FIELD-GUIDE.md). Print the observation sheet and obtain permission for site work. Report measurements separately from model scenarios. Ask a planner which option they would choose and which uncertainty matters most. Keep feedback and private data out of the public repository. Use the fictional demonstration for competition materials.

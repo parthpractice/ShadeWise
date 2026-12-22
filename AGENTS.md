@@ -13,3 +13,5 @@
 - For Intelligence, keep one layout fixed across dates. Preserve daily and annual checks, explicit missing samples, deterministic ties and the separate capital and care figures. Update the Bengaluru guide and tests together when model results change. Check the standalone annual planner, accessibility, exports and 3D transfer.
 
 - Keep Decision Intelligence offline-first. Check thresholds on unrounded values and compare the same coordinates across dates. Report only applicable scenarios. Keep private feedback out of saved studies. Test printed pages, mobile navigation and earlier entry points before release.
+
+- Precision uses five-minute midpoint integration for occupied hours. Preserve duration weighting in exports and test fixed layouts against one-minute integration. Exercise the original failing example. Do not lower the school requirement to force a pass. Check every proposed pad against every activity and reserve the full roof over no-build areas. Match post positions in the model, diagram, 3D view and schedule. Test mouse and keyboard access to Home. Keep site measurements separate from synthetic fixtures.

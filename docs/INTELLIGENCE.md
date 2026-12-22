@@ -17,32 +17,18 @@ Open **ShadeWise-Intelligence.html** in a current browser. Choose **Annual strat
 
 ## Bengaluru example
 
-The 2026 study uses the 15th of each month, local time in Asia/Kolkata, a 40% shade goal and year-five trees. Inputs are 240 people at assembly, 144 at lunch and 72 at pickup for 90 minutes each. A person-hour means one person in modelled shade for one hour, or two for half an hour. Gains compare each design with the existing site. Attendance is assumed uniform across usable zone area.
-
-| Fixed layout       | Installation | Extra person-hours per 200 days | Lowest monthly gain per day | Shade Equity Index |
-| ------------------ | -----------: | ------------------------------: | --------------------------: | -----------------: |
-| Existing site      |           ₹0 |                               0 |                           0 |               25.3 |
-| April People first |    ₹1,99,000 |                          23,733 |                       100.3 |               51.6 |
-| Most hours         |    ₹1,99,000 |                          25,477 |                       113.8 |               66.5 |
-| Shade equity       |    ₹1,99,000 |                          24,696 |                       118.8 |               66.9 |
-| Priority hours     |    ₹1,99,000 |                          24,302 |                       109.6 |               51.6 |
-
-The annual hours choice improves the monthly estimate by about **1,744 person-hours** at the same installation cost. There is a trade-off. Assembly shade falls from about 31% in the study-day layout to about 22.5%, while lunch increases from about 13% to about 30%. The lowest tested spend reaching 25,000 hours is ₹1,84,500 for five trees and one canopy. It yields about 25,058 hours and requires ₹9,850 per year for care at these rates. The original capital limit has ₹15,500 remaining.
-
-The independent 365-date replay estimates 25,465 extra person-hours for the annual hours choice and 23,833 for the April choice. The difference between those estimates is about 1,632 hours. The quick estimate for the annual choice is about 12 hours higher than the replay. Agreement checks sampling for this example only. It provides no evidence about actual shade on an unsurveyed site.
+With the fictional campus and 200 occupied days in 2026, the year-five annual design has three trees and one cantilever, ₹1,55,500 upfront and ₹7,350 annual upkeep. The estimate is 15,601 additional person-hours. The study-day choice has two trees, one cantilever, ₹1,41,000 upfront and 15,350 extra annual hours. The 365-date replay estimates 15,672 and 15,424 respectively. At the same budget the equity objective estimates 15,561 hours. The goal of 25,000 remains out of reach for the tested options. Set a different goal of 15,000 to explore the ₹1,26,500 alternative. See the [school decision](DECISION.md) for stress cases, convergence and site limitations.
 
 ## How the search works
 
-- A fixed 9 × 6 lattice plus five positions per zone generates candidates. Reserve mature crown clearance and check bounds, existing objects, mapped building boxes and previously selected assets. The search respects the 64-object limit and adds up to eight objects. Keep-out settings protect the centre of each zone from new trunks.
-- The model samples each active half-hour at its start and counts daylight on usable ground with a 40 × 28 mask per zone. It merges overlapping shadows. It uses the site’s time zone and checks a fresh offset on each date, or uses a fixed UTC offset if the site has no named zone. One offset applies to each date, including clock-change days.
-- The fast search pools all active monthly dates. Greedy passes compare attendance, priority, zone attainment, equal-zone gains and single asset types. Some passes also rank gain per rupee. Single-month alternatives, lower-cost prefixes, the existing site and the original study-day option enter the same pool. Identical positions are counted once. The example tests 240 distinct layouts, including those above the study budget. Ranking only considers affordable options.
-- **Most hours** uses unweighted person-hours. **Weakest month** maximises the lowest active monthly gain. **Priority hours** applies the configured weights and triples the focus zone. **Shade equity** uses the index below. For tied scores the planner prefers more actual hours, then lower cost, then a stable coordinate key. No global optimum is claimed.
-- Active months receive equal shares of the annual use days. A month with no occupied daylight contributes zero hours. Closed months are excluded and can still be inspected. The date replay also weights months equally and averages all their dates, including weekends, before applying annual use days. It checks the chosen plan and the study-day comparison without reranking the pool. It accounts for leap years. It cannot recreate daily attendance, exact holidays or weather.
-- Solar angles come from the chosen study year. Only proposed trees age. The design age sets one fixed size for the entire simulation. The earlier **Costs & growth** tab models a separate study-day plan and repeats that day as trees grow. Use the **Annual brief** for the annual layout.
+- A 9 × 6 lattice and zone-perimeter points provide candidate locations. Long schedules above 1,200 occupied zone-minutes use a reduced perimeter set to bound memory use. A mature tree crown must fit the site and avoid buildings and other assets. Pits and post pads stay off activities. The full roof stays off protected routes and courts. Manual checks are still needed for roots and utilities.
+- The optimiser compares fixed positions on the 15th of each active month, with equal weight per month and the local UTC offset for each date. Sampling uses five-minute midpoints. Each occupied zone has a 40 × 28 grid with overlaps counted once. The full calendar replay rebuilds each date and gives each active month the same weight. It does not change the assumed number of days.
+- Greedy passes compare aggregate hours, priorities, equity, equal-zone gains and individual asset types. Some rank gain per rupee. Monthly alternatives, their prefixes, the baseline and study-day selection enter a common deduplicated pool. No global optimum is claimed. Ties use extra hours, cost and a stable coordinate key.
+- Risk checks compare the five-minute base estimate against a fresh one-minute calculation. Calendar replay and temporal refinement measure different sources of numerical variation. Neither verifies field performance.
 
 ## Shade Equity Index
 
-For each zone with usable occupied daylight, average shade across all its active half-hours. Divide by the chosen shade goal and cap at 100%. Give half the index to the average of these zone scores and half to the lowest. A zone exceeding the goal cannot compensate indefinitely for a poorly served one.
+For each zone with usable occupied daylight, average shade across all its active five-minute intervals. Divide by the chosen shade goal and cap at 100%. Give half the index to the average of these zone scores and half to the lowest. A zone exceeding the goal cannot compensate indefinitely for a poorly served one.
 
 For example, with a 40% target, 40% and 20% shade give attainment scores of 100 and 50. The index is half of 75 plus half of 50, or 62.5. Zero shade yields zero. If no zone is eligible, the score is unavailable. Persistent darkness, zero attendance and fully blocked ground are excluded and shown as missing. One eligible zone measures attainment alone. This project-defined index measures service across marked zones. It has no independent demographic, medical or regulatory validation.
 
