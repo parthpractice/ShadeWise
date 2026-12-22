@@ -186,3 +186,11 @@ Preserved Decision Intelligence at ab50f20, including an independent Git bundle 
 The reviewed seven-asset layout failed the refined target test. Replaced half-hour start samples in the impact and annual calculation with five-minute midpoints, weighted observations by duration and added a one-minute check for each base design in risk analysis. Atlas profiles use 30-minute midpoints and retain instantaneous clock controls. A first strict search excluded roof supports within the lunch area. Added an explicit opt-in cantilever assumption with named support edges, engineering warnings and visible pads. Protected all seven school surfaces, mature crowns, new planting pits and footings. No field measurements were available.
 
 Rechecked all 41 generated layouts. Of these, 33 fit the installation cap. The best affordable result changed to 15,601 additional person-hours. The same layout gives 15,605 at one-minute resolution and 15,672 with a full calendar replay. The 25,000 target remains unmet. A smaller design at ₹1,26,500 delivers 15,472 estimated hours.
+
+### Navigation, field evidence and handoff · 22 December 2026
+
+Both original marks were static. The new Home buttons restore the overview from Atlas, annual, proposal, risk and study-day screens while retaining the current study. The school now shows an unmet target. A control overlays protected surfaces and pads. Added a real Boston aerial comparison and a simplified Delhi tower based on a published height. No field readings were supplied. Added a numbered field procedure, a blank sheet and steps for reporting error privately.
+
+Updated the field protocol, investment report, video, competition text, deployment instructions and verification note. Generated three proposal pages and one blank worksheet. Reviewed the desktop and mobile opening, risk comparison, print layouts and representative frames. The local site archive has 18 entries, the Pro package has 22 and the separate demonstration has eight. A public repository, live deployment, external survey and submission receipt remain unverified.
+
+After addressing the browser regressions, the final local run passed 90 Node tests and all 50 Chromium checks. No working tree changes were made to the previous edition.
