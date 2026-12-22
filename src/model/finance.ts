@@ -1,4 +1,4 @@
-import { type Portfolio, type ImpactResult } from './impact.ts'
+import { stepMinutes, type Portfolio, type ImpactResult } from './impact.ts'
 import type { Inputs } from './impactConfig.ts'
 import { clock } from './brief.ts'
 
@@ -27,7 +27,7 @@ export function horizonCosts(
 }
 export function reportCSV(plan: Portfolio, c: Inputs, date: string, display: ImpactResult) {
   return [
-    'mode,date,tree_age_years,zone_1_based,local_time,attendance,priority_weight,extra_focus_factor,target_pct,before_pct,after_pct,extra_person_hours,extra_zone_m2_hours,installation_inr,annual_care_inr,5_year_inr,10_year_inr',
+    'mode,date,tree_age_years,zone_1_based,interval_start_local,interval_minutes,attendance,priority_weight,extra_focus_factor,target_pct,before_pct,after_pct,extra_person_hours,extra_zone_m2_hours,installation_inr,annual_care_inr,5_year_inr,10_year_inr',
     ...display.readings.map((r) =>
       [
         plan.mode,
@@ -35,14 +35,15 @@ export function reportCSV(plan: Portfolio, c: Inputs, date: string, display: Imp
         display.year,
         r.zone + 1,
         clock(r.minute),
+        stepMinutes,
         c.uses[r.zone].people,
         c.uses[r.zone].weight,
         c.focus === r.zone ? 3 : 1,
         c.goal,
         (100 * r.before).toFixed(2),
         (100 * r.after).toFixed(2),
-        ((r.added * c.uses[r.zone].people) / 2).toFixed(3),
-        (r.area / 2).toFixed(3),
+        ((r.added * c.uses[r.zone].people * stepMinutes) / 60).toFixed(3),
+        ((r.area * stepMinutes) / 60).toFixed(3),
         plan.cost.upfront,
         plan.cost.annual,
         plan.cost.five,

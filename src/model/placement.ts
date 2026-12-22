@@ -1,6 +1,7 @@
 import { createItem, limit, round, zones, type Site, type Item, type Rect } from './site.ts'
 import { coverage, shadow, contextShadows } from './geometry.ts'
-import { sunAt, type Sun } from './solar.ts'
+import { permitted } from './clearance.ts'
+import { intervalSun, type Sun } from './solar.ts'
 
 const overlaps = (a: Rect, b: Rect) =>
   Math.abs(a.x - b.x) < (a.w + b.w) / 2 - 1e-8 && Math.abs(a.y - b.y) < (a.d + b.d) / 2 - 1e-8
@@ -11,7 +12,7 @@ export type Suggestion = {
   samples: number
   window: boolean
 }
-/** Compare a 6 × 4 m canopy on a 9 × 7 lattice plus zone centres.
+/** Compare a 6 × 4 m canopy on a 9 × 7 lattice plus zone centres and edges.
  * Score mean gain in activity-zone coverage. Keep the first position on ties. */
 export function suggest(
   items: Item[],
@@ -22,7 +23,9 @@ export function suggest(
 ): Suggestion | null {
   if (items.length >= limit) return null
   const light = (
-    window ? Array.from({ length: 16 }, (_, i) => sunAt({ ...s, minute: 540 + i * 30 })) : [sun]
+    window
+      ? Array.from({ length: 16 }, (_, i) => intervalSun({ ...s, minute: 540 + i * 30 }, 30))
+      : [sun]
   ).filter((v) => v.light)
   if (!light.length) return null
   const base = createItem('canopy', id, s)
@@ -56,13 +59,26 @@ export function suggest(
       })
     }
   candidates.push(...areas)
+  for (const z of areas)
+    for (const side of [-1, 1])
+      for (const t of [-0.4, -0.2, 0, 0.2, 0.4]) {
+        candidates.push(
+          { x: z.x + (side * (z.w + base.w)) / 2, y: z.y + t * z.d },
+          { x: z.x + t * z.w, y: z.y + (side * (z.d + base.d)) / 2 },
+        )
+      }
+  const seen = new Set<string>()
   let best: Item | undefined,
     gain = 0,
     tested = 0
   for (const { x, y } of candidates) {
     const item = { ...base, x: round(x), y: round(y) }
-    if (x < 3 || y < 2 || x > s.width - 3 || y > s.depth - 2) continue
+    if (item.x < 3 || item.y < 2 || item.x > s.width - 3 || item.y > s.depth - 2) continue
+    const key = item.x + '/' + item.y
+    if (seen.has(key)) continue
+    seen.add(key)
     if ([...items, ...footprints].some((a) => overlaps(a, item))) continue
+    if (!permitted(item, s)) continue
     tested++
     let extra = 0
     for (let t = 0; t < light.length; t++) {

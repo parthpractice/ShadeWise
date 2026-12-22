@@ -1,3 +1,4 @@
+import { campusLimits } from './clearance.ts'
 import {
   bounds,
   fit,
@@ -13,7 +14,7 @@ import {
 } from './site.ts'
 import { supportsHeight } from './heights.ts'
 import { validLandmark } from './landmarks.ts'
-import { inRange, sunAt } from './solar.ts'
+import { inRange, sunAt, intervalSun } from './solar.ts'
 import { contextShadows, coverage, shadow, corners } from './geometry.ts'
 
 export type Surface = { image: string; span: number; depth: number }
@@ -185,7 +186,17 @@ export function resize(p: Project, s: Site): Project {
   const adjust = (a: Item) => fit({ ...a, x: round(a.x * rx), y: round(a.y * ry) }, s)
   return {
     ...p,
-    site: { ...s, regions },
+    site: {
+      ...s,
+      regions,
+      protectedAreas: p.site.protectedAreas?.map((z) => ({
+        ...z,
+        x: z.x * rx,
+        y: z.y * ry,
+        w: z.w * rx,
+        d: z.d * ry,
+      })),
+    },
     proposal: p.proposal.map(adjust),
     baseline: p.baseline.map(adjust),
   }
@@ -232,9 +243,26 @@ export function parseProject(text: string): Project {
       !Array.isArray(s.regions) ||
       !s.regions.length ||
       s.regions.length > 8 ||
-      !s.regions.every((z) => validZone(z, s))
+      !s.regions.every((z) => validZone(z, s)) ||
+      (s.protectedAreas !== undefined &&
+        (!Array.isArray(s.protectedAreas) ||
+          s.protectedAreas.length > 24 ||
+          !s.protectedAreas.every((z) => z && validZone(z, s))))
     )
       throw Error()
+    if (
+      p.source === 'grid' &&
+      p.place === 'Bengaluru, India · Synthetic campus' &&
+      s.width === 84 &&
+      s.depth === 54
+    ) {
+      const fixed = campusLimits()
+      const extras = (s.protectedAreas ?? []).filter(
+        (r) => !fixed.some((z) => r.x === z.x && r.y === z.y && r.w === z.w && r.d === z.d),
+      )
+      if (extras.length + fixed.length > 24) throw Error()
+      s.protectedAreas = [...fixed, ...extras]
+    }
     if (p.source === 'boston' && (s.lat !== plazaLocation.lat || s.lon !== plazaLocation.lon))
       throw Error()
     for (const items of [p.baseline, p.proposal]) {
@@ -286,7 +314,7 @@ export function exposure(items: Item[], site: Site) {
     cells = new Uint8Array(w * h)
   let samples = 0
   for (let minute = 540; minute < 1020; minute += 30) {
-    const sun = sunAt({ ...site, minute })
+    const sun = intervalSun({ ...site, minute }, 30)
     if (!sun.light) continue
     samples++
     coverage(
@@ -303,7 +331,7 @@ export type Sample = { minute: number; elevation: number; base: number | null; p
 export function dayProfile(p: Project): Sample[] {
   const { site: s } = p
   return Array.from({ length: 48 }, (_, i) => {
-    const minute = i * 30,
+    const minute = i * 30 + 15,
       sun = sunAt({ ...s, minute })
     const context = contextShadows(s, sun)
     const union = (items: Item[]) =>
@@ -328,7 +356,9 @@ export function csv(rows: Sample[], p: Project) {
     ...rows.map((r) =>
       [
         p.site.date,
-        String(Math.floor(r.minute / 60)).padStart(2, '0') + ':' + (r.minute % 60 ? '30' : '00'),
+        String(Math.floor(r.minute / 60)).padStart(2, '0') +
+          ':' +
+          String(r.minute % 60).padStart(2, '0'),
         p.site.offset,
         r.elevation.toFixed(2),
         r.base === null ? '' : (r.base * 100).toFixed(2),
@@ -383,6 +413,7 @@ export function geojson(p: Project) {
     features: [
       feature({ ...bounds(s), name: p.title }, 'site'),
       ...zones(s).map((z) => feature(z, 'zone')),
+      ...(s.protectedAreas ?? []).map((z) => feature(z, 'exclusion')),
       ...p.baseline.map((a) => feature(a, 'baseline')),
       ...p.proposal.map((a) => feature(a, 'proposal')),
     ],

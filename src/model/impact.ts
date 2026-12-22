@@ -8,7 +8,8 @@ import {
   type StudyFile,
 } from './impactConfig.ts'
 import { coverage, corners, contextShadows, shadow, type Polygon } from './geometry.ts'
-import { sunAt, type Sun } from './solar.ts'
+import { permitted } from './clearance.ts'
+import { intervalSun, type Sun } from './solar.ts'
 import { limit, round, zones, type Site, type Item } from './site.ts'
 import { origin } from './heights.ts'
 import { solids } from './landmarks.ts'
@@ -65,7 +66,9 @@ function raster(polys: Polygon[], z: ReturnType<typeof zones>[number]) {
   coverage(polys, z, cols, rows, mask)
   return mask
 }
-export function frames(study: StudyFile, factor = 1) {
+export const stepMinutes = 5
+export function frames(study: StudyFile, factor = 1, step: 1 | 5 = stepMinutes) {
+  if (step !== 1 && step !== 5) throw Error('Use one or five minute intervals.')
   const { settings: c } = study,
     { site: s, items } = scaled(study, factor)
   const areas = zones(s),
@@ -77,8 +80,8 @@ export function frames(study: StudyFile, factor = 1) {
     if (!u.people) return
     const ground = n - raster(bases, z).reduce((a, b) => a + b, 0)
     if (!ground) return
-    for (let minute = u.start; minute < u.end; minute += 30) {
-      const sun = sunAt({ ...s, minute })
+    for (let minute = u.start; minute < u.end; minute += step) {
+      const sun = intervalSun({ ...s, minute }, step)
       if (!sun.light) continue
       if (!cached.has(minute))
         cached.set(minute, {
@@ -98,7 +101,7 @@ export function frames(study: StudyFile, factor = 1) {
       })
     }
   })
-  return { slots, site: s, areas, items }
+  return { slots, site: s, areas, items, hours: step / 60 }
 }
 type Grid = ReturnType<typeof frames>
 function newCells(a: Item, f: Slot, grid: Grid) {
@@ -131,13 +134,42 @@ export function options(grid: Grid, c: Inputs) {
     }
   })
   const candidates = []
-  const points = areas.flatMap((z) => [
-    [z.x, z.y],
-    [z.x - z.w * 0.41, z.y],
-    [z.x + z.w * 0.41, z.y],
-    [z.x, z.y - z.d * 0.42],
-    [z.x, z.y + z.d * 0.42],
-  ])
+  const points: number[][] = []
+  // Bound the candidate pool for long multi-zone timetables. Use timetable
+  // length, never daylight length, to keep indexing identical across months.
+  const dense = c.uses.reduce((n, u) => n + (u.people ? u.end - u.start : 0), 0) <= 1200
+  // Add perimeter candidates on both sides of each activity. Never rely on
+  // zone-centre heuristics to satisfy the actual exclusion masks.
+  for (const z of areas) {
+    points.push([z.x, z.y])
+    if (dense)
+      for (const side of [-1, 1])
+        for (const dx of [-5, -2, 0, 2, 5])
+          points.push(
+            [z.x + dx, z.y + side * (z.d / 2 - 3)],
+            [z.x + dx, z.y + side * (z.d / 2 - 2)],
+          )
+    if (dense)
+      for (const v of [-0.4, -0.2, 0, 0.2, 0.4])
+        for (const side of [-1, 1]) {
+          for (const a of [2.6, 3.6]) {
+            points.push(
+              [z.x + v * z.w, z.y + side * (z.d / 2 + a)],
+              [z.x + side * (z.w / 2 + a), z.y + v * z.d],
+            )
+          }
+        }
+    for (const sign of [-1, 1]) {
+      for (const t of dense ? [-0.33, 0, 0.33] : [0]) {
+        for (const gap of [c.clear ? 1.5 : 1, 4, 6]) {
+          points.push(
+            [z.x + sign * (z.w / 2 + gap), z.y + t * z.d],
+            [z.x + t * z.w, z.y + sign * (z.d / 2 + gap)],
+          )
+        }
+      }
+    }
+  }
   for (let j = 0; j < 6; j++)
     for (let i = 0; i < 9; i++) points.push([((i + 0.5) * s.width) / 9, ((j + 0.5) * s.depth) / 6])
   for (const kind of ['canopy', 'tree'] as const) {
@@ -156,13 +188,14 @@ export function options(grid: Grid, c: Inputs) {
       }
       const key = item.x + '/' + item.y
       if (seen.has(key)) continue
-      // Keep the central 70% of each zone's width and depth free of new trunks.
-      if (
-        kind === 'tree' &&
-        c.clear &&
-        areas.some((z) => Math.abs(z.x - x) <= 0.35 * z.w && Math.abs(z.y - y) <= 0.35 * z.d)
-      )
-        continue
+      if (!permitted(item, s, c.clear)) {
+        if (kind !== 'canopy' || !c.cantilever) continue
+        const edge = (['north', 'south'] as const).find((mount) =>
+          permitted({ ...item, mount }, s, c.clear),
+        )
+        if (!edge) continue
+        item.mount = edge
+      }
       seen.add(key)
       const w = species[c.kind].crown
       const space = kind === 'tree' ? { ...item, w, d: w } : item
@@ -321,8 +354,8 @@ export function evaluate(grid: Grid, c: Inputs, plan: Item[], year: number, cach
       after,
       count: rows.length,
       meets: rows.filter((r) => r.after * 100 >= c.goal).length,
-      people: ((after - before) * u.people * rows.length) / 2,
-      area: rows.reduce((v, r) => v + r.area / 2, 0),
+      people: (after - before) * u.people * rows.length * grid.hours,
+      area: rows.reduce((v, r) => v + r.area * grid.hours, 0),
     }
   })
   const people = byZone.reduce((a, b) => a + b.people, 0),
@@ -349,7 +382,7 @@ export function optimise(study: StudyFile, factor = 1) {
 export type Portfolio = ReturnType<typeof optimise>['plans'][number]
 export function keyOf(items: Item[]) {
   return items
-    .map((a) => [a.kind, a.x, a.y].join('/'))
+    .map((a) => [a.kind + (a.mount ?? ''), a.x, a.y].join('/'))
     .sort()
     .join(';')
 }

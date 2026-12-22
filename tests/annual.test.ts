@@ -41,7 +41,7 @@ test('equity splits the score between equal zone attainment and its minimum', ()
   assert.throws(() => equityIndex([1], 0))
 })
 test('annual search replays the same fixed assets in every month on a fresh daily grid', () => {
-  assert.ok(data.plans.length > 100)
+  assert.ok(data.plans.length === 41)
   assert.equal(data.plans.length, new Set(data.plans.map((p) => p.key)).size)
   assert.deepEqual(s, school())
   assert.equal(data.reference.key, keyOf(optimise(s).plans[0].items))
@@ -51,7 +51,7 @@ test('annual search replays the same fixed assets in every month on a fresh dail
       evaluated = optimise(day).at(main.items, s.settings.horizon)
     assert.equal(r.date, day.project.site.date)
     assert.equal(r.offset, 5.5)
-    assert.equal(r.samples, 9)
+    assert.equal(r.samples, 54)
     close(r.people, evaluated.people)
     evaluated.byZone.forEach((z, j) => {
       close(r.zones[j].after, z.after)
@@ -62,13 +62,16 @@ test('annual search replays the same fixed assets in every month on a fresh dail
   close(hours / 12, main.daily)
   close((hours * 200) / 12, main.annual)
   close(main.weakest.people, Math.min(...main.monthly.map((m) => m.people)))
-  assert.equal(Math.round(main.annual), 25477)
-  assert.equal(Math.round(data.reference.annual), 23733)
-  assert.equal(main.cost.upfront, 199000)
+  assert.equal(Math.round(main.annual), 15601)
+  assert.equal(Math.round(data.reference.annual), 15350)
+  assert.equal(main.cost.upfront, 155500)
   assert.ok(fair.equity! > main.equity! && fair.annual < main.annual)
-  assert.ok(fair.weakest.people > main.weakest.people)
-  assert.equal(best(data.plans, cap, 'floor').key, fair.key)
-  assert.ok(best(data.plans, cap, 'priority').priority > main.priority)
+  assert.ok(best(data.plans, cap, 'floor').weakest.people > main.weakest.people)
+  assert.equal(best(data.plans, cap, 'floor').key, data.reference.key)
+  assert.equal(
+    best(data.plans, cap, 'priority').priority,
+    Math.max(...data.plans.filter((q) => q.cost.upfront <= cap).map((q) => q.priority)),
+  )
 })
 test('scenario layouts respect capital, capacity, uniqueness and mature spacing', () => {
   for (const p of data.plans) {
@@ -99,20 +102,26 @@ test('budget intelligence uses real incremental cost and finds the cheapest test
     if (i) {
       const prev = data.curve[i - 1].plan
       assert.ok(r.plan.annual >= prev.annual)
-      close(r.marginal!, (r.plan.cost.upfront - prev.cost.upfront) / (r.plan.annual - prev.annual))
+      if (r.extra === 0) assert.equal(r.marginal, null)
+      else
+        close(
+          r.marginal!,
+          (r.plan.cost.upfront - prev.cost.upfront) / (r.plan.annual - prev.annual),
+        )
     }
   }
   assert.equal(leastCost(data.plans, 0)?.cost.upfront, 0)
   assert.equal(leastCost(data.plans, 1e8), null)
-  const p = leastCost(data.plans, 25000)!
-  assert.equal(p.cost.upfront, 184500)
-  assert.ok(p.annual >= 25000)
+  assert.equal(leastCost(data.plans, 25000), null)
+  const p = leastCost(data.plans, 15000)!
+  assert.equal(p.cost.upfront, 126500)
+  assert.ok(p.annual >= 15000)
   const replay = Array.from(
     { length: 12 },
     (_, i) => optimise(monthStudy(s, i)).at(p.items, 5).people,
   )
   close((replay.reduce((a, b) => a + b, 0) * 200) / 12, p.annual)
-  assert.ok(!data.plans.some((q) => q.cost.upfront < p.cost.upfront && q.annual >= 25000))
+  assert.ok(!data.plans.some((q) => q.cost.upfront < p.cost.upfront && q.annual >= 15000))
   for (const invalid of [-1, NaN, Infinity]) {
     assert.throws(() => leastCost(data.plans, invalid))
     assert.throws(() => budgetLevels(invalid))

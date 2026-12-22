@@ -301,3 +301,7 @@ Codex checked the final opening and delivery build with `npm.cmd run check` (84 
 ## Precision · 22 December 2026
 
 Codex used PowerShell, Git and source inspection. Preserved the previous edition, created an independent local clone and identified static branding. Earlier sensitivity checks on fixed school layouts found that using all minute starts changed the target decision. This edition will cross-check before making claims. Exact model identifier, service speed, reasoning setting, usage, elapsed time and cost are not available.
+
+### Numerical review and site constraints · 22 December 2026
+
+Codex used TypeScript, Node, local comparisons against the preserved example, deterministic fixtures and independent calendar replay. The original proposal now fails both a time-resolution check and physical exclusions. Added tests for that example, every layout, a target crossing, missing daylight, new map restrictions, serialisation and public demo provenance. The first unit run failed four Atlas assertions after the time and clearance changes. Corrected the profile timestamps, added perimeter candidates and changed the tied-score fixture to two symmetric, buildable areas. The focused model/geography rerun passed 22 tests. The new precision suite passed six tests. No measurements or endorsements were supplied. Model ID, reasoning setting, speed, usage and cost are not available.

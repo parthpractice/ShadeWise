@@ -17,28 +17,28 @@ import { fieldCheck } from '../src/model/field.ts'
 const s = school(),
   d = await analyseYear(s),
   winner = best(d.plans, 200000, 'volume'),
-  cheap = leastCost(d.plans, 25000)!
+  cheap = leastCost(d.plans, 15000)!
 const [full, economy] = await stressTest(s, [winner, cheap])
 const v = assess(full, 200000, 25000)
 const row = (id: string) => v.rows.find((r) => r.id === id)!
 test('stress cases use a fixed physical design and test capital separately from benefit', () => {
   assert.equal(v.total, 11)
-  assert.equal(v.passed, 4)
-  assert.equal(assess(economy, 200000, 25000).passed, 2)
-  assert.equal(v.gap, 28850)
-  assert.equal(assess(economy, 200000, 25000).gap, 12175)
-  assert.equal(Math.round(row('nominal').hours), 25477)
+  assert.equal(v.passed, 0)
+  assert.equal(assess(economy, 200000, 15000).passed, 6)
+  assert.equal(v.gap, 0)
+  assert.equal(assess(economy, 200000, 25000).gap, 0)
+  assert.equal(Math.round(row('nominal').hours), 15601)
   assert.equal(row('nominal').hours, row('inflation').hours)
-  assert.equal(row('inflation').cost, 228850)
+  assert.equal(row('inflation').cost, 178825)
   assert.equal(row('inflation').pass, false)
   assert.equal(row('oneDay').hours, winner.daily * 199)
   assert.equal(row('short').hours, winner.daily * 190)
-  assert.equal(Math.round(row('growth').hours), 23629)
-  assert.equal(Math.round(row('first').hours), 18494)
-  assert.equal(Math.round(row('combined').hours), 20584)
-  assert.equal(v.worst.id, 'first')
-  assert.equal(Math.round(row('low').hours), 25652)
-  assert.equal(Math.round(row('high').hours), 25375)
+  assert.equal(Math.round(row('growth').hours), 15317)
+  assert.equal(Math.round(row('first').hours), 14742)
+  assert.equal(Math.round(row('combined').hours), 12936)
+  assert.equal(v.worst.id, 'combined')
+  assert.equal(Math.round(row('low').hours), 15601)
+  assert.equal(Math.round(row('high').hours), 15590)
   assert.deepEqual(s, school())
 })
 test('loss chooses a single worst tree across all twelve months with no refund', () => {
@@ -79,7 +79,7 @@ test('later clock shifts active use windows and keeps the same number of use day
       200) /
     12
   assert.ok(Math.abs(expected - row('late').hours) < 1e-7)
-  assert.equal(Math.round(expected), 23359)
+  assert.equal(Math.round(expected), 13864)
 })
 test('one active month, midnight, zero spend and no trees have honest exclusions', async () => {
   const x = school()
@@ -119,7 +119,7 @@ test('cancellation, invalid inputs and exact target boundaries', async () => {
 })
 test('budget reserve, recurring care and itemised exports reconcile', () => {
   const b = quantities(s, winner)
-  assert.equal(b.allowance, 228850)
+  assert.equal(b.allowance, 178825)
   assert.equal(contingency(1), 1)
   assert.equal(
     b.lines.reduce((x, r) => x + r.unit * r.count, 0),
@@ -131,19 +131,19 @@ test('budget reserve, recurring care and itemised exports reconcile', () => {
   )
   assert.deepEqual(
     b.periods.map((t) => t.base),
-    [210100, 254500, 310000],
+    [162850, 192250, 229000],
   )
-  assert.equal(b.periods[2].withReserve, 339850)
+  assert.equal(b.periods[2].withReserve, 252325)
   const sheet = scheduleCSV(winner.items, s).split('\n')
-  assert.equal(sheet.length, 8)
-  assert.ok(sheet.every((t) => t.split(',').length === 9))
+  assert.equal(sheet.length, 5)
+  assert.ok(sheet.every((t) => t.split(',').length === 10))
   assert.equal(
     sheet.slice(1).reduce((n, r) => n + Number(r.split(',')[7]), 0),
     winner.cost.upfront,
   )
   const csv = riskCSV(full, 200000, 25000).split('\n')
   assert.equal(csv.length, 12)
-  assert.ok(csv.every((t) => t.split(',').length === 9))
+  assert.ok(csv.every((t) => t.split(',').length === 10))
   assert.ok(csv.find((t) => t.startsWith('failure,'))!.endsWith(',2'))
 })
 test('field summary never fabricates observations and counts repeat times separately', () => {

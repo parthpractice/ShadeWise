@@ -1,6 +1,6 @@
 import type { Project } from './project.ts'
 import { offsetOn } from './project.ts'
-import { sunAt } from './solar.ts'
+import { intervalSun } from './solar.ts'
 import { bounds, zones, type Item } from './site.ts'
 import { solids } from './landmarks.ts'
 import { contextShadows, coverage, shadow, corners, type Polygon } from './geometry.ts'
@@ -42,7 +42,7 @@ export function studyDay(p: Project, date: string, start: number, end: number, o
   const blocked = rects.map((_, i) => (mask.length ? covered(mask, i) : 0))
   const samples: { minute: number; base: number[]; plan: number[] }[] = []
   for (let minute = start * 60; minute < end * 60; minute += 30) {
-    const sun = sunAt({ ...s, minute })
+    const sun = intervalSun({ ...s, minute }, 30)
     if (!sun.light) continue
     const buildings = contextShadows(s, sun)
     const evaluate = (items: Item[]) => {
@@ -54,7 +54,7 @@ export function studyDay(p: Project, date: string, start: number, end: number, o
     }
     const base = evaluate(p.baseline),
       plan = evaluate(p.proposal)
-    samples.push({ minute, base, plan })
+    samples.push({ minute: minute + 15, base, plan })
   }
   const rows = rects.map((r, i) => {
     const sum = (key: 'base' | 'plan') => samples.reduce((a, v) => a + v[key][i], 0)

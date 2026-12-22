@@ -117,7 +117,9 @@ test('disc approximation and summary of one completely shaded zone', () => {
 test('suggestion is deterministic, legal, reproducible and improves average coverage', () => {
   const sun = sunAt(site)
   const found = suggest(proposal, sun, site, 9)!
-  assert.ok(found.gain > 0 && found.tested > 0 && found.tested <= 65 && validItem(found.item, site))
+  assert.ok(
+    found.gain > 0 && found.tested > 0 && found.tested <= 105 && validItem(found.item, site),
+  )
   assert.deepEqual(found, suggest(proposal, sun, site, 9))
   const before = measure(proposal, sun, site),
     after = measure([...proposal, found.item], sun, site)
@@ -127,7 +129,15 @@ test('suggestion is deterministic, legal, reproducible and improves average cove
   )
 })
 test('equal scores keep first lattice point and blocked sites have no result', () => {
-  const small = { ...site, width: 16, depth: 18 }
+  const small = {
+    ...site,
+    width: 16,
+    depth: 18,
+    regions: [
+      { name: 'Queue A', x: 3, y: 2, w: 2, d: 1 },
+      { name: 'Queue B', x: 13, y: 16, w: 2, d: 1 },
+    ],
+  }
   const pick = suggest([], overhead, small, 2)!
   const choices = []
   for (let j = 0; j < 7; j++)

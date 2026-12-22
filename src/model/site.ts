@@ -1,7 +1,7 @@
 import { inRange, validClock, type Clock } from './solar.ts'
 export type Kind = 'tree' | 'building' | 'canopy'
 export type Rect = { x: number; y: number; w: number; d: number }
-export type Item = Rect & { id: number; kind: Kind; h: number }
+export type Item = Rect & { id: number; kind: Kind; h: number; mount?: 'north' | 'south' }
 export type Block = {
   points: { x: number; y: number }[]
   h: number
@@ -18,6 +18,7 @@ export type Site = Clock & {
   width: number
   depth: number
   regions?: Zone[]
+  protectedAreas?: Zone[]
   blocks?: Block[]
   zoneId?: string
 }
@@ -86,6 +87,8 @@ export const validSite = (s: Site) =>
   validClock(s) && inRange(s.width, 16, 300) && inRange(s.depth, 12, 300)
 export const validItem = (a: Item, s: Site) =>
   Object.hasOwn(names, a.kind) &&
+  (a.mount === undefined ||
+    (a.kind === 'canopy' && (a.mount === 'north' || a.mount === 'south'))) &&
   Number.isSafeInteger(a.id) &&
   a.id > 0 &&
   inRange(a.h, 0.5, 250) &&

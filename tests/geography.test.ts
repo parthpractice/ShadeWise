@@ -108,7 +108,7 @@ test('geographic export uses longitude first and closes rings, detects date-line
 test('placement increases average coverage with geographic building context enabled', () => {
   const sun = sunAt(s),
     result = suggest(p.proposal, sun, s, 15)!
-  assert.ok(result.gain > 0 && result.tested <= 65)
+  assert.ok(result.gain > 0 && result.tested <= 105)
   const sum = (items: typeof p.proposal) =>
     measure(items, sun, s).zones.reduce((x, z) => x + z.fraction / 2, 0)
   assert.ok(Math.abs(sum([...p.proposal, result.item]) - sum(p.proposal) - result.gain) < 1e-8)
@@ -118,7 +118,7 @@ test('all-day recommendation matches independent half-hour zone means', () => {
   const result = suggest(p.proposal, sunAt(s), s, 15, true)!
   assert.equal(result.samples, 16)
   let gain = 0
-  for (let minute = 540; minute < 1020; minute += 30) {
+  for (let minute = 555; minute < 1020; minute += 30) {
     const sun = sunAt({ ...s, minute })
     const avg = (items: typeof p.proposal) =>
       measure(items, sun, s).zones.reduce((sum, z) => sum + z.fraction, 0) / 2

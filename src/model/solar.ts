@@ -33,7 +33,23 @@ const { sin, cos } = Math
  * then derive the local solar hour angle. No refraction or terrain correction. */
 export function sunAt(clock: Clock): Sun {
   if (!validClock(clock)) throw new RangeError('Check coordinates, date, time and UTC offset.')
-  const { date, minute, offset, lat, lon } = clock
+  return atMinute(clock, clock.minute)
+}
+
+// Keep editable clocks integer-valued. Integrate each interval at its exact centre,
+// including fractional minutes and the last interval before local midnight.
+export function intervalSun(clock: Clock, minutes: number): Sun {
+  if (
+    !validClock(clock) ||
+    !Number.isInteger(minutes) ||
+    minutes < 1 ||
+    clock.minute + minutes > 1440
+  )
+    throw new RangeError('Invalid solar interval.')
+  return atMinute(clock, clock.minute + minutes / 2)
+}
+function atMinute(clock: Clock, minute: number): Sun {
+  const { date, offset, lat, lon } = clock
   const utc = Date.parse(date + 'T00:00:00Z') + (minute - offset * 60) * 60000
   // Julian centuries from J2000. NOAA's Meeus-based calculator, geometric sun centre.
   // No atmospheric refraction: project straight rays onto a level ground plane.

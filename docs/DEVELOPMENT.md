@@ -180,3 +180,9 @@ After the opening change, `npm.cmd run check` passed formatting, lint, strict ty
 ## 22 December 2026 · Precision
 
 Preserved Decision Intelligence at ab50f20, including an independent Git bundle and its compiled outputs. Plan: fix time sampling and compare finer intervals, strengthen physical exclusions, make both logos return home, make a public site easy to explore, improve validation and proposal evidence, then audit, test and package the reviewed copy. No live site or field readings assumed.
+
+### Accuracy and clearance · 22 December 2026
+
+The reviewed seven-asset layout failed the refined target test. Replaced half-hour start samples in the impact and annual calculation with five-minute midpoints, weighted observations by duration and added a one-minute check for each base design in risk analysis. Atlas profiles use 30-minute midpoints and retain instantaneous clock controls. A first strict search excluded roof supports within the lunch area. Added an explicit opt-in cantilever assumption with named support edges, engineering warnings and visible pads. Protected all seven school surfaces, mature crowns, new planting pits and footings. No field measurements were available.
+
+Rechecked all 41 generated layouts. Of these, 33 fit the installation cap. The best affordable result changed to 15,601 additional person-hours. The same layout gives 15,605 at one-minute resolution and 15,672 with a full calendar replay. The 25,000 target remains unmet. A smaller design at ₹1,26,500 delivers 15,472 estimated hours.

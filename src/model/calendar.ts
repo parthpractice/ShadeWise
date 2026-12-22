@@ -46,7 +46,7 @@ export async function verifyDates(
 export type Replay = Awaited<ReturnType<typeof verifyDates>>
 export function dateCSV(replay: Replay) {
   return [
-    'date,utc_offset,zone_half_hours,selected_extra_person_hours,study_day_plan_extra_person_hours',
+    'date,utc_offset,zone_5min_intervals,selected_extra_person_hours,study_day_plan_extra_person_hours',
     ...replay.rows.map((r) =>
       [r.date, r.offset, r.samples, r.selected.toFixed(4), r.reference.toFixed(4)].join(','),
     ),

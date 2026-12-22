@@ -19,7 +19,12 @@ export const cases = {
 }
 export type Case = keyof typeof cases
 export type Stress = { id: Case; hours: number; cost: number; detail: string }
-export type Exposure = { tested: Stress[]; exclusions: string[]; failedAsset: number | null }
+export type Exposure = {
+  refinedHours: number
+  tested: Stress[]
+  exclusions: string[]
+  failedAsset: number | null
+}
 export const contingency = (upfront: number) => Math.ceil((upfront * 15) / 100)
 export const countDays = (n: number) => Math.max(1, Math.floor(n * 0.95))
 export function quantities(study: StudyFile, plan: AnnualPlan) {
@@ -75,6 +80,7 @@ export async function stressTest(
     (site.items.some((i) => i.kind === 'building') ||
       changed.site.blocks?.some((b, i) => b.h !== site.site.blocks?.[i].h))
   const sums = plans.map((p) => ({
+    refined: 0,
     first: 0,
     growth: 0,
     late: 0,
@@ -87,6 +93,9 @@ export async function stressTest(
     await checkpoint(index / active.length)
     const sample = monthStudy(study, m)
     const normal = frames(sample)
+    // Compare the same assets and dates. This isolates temporal quadrature
+    // error from calendar sampling and from the optimiser's choice of layout.
+    const precise = frames(sample, 1, 1)
     const later = timeShift ? frames({ ...sample, settings: late }) : null
     const low = height ? frames(sample, 1 - c.spread / 100) : null
     const high = height ? frames(sample, 1 + c.spread / 100) : null
@@ -94,6 +103,7 @@ export async function stressTest(
       const s = sums[i]
       const hours = (g: typeof normal, settings = c, age = c.horizon, items = p.items) =>
         evaluate(g, settings, items, age).people / active.length
+      s.refined += hours(precise)
       s.first += hours(normal, c, 0)
       s.growth += hours(normal, slow)
       if (later) s.late += hours(later, late)
@@ -161,7 +171,7 @@ export async function stressTest(
       v.upfront ? 'higher cost' : '',
     ].filter(Boolean)
     if (shocks.length >= 2) add('combined', s.combined * fewer, shocks.join(', '), price)
-    return { tested, exclusions, failedAsset }
+    return { tested, exclusions, failedAsset, refinedHours: s.refined * c.days }
   })
 }
 export function assess(result: Exposure, cap: number, target: number) {
@@ -183,11 +193,22 @@ export function assess(result: Exposure, cap: number, target: number) {
   const worst = rows.reduce((a, b) => (b.hours < a.hours ? b : a))
   const passed = rows.filter((r) => r.pass).length
   const gap = Math.max(0, ...rows.map((r) => -r.balance))
-  return { rows, passed, worst, gap, total: rows.length }
+  const difference = result.refinedHours - rows[0].hours
+  const flips = rows[0].hours >= target !== result.refinedHours >= target
+  return {
+    rows,
+    passed,
+    worst,
+    gap,
+    total: rows.length,
+    difference,
+    flips,
+    sensitive: flips || Math.abs(difference) > Math.max(1, rows[0].hours * 0.01),
+  }
 }
 export function riskCSV(result: Exposure, cap: number, target: number) {
   return [
-    'scenario,annual_extra_person_hours,target_hours,hours_margin,installation_inr,limit_inr,budget_balance_inr,both_met,failed_asset_number',
+    'scenario,annual_extra_person_hours,target_hours,hours_margin,installation_inr,limit_inr,budget_balance_inr,both_met,base_one_minute_hours,failed_asset_number',
     ...assess(result, cap, target).rows.map((r) =>
       [
         r.id,
@@ -198,6 +219,7 @@ export function riskCSV(result: Exposure, cap: number, target: number) {
         cap,
         r.balance,
         Number(r.pass),
+        r.id === 'nominal' ? result.refinedHours.toFixed(4) : '',
         r.id === 'failure' ? result.failedAsset : '',
       ].join(','),
     ),
@@ -206,7 +228,7 @@ export function riskCSV(result: Exposure, cap: number, target: number) {
 export function scheduleCSV(items: Item[], study: StudyFile) {
   const c = study.settings
   return [
-    'asset,type,east_m,south_m,initial_width_m,initial_depth_m,initial_height_m,unit_inr,care_inr_per_year',
+    'asset,type,east_m,south_m,initial_width_m,initial_depth_m,initial_height_m,unit_inr,care_inr_per_year,supports',
     ...items.map((a, i) =>
       [
         i + 1,
@@ -218,6 +240,7 @@ export function scheduleCSV(items: Item[], study: StudyFile) {
         a.h,
         a.kind === 'tree' ? c.tree : c.roof,
         a.kind === 'tree' ? c.treeCare : c.roofCare,
+        a.kind === 'tree' ? 'pit' : a.mount ? 'cantilever_' + a.mount : 'four_posts',
       ].join(','),
     ),
   ].join('\n')

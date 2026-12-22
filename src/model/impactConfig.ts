@@ -1,5 +1,6 @@
-import { parseProject, serializeProject, type Project } from './project.ts'
-import { zones, type Rect, type Item } from './site.ts'
+import { campusLimits } from './clearance.ts'
+import { parseProject, serializeProject, validZone, type Project } from './project.ts'
+import { zones, type Item } from './site.ts'
 import { inRange } from './solar.ts'
 
 export const species = {
@@ -39,6 +40,7 @@ export type Inputs = {
   horizon: number
   kind: Species
   clear: boolean
+  cantilever?: boolean
   spread: number
   rate: number
   openMonths?: boolean[]
@@ -57,8 +59,7 @@ export type StudyFile = {
   settings: Inputs
   preview?: { mode: import('./impact.ts').Mode; age: number; minute: number }
 }
-export const overlaps = (a: Rect, b: Rect) =>
-  Math.abs(a.x - b.x) < (a.w + b.w) / 2 - 1e-7 && Math.abs(a.y - b.y) < (a.d + b.d) / 2 - 1e-7
+export { overlaps } from './clearance.ts'
 export function defaults(p: Project): Inputs {
   return {
     budget: 200000,
@@ -127,6 +128,7 @@ export function school(): StudyFile {
       minute: 510,
       width: 84,
       depth: 54,
+      protectedAreas: campusLimits(),
       regions: [
         { name: 'Assembly court', x: 34, y: 25, w: 24, d: 20 },
         { name: 'Lunch courtyard', x: 61, y: 22, w: 22, d: 14 },
@@ -135,6 +137,7 @@ export function school(): StudyFile {
     },
   }
   const settings = defaults(project)
+  settings.cantilever = true
   settings.focus = 0
   settings.uses = [
     { people: 240, start: 480, end: 570, weight: 1 },
@@ -146,9 +149,18 @@ export function school(): StudyFile {
 export function checkInputs(p: Project, c: Inputs) {
   const whole = (n: number, min: number, max: number) => Number.isInteger(n) && inRange(n, min, max)
   const areas = zones(p.site)
+  const limits = p.site.protectedAreas
+  if (
+    limits !== undefined &&
+    (!Array.isArray(limits) ||
+      limits.length > 24 ||
+      !limits.every((z) => z && validZone(z, p.site)))
+  )
+    throw Error('Keep each exclusion rectangle inside the site.')
   if (
     !c ||
     typeof c.clear !== 'boolean' ||
+    (c.cantilever !== undefined && typeof c.cantilever !== 'boolean') ||
     (c.openMonths !== undefined &&
       (!Array.isArray(c.openMonths) ||
         c.openMonths.length !== 12 ||

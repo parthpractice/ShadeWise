@@ -24,7 +24,7 @@ test('Bengaluru case round-trips as a normal editable project and an Impact file
   assert.equal(study.project.site.offset, 5.5)
   const run = optimise(study)
   const a = run.plans[0]
-  assert.equal(run.slots, 9)
+  assert.equal(run.slots, 54)
   assert.ok(run.tested > 10)
   assert.ok(a.cost.trees > 0 && a.cost.roofs > 0)
   assert.ok(a.result.people > 0)
@@ -37,6 +37,8 @@ test('Bengaluru case round-trips as a normal editable project and an Impact file
 })
 test('Equal zone and people-first scores expose a trade-off across zones', () => {
   const study = school()
+  study.project.site.date = '2026-01-15'
+  study.settings.budget = 14500
   const [p, e] = optimise(study).plans
   assert.ok(p.result.byZone[0].after > e.result.byZone[0].after)
   assert.ok(p.result.byZone[1].after < e.result.byZone[1].after)
@@ -50,7 +52,10 @@ test('Priority changes scores, never raw exposure, and new shadow is counted onc
     first = optimise(s),
     items = first.plans[0].items
   const x = first.at(items, 5)
-  const total = x.readings.reduce((n, r) => n + r.added * s.settings.uses[r.zone].people * 0.5, 0)
+  const total = x.readings.reduce(
+    (n, r) => n + (r.added * s.settings.uses[r.zone].people * 5) / 60,
+    0,
+  )
   close(total, x.people)
   close(first.at([...items, ...items], 5).people, total)
   const change = structuredClone(s)
@@ -169,7 +174,11 @@ test('Height scenarios compare fixed and recomputed locations and preserve the i
   )
   close(r[1].fixed, p.result.people)
   assert.equal(r[1].changed, false)
-  assert.notEqual(r[0].fixed, r[2].fixed)
+  assert.ok(r.every((row) => Number.isFinite(row.fixed)))
+  const winter = school()
+  winter.project.site.date = '2026-01-15'
+  const alt = sensitivity(winter, optimise(winter).plans[0])
+  assert.notEqual(alt[0].fixed, alt[2].fixed)
   assert.equal(before, stringifyStudy(s))
   const atlas = plaza()
   assert.ok(optimise({ project: atlas, settings: defaults(atlas) }).plans.length === 4)

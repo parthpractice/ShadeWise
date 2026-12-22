@@ -1,5 +1,5 @@
 import { checkInputs, finance, type StudyFile } from './impactConfig.ts'
-import { evaluate, frames, keyOf, modes, optimise, options, pick } from './impact.ts'
+import { stepMinutes, evaluate, frames, keyOf, modes, optimise, options, pick } from './impact.ts'
 import { offsetOn } from './project.ts'
 import type { Item } from './site.ts'
 
@@ -231,7 +231,7 @@ export type Analysis = Awaited<ReturnType<typeof analyseYear>>
 export function annualCSV(plan: AnnualPlan, study: StudyFile, cap: number) {
   const c = study.settings
   return [
-    'sample_date,utc_offset,open,days_per_year,tree_age,zone_1_based,attendance,daylight_half_hours,goal_pct,before_pct,after_pct,extra_zone_person_hours_per_day,annual_plan_extra_hours,annual_equity,installation_inr,cap_inr,care_per_year_inr,trees,canopies',
+    'sample_date,utc_offset,open,days_per_year,tree_age,zone_1_based,attendance,daylight_5min_intervals,goal_pct,before_pct,after_pct,extra_zone_person_hours_per_day,annual_plan_extra_hours,annual_equity,installation_inr,cap_inr,care_per_year_inr,trees,canopies',
     ...plan.monthly.flatMap((m) =>
       m.zones.map((z, i) =>
         [
@@ -246,7 +246,9 @@ export function annualCSV(plan: AnnualPlan, study: StudyFile, cap: number) {
           c.goal,
           z.count ? (z.before * 100).toFixed(3) : '',
           z.count ? (z.after * 100).toFixed(3) : '',
-          m.open ? (((z.after - z.before) * z.count * c.uses[i].people) / 2).toFixed(4) : '',
+          m.open
+            ? (((z.after - z.before) * z.count * c.uses[i].people * stepMinutes) / 60).toFixed(4)
+            : '',
           plan.annual.toFixed(3),
           plan.equity?.toFixed(3) ?? '',
           plan.cost.upfront,
