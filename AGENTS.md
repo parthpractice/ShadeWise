@@ -15,3 +15,5 @@
 - Keep Decision Intelligence offline-first. Check thresholds on unrounded values and compare the same coordinates across dates. Report only applicable scenarios. Keep private feedback out of saved studies. Test printed pages, mobile navigation and earlier entry points before release.
 
 - Precision uses five-minute midpoint integration for occupied hours. Preserve duration weighting in exports and test fixed layouts against one-minute integration. Exercise the original failing example. Do not lower the school requirement to force a pass. Check every proposed pad against every activity and reserve the full roof over no-build areas. Match post positions in the model, diagram, 3D view and schedule. Test mouse and keyboard access to Home. Keep site measurements separate from synthetic fixtures.
+
+- For Enterprise, compare alternatives against the selected budget and unrounded gains. Distinguish fixed-layout risk from a fresh search. Keep portfolio samples explicitly fictional and separate from the user's project. Include a no-investment option and deterministic ties. Check guided playback, reduced motion, restoration of unsaved work and offline access.

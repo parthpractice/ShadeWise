@@ -194,3 +194,7 @@ Both original marks were static. The new Home buttons restore the overview from 
 Updated the field protocol, investment report, video, competition text, deployment instructions and verification note. Generated three proposal pages and one blank worksheet. Reviewed the desktop and mobile opening, risk comparison, print layouts and representative frames. The local site archive has 18 entries, the Pro package has 22 and the separate demonstration has eight. A public repository, live deployment, external survey and submission receipt remain unverified.
 
 After addressing the browser regressions, the final local run passed 90 Node tests and all 50 Chromium checks. No working tree changes were made to the previous edition.
+
+## 22 December 2026 · Enterprise branch of the product
+
+Preserved Precision at 372fc0f and created an independent local clone with its history, plus a private source bundle and build archive. Plan for Enterprise: verify the financial comparison, re-run the annual search under changed constraints, allocate a shared budget across fictional schools, provide a 90-second walkthrough and retest packaging. Keep the original annual target. No field observations have been supplied.
