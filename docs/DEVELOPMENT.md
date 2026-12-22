@@ -176,3 +176,7 @@ Created the decision guide, updated submission text, and packaged the working ap
 ### Final regression · 22 December 2026
 
 After the opening change, `npm.cmd run check` passed formatting, lint, strict type checking, all 84 unit tests and the production build. The final `npm.cmd run test:browser -- --timeout=120000` run passed all 47 Chromium tests in 3.2 minutes. The 131 total tests count each test once. The build retains warnings about bundle size and Lucide module directives. There is no configured Git remote. The owner still needs to publish, check public access and submit.
+
+## 22 December 2026 · Precision
+
+Preserved Decision Intelligence at ab50f20, including an independent Git bundle and its compiled outputs. Plan: fix time sampling and compare finer intervals, strengthen physical exclusions, make both logos return home, make a public site easy to explore, improve validation and proposal evidence, then audit, test and package the reviewed copy. No live site or field readings assumed.

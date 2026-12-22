@@ -297,3 +297,7 @@ Codex used local inspection, TypeScript, React, Vite, Playwright Chromium, print
 ### Final regression · 22 December 2026
 
 Codex checked the final opening and delivery build with `npm.cmd run check` (84 tests passed, zero failed, format, lint, types and build passed) and `npm.cmd run test:browser -- --timeout=120000` (47 Chromium tests passed in 3.2 minutes). The local distribution is ready for independent review. GitHub Actions execution, a public URL, submission receipt and original field data are not available. Model identifier, reasoning setting, service speed, token counts and cost are not available.
+
+## Precision · 22 December 2026
+
+Codex used PowerShell, Git and source inspection. Preserved the previous edition, created an independent local clone and identified static branding. Earlier sensitivity checks on fixed school layouts found that using all minute starts changed the target decision. This edition will cross-check before making claims. Exact model identifier, service speed, reasoning setting, usage, elapsed time and cost are not available.
