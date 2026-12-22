@@ -16,7 +16,7 @@
     "test": "node --test tests/*.test.ts tests/*.test.mjs",
     "pro": "node scripts/start-pro.mjs",
     "serve:pro": "node scripts/atlas-server.mjs",
-    "build": "vite build && node scripts/release.mjs && node scripts/package-pro.mjs",
+    "build": "vite build && node scripts/release.mjs && node scripts/package-pro.mjs && node scripts/package-web.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build",
     "test:browser": "playwright test",

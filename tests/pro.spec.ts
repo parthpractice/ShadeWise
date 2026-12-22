@@ -189,5 +189,11 @@ test('decision brief compares seasons and targets, exports half-hour detail and 
   expect(content).toContain('2026-12-21')
   await page.getByRole('button', { name: /Inspect 2026-12-21/ }).click()
   await expect(page.getByRole('dialog')).toHaveCount(0)
-  await expect(page.getByRole('slider')).toHaveValue(/^(6[6-9]0|7[0-9]0|8[0-9]0)$/)
+  const minute = Number(await page.getByRole('slider').inputValue())
+  expect(minute).toBeGreaterThanOrEqual(660)
+  expect(minute).toBeLessThan(900)
+  expect(minute % 30).toBe(15)
+  const clock =
+    String(Math.floor(minute / 60)).padStart(2, '0') + ':' + String(minute % 60).padStart(2, '0')
+  expect(content).toContain('2026-12-21,' + clock + ',')
 })

@@ -34,6 +34,7 @@ jobs:
             release/ShadeWise-Impact.html
             release/ShadeWise-Intelligence.html
             release/ShadeWise-Precision.html
+            release/ShadeWise-Precision-Web.zip
             release/ShadeWise-Atlas-Pro.zip
           if-no-files-found: error
       - uses: actions/upload-pages-artifact@v3

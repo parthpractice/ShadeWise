@@ -83,10 +83,10 @@ try {
   )
   await wait(3800)
   await page.getByRole('button', { name: /Equal zones/ }).click()
-  await caption('Equal zones delivers about 130 extra shaded person-hours on this study day.')
+  await caption('Equal zones delivers about 70 extra shaded person-hours on this study day.')
   await wait(4500)
   await page.getByRole('button', { name: /People first/ }).click()
-  await caption('Prioritising assembly raises its mean shade to 28.3%. Lunch shade falls to 13.8%.')
+  await caption('For this schedule the two goals select the same positions. Check a second month.')
   await wait(5000)
   await scroll(130)
   await page.getByLabel('Tree age').fill('0')
@@ -101,7 +101,7 @@ try {
   await scroll(0)
   await click('Costs & growth')
   await caption(
-    'Six trees and one roof cost ₹1,99,000 upfront. Annual care adds ₹11,100 at these sample rates.',
+    'Two trees and a cantilever cost ₹1,41,000 upfront. Annual care adds ₹6,100 at these sample rates.',
   )
   await wait(5300)
   await scroll(270)
@@ -119,7 +119,7 @@ try {
   await click('Site comparison')
   await page.evaluate(() => globalThis.document.getElementById('caption-track')?.remove())
   await click('Executive brief')
-  await expect(page.getByRole('dialog')).toContainText('₹3,10,000')
+  await expect(page.getByRole('dialog')).toContainText('₹2,02,000')
   await wait(5200)
   expect(external).toEqual([])
   expect(errors).toEqual([])

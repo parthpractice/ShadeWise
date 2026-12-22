@@ -4,25 +4,27 @@ import { zipSync, unzipSync } from 'fflate'
 import { Buffer } from 'node:buffer'
 import assert from 'node:assert/strict'
 const list = {
-  'ShadeWise-Decision-Intelligence.html': readFileSync(
-    'release/ShadeWise-Decision-Intelligence.html',
-  ),
-  'ShadeWise-Decision-Walkthrough.webm': readFileSync(
-    'release/ShadeWise-Decision-Walkthrough.webm',
+  'ShadeWise-Precision.html': readFileSync('release/ShadeWise-Precision.html'),
+  'ShadeWise-Precision-Walkthrough.webm': readFileSync(
+    'release/ShadeWise-Precision-Walkthrough.webm',
   ),
   'ShadeWise-School-Proposal.pdf': readFileSync('release/ShadeWise-School-Proposal.pdf'),
   'ShadeWise-Field-Sheet.pdf': readFileSync('release/ShadeWise-Field-Sheet.pdf'),
+  'FIELD-GUIDE.md': readFileSync('docs/FIELD-GUIDE.md'),
   'START-HERE.txt': readFileSync('docs/DECISION-START.txt'),
   'DECISION.md': Buffer.from(
     readFileSync('docs/DECISION.md', 'utf8').split('## Verification and delivery')[0],
   ),
   'THIRD-PARTY.txt': readFileSync('dist/THIRD-PARTY.txt'),
 }
-assert(list['ShadeWise-Decision-Intelligence.html'].includes('<html data-decision'))
-assert.equal(list['ShadeWise-Decision-Walkthrough.webm'].subarray(0, 4).toString('hex'), '1a45dfa3')
+assert(list['ShadeWise-Precision.html'].includes('<html data-decision'))
+assert.equal(
+  list['ShadeWise-Precision-Walkthrough.webm'].subarray(0, 4).toString('hex'),
+  '1a45dfa3',
+)
 for (const [name, b] of Object.entries(list))
   if (name.endsWith('.pdf')) assert.equal(b.subarray(0, 5).toString(), '%PDF-')
-const name = 'release/ShadeWise-Decision-Intelligence-Demo.zip'
+const name = 'release/ShadeWise-Precision-Demo.zip'
 writeFileSync(name, zipSync(list, { level: 5 }))
 const roundtrip = unzipSync(readFileSync(name))
 assert.deepEqual(Object.keys(roundtrip).sort(), Object.keys(list).sort())

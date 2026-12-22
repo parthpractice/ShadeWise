@@ -55,7 +55,7 @@ async function scroll(y) {
 }
 try {
   await page.goto(url)
-  await expect(page.locator('.yMetrics')).toContainText('25,477', { timeout: 30000 })
+  await expect(page.locator('.yMetrics')).toContainText('15,601', { timeout: 30000 })
   await page.evaluate(() => globalThis.document.fonts.ready)
   await caption('A Bengaluru school has ₹2 lakh. Which fixed layout shades the most student hours?')
   await wait(4500)
@@ -65,7 +65,7 @@ try {
   await wait(4100)
   await click('Site comparison')
   await click('Swipe')
-  await caption('The first plan favours morning assembly. Watch how the shadows move.')
+  await caption('The first plan prioritises attendance. Watch how the shadows move.')
   for (const hour of [480, 540, 600, 660, 720, 780, 840, 900, 960]) {
     await page.getByLabel('Impact local time').fill(String(hour))
     await wait(490)
@@ -74,15 +74,11 @@ try {
   await caption('One day can mislead. Compare the same installation across twelve months.')
   await wait(3800)
   await page.locator('.yMonths button').nth(5).click()
-  await caption(
-    'The annual choice gains about 1,744 shaded person-hours at the same installation cost.',
-  )
+  await caption('The annual choice adds about 251 more shaded person-hours for ₹14,500 more.')
   await wait(4800)
   await click('Shade equity')
-  await expect(page.locator('.yMetrics')).toContainText('24,696')
-  await caption(
-    'Giving the least-served zone more weight improves June but gives up some annual hours.',
-  )
+  await expect(page.locator('.yMetrics')).toContainText('15,561')
+  await caption('The equity objective changes the layout and gives up some annual hours.')
   await wait(5200)
   await click('Most hours')
   await scroll(
@@ -96,13 +92,14 @@ try {
   )
   await expect(page.locator('.yCheck')).toContainText('365 dates', { timeout: 90000 })
   await wait(3200)
+  await page.getByLabel('Annual extra person-hour target').fill('15000')
   await caption(
-    'For a target of 25,000 hours, five trees and one canopy cost ₹1,84,500 in this example.',
+    'Try 15,000 hours. The lowest qualifying cost is ₹1,26,500 for one tree and a roof.',
   )
   await wait(4900)
   await click('Preview lowest cost')
-  await expect(page.locator('.yMetrics')).toContainText('25,058')
-  await caption('That leaves ₹15,500 for other needs. Upkeep is shown separately.')
+  await expect(page.locator('.yMetrics')).toContainText('15,472')
+  await caption('That leaves ₹73,500 for other needs. Upkeep is shown separately.')
   await wait(4200)
   await scroll(
     await page
@@ -123,7 +120,7 @@ try {
   await scroll(0)
   await page.evaluate(() => globalThis.document.getElementById('caption-track')?.remove())
   await click('Annual brief')
-  await expect(page.getByRole('dialog')).toContainText('25,058')
+  await expect(page.getByRole('dialog')).toContainText('15,472')
   await wait(5200)
   expect(external).toEqual([])
   expect(errors).toEqual([])

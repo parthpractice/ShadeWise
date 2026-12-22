@@ -3,7 +3,7 @@ import { chromium, expect } from '@playwright/test'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { mkdir } from 'node:fs/promises'
-const url = pathToFileURL(resolve('release/ShadeWise-Decision-Intelligence.html')).href
+const url = pathToFileURL(resolve('release/ShadeWise-Precision.html')).href
 await mkdir('.local/recording', { recursive: true })
 const browser = await chromium.launch()
 const size = { width: 1440, height: 1050 }
@@ -55,7 +55,7 @@ async function scroll(y) {
 }
 try {
   await page.goto(url)
-  await expect(page.locator('.dFigure')).toContainText('25,477', { timeout: 45000 })
+  await expect(page.locator('.dFigure')).toContainText('15,601', { timeout: 45000 })
   await page.evaluate(() => globalThis.document.fonts.ready)
   await caption('A fictional Bengaluru school has ₹2 lakh. Where should it invest in shade?')
   await wait(4100)
@@ -63,7 +63,15 @@ try {
   await caption('Students use different parts of the campus at assembly, lunch and pickup.')
   await wait(2800)
   await click('Proposed')
-  await caption('Six trees and one canopy cost ₹1,99,000. Watch the same layout through the day.')
+  await click('Clearances')
+  await caption(
+    'Keep new trunks off the court and paths. The two dark squares on the roof mark support pads.',
+  )
+  await wait(4100)
+  await click('Clearances')
+  await caption(
+    'Three trees and one conceptual cantilever cost ₹1,55,500. A structural review is still needed.',
+  )
   for (const minute of [
     480, 510, 540, 570, 600, 630, 660, 690, 720, 750, 780, 810, 840, 870, 900, 930, 960,
   ]) {
@@ -82,11 +90,11 @@ try {
   await wait(4100)
   await click('Most hours')
   await click('Risk & resilience')
-  await expect(page.locator('.dRisk')).toContainText('4 / 11', { timeout: 45000 })
+  await expect(page.locator('.dRisk')).toContainText('0 / 11', { timeout: 45000 })
   await caption('Can the plan deliver 25,000 extra shaded person-hours within ₹2 lakh?')
   await wait(3900)
   await caption(
-    'It meets both limits in four of eleven scenarios. This count is not a probability.',
+    'None of the eleven cases meets both limits. The one-minute check agrees on the shortfall.',
   )
   await wait(3900)
   await scroll(
@@ -95,15 +103,18 @@ try {
       .evaluate((el) => el.getBoundingClientRect().top + globalThis.window.scrollY - 40),
   )
   await caption(
-    'Slower growth, later activities or a failed tree can push the design below target.',
+    'A later lunch or a shorter year reduces the benefit further. Inspect the cost of each risk.',
   )
   await wait(4600)
   await scroll(0)
   await click('Inspect this cost')
-  await expect(page.locator('.dRisk .iKpis')).toContainText('2 / 11')
-  await caption('Saving ₹14,500 removes one tree. The lower-cost design passes only two cases.')
+  await expect(page.locator('.dRisk .iKpis')).toContainText('₹1,26,500', { timeout: 60000 })
+  await caption('One tree and the roof retain over 99% of the estimated hours and save ₹29,000.')
   await wait(4500)
   await click('Restore study budget')
+  await caption(
+    'Revise the brief before committing funds. A more expensive layout may still fall short.',
+  )
   await click('Preview with reserve')
   await caption(
     'Protect a 15% installation reserve and compare the hours the remaining funds can buy.',
@@ -111,7 +122,7 @@ try {
   await wait(4200)
   await click('Exit reserve preview')
   await click('Investment proposal')
-  await expect(page.locator('.dPaper')).toContainText('₹2,28,850')
+  await expect(page.locator('.dPaper')).toContainText('₹1,78,825', { timeout: 60000 })
   await caption(
     'Export a proposal with numbered locations, annual benefits and the zones still short of shade.',
   )
@@ -131,16 +142,23 @@ try {
     'A field sheet lets the planner compare real pole shadows with predictions. No readings are assumed.',
   )
   await wait(4000)
-  await click('Overview')
+  await click('ShadeWise Impact home')
+  await page.locator('.pSites').scrollIntoViewIfNeeded()
   await caption(
-    'ShadeWise Decision Intelligence · A planning study that runs offline, without an account.',
+    'Check two offline public examples. Boston has an actual aerial. Delhi uses a published height.',
   )
+  await wait(3700)
+  await click('Explore Delhi in 3D')
+  await caption('Qutb Minar · A simplified 3D model with a published height of 72.5 metres.')
+  await wait(4500)
+  await click('ShadeWise home')
+  await caption('ShadeWise Precision · Know when to revise a plan before spending the budget.')
   await wait(4000)
   expect(external).toEqual([])
   expect(errors).toEqual([])
   await ctx.close()
-  await video.saveAs('release/ShadeWise-Decision-Walkthrough.webm')
-  console.log('Recorded the working Decision Intelligence demo offline without page errors.')
+  await video.saveAs('release/ShadeWise-Precision-Walkthrough.webm')
+  console.log('Recorded the working Precision demo offline without page errors.')
 } finally {
   await browser.close()
 }
