@@ -10,7 +10,7 @@ for (const width of [390, 1366]) {
         if (r.url().startsWith('https:')) remote.push(new URL(r.url()).hostname)
       })
       const button = (name: string) => page.getByRole('button', { name, exact: true })
-      await page.goto('/')
+      await page.goto('/atlas.html')
       const p = plaza()
       p.source = 'world'
       p.title = 'Synthetic test block'

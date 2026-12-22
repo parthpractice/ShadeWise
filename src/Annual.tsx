@@ -9,6 +9,7 @@ import {
   Printer,
   Map as MapIcon,
 } from 'lucide-react'
+import { Decision, type DecisionNav } from './Decision.tsx'
 import { Modal } from './Dialogs.tsx'
 import { download } from './Files.tsx'
 import { inr, pct } from './ImpactDetails.tsx'
@@ -35,7 +36,7 @@ const fmt = (n: number) => Math.round(n).toLocaleString('en-IN')
 const score = (n: number | null) => (n === null ? 'N/A' : n.toFixed(1))
 const signed = (n: number) => (n > 0 ? '+' : '') + fmt(n)
 const monthName = (date: string) => months[Number(date.slice(5, 7)) - 1]
-type Props = {
+type Props = DecisionNav & {
   initial?: AnnualView
   remember: (a: AnnualView) => void
   study: StudyFile
@@ -78,6 +79,61 @@ export function Annual(props: Props) {
         Could not calculate this calendar. Check the zone, dates and site settings.
       </p>
     )
+  if (!data && props.screen === 'overview') {
+    const site = study.project.site
+    return (
+      <div className="decision dStart">
+        <div className="dTop">
+          <div>
+            <p className="iEyebrow">
+              {study.project.title} · {study.project.place}
+            </p>
+            <h1>Where should we invest {inr(study.settings.budget)}?</h1>
+          </div>
+        </div>
+        <div className="dHero">
+          <section className="dScene">
+            <div className="dSceneHead">
+              <h2>Existing site</h2>
+              <small>
+                {site.date} · {clock(site.minute)} local · North up
+              </small>
+            </div>
+            <div className="dCampus">
+              <ImpactMap study={study} minute={site.minute} grown={[]} />
+            </div>
+            <p className="dCaption">
+              Existing buildings and trees · {site.width} × {site.depth} m
+            </p>
+          </section>
+          <section className="dDecision" role="status">
+            <p className="dFlag">ANNUAL INVESTMENT REVIEW</p>
+            <h2>Comparing fixed layouts</h2>
+            <p>Testing shade during occupied hours over twelve months.</p>
+            <progress max={100} value={progress} aria-label="Annual calculation" />
+            <p>{progress}% · Calculating on this device</p>
+            <dl>
+              <div>
+                <dt>Installation budget</dt>
+                <dd>{inr(study.settings.budget)}</dd>
+              </div>
+              <div>
+                <dt>Use days per year</dt>
+                <dd>{study.settings.days}</dd>
+              </div>
+              <div>
+                <dt>Shade goal</dt>
+                <dd>{study.settings.goal}%</dd>
+              </div>
+            </dl>
+            <button className="dSecondary" onClick={props.settings}>
+              Edit assumptions
+            </button>
+          </section>
+        </div>
+      </div>
+    )
+  }
   if (!data)
     return (
       <section className="yLoading iStage" role="status">
@@ -89,6 +145,11 @@ export function Annual(props: Props) {
   return <Dashboard {...props} data={data} />
 }
 function Dashboard({
+  screen,
+  go,
+  checks,
+  settings,
+  explore,
   study,
   send,
   brief,
@@ -236,6 +297,34 @@ function Dashboard({
         : 'No occupied daylight samples on usable ground.'}
     </p>
   )
+  if (screen)
+    return (
+      <Decision
+        {...{
+          screen,
+          go,
+          checks,
+          settings,
+          explore,
+          study,
+          plan,
+          data,
+          cap,
+          goal,
+          month,
+          minute,
+          changeTime,
+          selectMonth,
+          prioritise,
+          setCap,
+          target,
+          setTarget,
+          valid,
+          cheapest,
+          replay,
+        }}
+      />
+    )
   return (
     <div className="annual">
       <div className="yBar">

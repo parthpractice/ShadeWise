@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 test('no automated WCAG A/AA violations in the planner or site settings', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/atlas.html')
   await page.getByTestId('coverage').waitFor()
   for (const view of ['planner', 'settings']) {
     if (view === 'settings') await page.locator('.date').click()

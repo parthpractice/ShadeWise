@@ -121,7 +121,7 @@ test('no credentials or Google request on a static release, all four India areas
   page.on('request', (r) => {
     if (r.url().startsWith('https:')) hosts.push(new URL(r.url()).hostname)
   })
-  await page.goto('/')
+  await page.goto('/atlas.html')
   await page.getByRole('button', { name: /^Workspace/ }).click()
   await expect(page.getByRole('dialog').getByRole('button', { name: 'Guided study' })).toBeVisible()
   await page.keyboard.press('Escape')
@@ -171,7 +171,7 @@ test('no credentials or Google request on a static release, all four India areas
 test('decision brief compares seasons and targets, exports half-hour detail and navigates to a sampled low', async ({
   page,
 }) => {
-  await page.goto('/')
+  await page.goto('/atlas.html')
   await page.getByRole('button', { name: 'Decision brief', exact: true }).click()
   await page.getByLabel('Review area').selectOption('1')
   await page.getByLabel('Occupied hours').selectOption('2')

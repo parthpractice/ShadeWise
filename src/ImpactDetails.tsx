@@ -1,6 +1,7 @@
 import { useState, useMemo, type FormEvent } from 'react'
 import { Download, Trash2 } from 'lucide-react'
 import { clock } from './model/brief.ts'
+import { Validation } from './Validation.tsx'
 import { labels, sensitivity, type Portfolio, type ImpactResult } from './model/impact.ts'
 import { type StudyFile, species, mature } from './model/impactConfig.ts'
 import { fieldCheck, observationCSV, type Checked } from './model/field.ts'
@@ -422,6 +423,7 @@ export function FieldLog({
           </>
         )}
       </section>
+      <Validation rows={rows} />
     </div>
   )
 }

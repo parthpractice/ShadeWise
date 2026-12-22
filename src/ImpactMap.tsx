@@ -130,12 +130,14 @@ export function ImpactMap({
   minute,
   cut = 0,
   showNames = true,
+  numbered = false,
 }: {
   study: StudyFile
   grown: Item[]
   minute: number
   cut?: number
   showNames?: boolean
+  numbered?: boolean
 }) {
   const id = 'i' + useId().replace(/[^a-zA-Z0-9]/g, '')
   const { items, site: s } = scaled(study)
@@ -253,6 +255,15 @@ export function ImpactMap({
           )}
         </g>
       ))}
+      {numbered &&
+        grown.map((a, i) => (
+          <g key={a.id} transform={`translate(${a.x} ${a.y}) scale(${Math.min(w, h * 1.55) / 84})`}>
+            <circle r="1.65" fill="#132f32" stroke="#ffdc81" strokeWidth=".26" />
+            <text fill="white" dy=".56" textAnchor="middle" fontWeight="700" fontSize="1.65">
+              {i + 1}
+            </text>
+          </g>
+        ))}
       {cut > 0 && cut < 100 && (
         <path stroke="white" strokeWidth={0.42 * u} d={`M${(w * cut) / 100} 0V${h}`} />
       )}

@@ -1,0 +1,785 @@
+.impact:has(.decision) {
+  background: #f2f5f1;
+}
+.impact .dBrand b {
+  font-size: 16px;
+  letter-spacing: -0.45px;
+}
+.impact .iTabs button {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.impact .iTabs {
+  gap: clamp(14px, 2vw, 32px);
+}
+.decision {
+  padding: 0 0 34px;
+}
+.decision :is(input, select):focus-visible,
+.decision .iScroll:focus-visible {
+  outline: 3px solid #2181ba;
+  outline-offset: 3px;
+}
+.decision label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 650;
+  color: #334d4a;
+}
+.decision select,
+.decision input[type='number'] {
+  background: #fff;
+  color: #143c36;
+  border: 1px solid #b7ccc4;
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-height: 39px;
+  font: inherit;
+  font-size: 14px;
+  max-width: 100%;
+}
+.decision .iPair {
+  flex-wrap: wrap;
+}
+.dTop {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 25px 0 20px;
+}
+.dTop h1 {
+  font-size: clamp(27px, 2.65vw, 41px);
+  letter-spacing: -1.4px;
+  margin: 6px 0 0;
+}
+.dWarn,
+.dNote {
+  width: 100%;
+  padding: 10px 15px;
+  background: #fff2d7;
+  border: 1px solid #e4c894;
+  border-radius: 9px;
+}
+.dHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(345px, 1fr);
+  gap: 18px;
+}
+.dScene,
+.dDecision,
+.dBox,
+.dRoutes button,
+.dPaper article,
+.dControls,
+.dTools {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #d3dfda;
+  border-radius: 16px;
+  box-shadow: 0 3px 8px #0c382f05;
+}
+.dScene {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.dSceneHead {
+  padding: 15px 20px;
+}
+.dSceneHead h2 {
+  margin-bottom: 2px;
+}
+.dCampus {
+  display: grid;
+  place-items: center;
+  position: relative;
+  flex: 1;
+  background: #d6ddcb;
+  background-image:
+    linear-gradient(#456e5110 1px, transparent 1px),
+    linear-gradient(90deg, #456e5110 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.impact .dCampus .iPlot {
+  display: block;
+  width: 100%;
+  max-height: clamp(350px, 49vh, 570px);
+}
+.dNorth {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 750;
+  border-radius: 6px;
+  padding: 6px 8px;
+  background: #183634;
+  color: #fff;
+}
+.dTimeline {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 42px minmax(0, 1fr) 80px;
+  align-items: center;
+  padding: 13px 19px 6px;
+}
+.dTimeline input {
+  padding: 0;
+  width: 100%;
+  height: 16px;
+  accent-color: #116858;
+  display: block;
+  margin: 0 0 2px;
+  cursor: pointer;
+}
+.impact .dTimeline .dPlay {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #0d6254;
+  color: white;
+}
+.dTimeline small {
+  font-size: 10px;
+}
+.impact .dCaption {
+  margin: 2px 20px 13px;
+  font-size: 12px;
+}
+.impact .dDecision {
+  background: linear-gradient(142deg, #153f3d, #102d32 76%);
+  color: #fff;
+  border-color: #103332;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(19px, 2vw, 34px);
+  position: relative;
+}
+.impact .dDecision p {
+  color: #cde0dc;
+  font-size: 14px;
+  margin: 0;
+}
+.impact .dDecision .dFlag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 690;
+  font-size: 11px;
+  color: #ffda8a;
+  letter-spacing: 1.6px;
+}
+.dFlag svg {
+  width: 17px;
+}
+.impact .dDecision h2 {
+  font-size: clamp(22px, 2.1vw, 32px);
+  line-height: 1.18;
+  letter-spacing: -0.9px;
+  color: #fafdf7;
+  margin: 12px 0 7px;
+}
+.dFigure {
+  font-size: clamp(42px, 4vw, 66px);
+  font-weight: 720;
+  letter-spacing: -2.4px;
+  line-height: 1.17;
+  color: #ffda86;
+  overflow-wrap: anywhere;
+}
+.dChange {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border: 1px solid #ffffff20;
+  border-radius: 9px;
+  background: #ffffff0c;
+  color: #e2ece8;
+  font-size: 13px;
+  line-height: 1.48;
+}
+.dDecision dl {
+  margin: 14px 0 18px;
+}
+.dDecision dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff20;
+  padding: 8px 0;
+  gap: 8px;
+}
+.dDecision dt {
+  font-size: 13px;
+  color: #cde0dc;
+}
+.dDecision dd {
+  font-weight: 690;
+  font-size: 15px;
+  margin: 0;
+}
+.impact .dDecision button {
+  min-height: 43px;
+  font-size: 14px;
+  gap: 10px;
+}
+.impact .dCta {
+  background: #f6c465;
+  color: #153536;
+}
+.impact .dCta:hover {
+  background: #ffdb87;
+}
+.impact .dSecondary {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #66837e;
+  margin-top: 9px;
+}
+.impact .dSecondary:hover {
+  background: #28514e;
+}
+.impact .dDecision .dFine {
+  font-size: 11px;
+  margin: 14px 0 0;
+  color: #c1d4d0;
+}
+.dRoutes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 17px 0;
+}
+.impact .dRoutes button {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  white-space: normal;
+  text-align: left;
+  padding: 17px 18px;
+  color: #153f3b;
+  border-radius: 12px;
+}
+.dRoutes button span {
+  display: grid;
+  flex: 1;
+  gap: 3px;
+}
+.dRoutes b {
+  font-size: 15px;
+  letter-spacing: -0.3px;
+}
+.dRoutes small {
+  font-weight: 450;
+}
+.impact .dRoutes button svg:first-child {
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  background: #e2f2ea;
+  color: #126754;
+  border-radius: 10px;
+}
+.impact .dRoutes button:hover {
+  border-color: #287465;
+  background: #fff;
+}
+.dNote {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.dNote button,
+.dCompare button {
+  color: #096559;
+}
+.dBox,
+.dControls,
+.dTools {
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.dControls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dControls label {
+  flex-wrap: wrap;
+}
+.dControls input {
+  width: 155px;
+}
+.dControls p,
+.dTools p {
+  margin-top: 4px;
+}
+.dRisk .iKpis {
+  margin-bottom: 16px;
+}
+.dBox p {
+  margin: 8px 0;
+}
+.dCompare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 10px;
+  margin-top: 15px;
+}
+.dCompare > div {
+  border: 1px solid #d9e3de;
+  border-radius: 11px;
+  display: grid;
+  align-content: start;
+  padding: 14px;
+  gap: 6px;
+}
+.dCompare > div:first-child {
+  background: #e6f3ed;
+  border-color: #9bc3b5;
+}
+.dCompare strong {
+  font-size: 22px;
+  letter-spacing: -0.7px;
+  color: #085548;
+}
+.dCompare button {
+  justify-self: start;
+  padding: 0 4px;
+}
+.dRiskGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) minmax(275px, 1fr);
+  gap: 15px;
+  align-items: start;
+}
+.dGuidance ul,
+.dPaper ol,
+.fieldGuide ol {
+  padding-left: 18px;
+  margin: 10px 0 15px;
+  color: #374f4f;
+  line-height: 1.5;
+}
+.dGuidance li,
+.dPaper li,
+.fieldGuide li {
+  margin-bottom: 8px;
+}
+.dBox .dGuidance h3 {
+  font-size: 18px;
+  margin: 0;
+}
+.decision td small {
+  display: block;
+  margin-top: 4px;
+  max-width: 310px;
+  white-space: normal;
+  line-height: 1.3;
+}
+.dMiss,
+.dGood {
+  display: inline-block;
+  border-radius: 5px;
+  font-weight: 670;
+  font-size: 12px;
+  padding: 4px 7px;
+}
+.dMiss {
+  background: #fff0da;
+  color: #8b4408;
+}
+.dGood {
+  background: #e2f3e8;
+  color: #095840;
+}
+.dPaper {
+  max-width: 960px;
+  margin: 0 auto;
+}
+.dPaper article {
+  padding: clamp(17px, 3vw, 36px);
+  margin-bottom: 20px;
+}
+.dReportHead {
+  background: #123c39;
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+.impact .dReportHead small {
+  color: #ffda89;
+  font-size: 11px;
+  letter-spacing: 1.25px;
+  font-weight: 700;
+}
+.impact .dReportHead h2 {
+  font-size: 26px;
+  letter-spacing: -0.8px;
+  color: white;
+  margin: 5px 0;
+}
+.impact .dReportHead p {
+  color: #e1ece8;
+  margin: 0;
+}
+.dPaper p {
+  margin: 9px 0;
+  overflow-wrap: anywhere;
+}
+.impact p.dLead {
+  font-size: 19px;
+  color: #0f4f46;
+}
+.dPaper h3 {
+  margin: 20px 0 8px;
+}
+.dPaper .iScroll {
+  margin: 9px 0;
+}
+.dMapReport {
+  text-align: center;
+  margin: 16px 0;
+}
+.dMapReport .iPlot {
+  max-height: 360px;
+  margin-bottom: 6px;
+}
+.dTools label {
+  margin-top: 10px;
+}
+.dTools input {
+  accent-color: #12685b;
+}
+.dPaper td,
+.dPaper th {
+  padding: 9px 7px;
+}
+.fieldGuide {
+  padding: 14px;
+  border: 1px solid #d6e4de;
+  border-radius: 9px;
+}
+.fieldGuide summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: #145448;
+}
+.iDetails .fieldGuide textarea {
+  font: inherit;
+  width: 100%;
+  min-height: 88px;
+  border: 1px solid #acbfbc;
+  border-radius: 8px;
+  padding: 10px;
+}
+.impact .fieldGuide label {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+}
+@media (max-width: 1080px) {
+  .dHero {
+    grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+  }
+  .dRiskGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dDecision dl > div {
+    padding: 6px 0;
+  }
+  .dTop {
+    padding: 16px 0;
+  }
+  .dRoutes small {
+    font-size: 11px;
+  }
+  .impact .dRoutes button {
+    gap: 8px;
+    padding: 13px;
+  }
+}
+@media (max-width: 850px) {
+  .dHero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dRoutes {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .impact .dCampus .iPlot {
+    max-height: 50vh;
+  }
+  .dTop .iActions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .dDecision dl {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .dDecision dl > div {
+    display: block;
+  }
+  .dDecision dd {
+    margin-top: 4px;
+  }
+}
+@media (max-width: 600px) {
+  .impact .dBrand b {
+    font-size: 0;
+  }
+  .impact .dBrand b:after {
+    content: 'Decision';
+    font-size: 15px;
+  }
+  .dTop {
+    gap: 12px;
+  }
+  .dTop h1 {
+    font-size: 26px;
+  }
+  .dTop .iActions label {
+    font-size: 0;
+    gap: 0;
+    max-width: 53%;
+  }
+  .dTop .iActions button {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .decision .dTop select {
+    font-size: 12px;
+    width: 100%;
+  }
+  .dSceneHead {
+    padding: 11px 12px;
+  }
+  .dSceneHead h2 {
+    font-size: 16px;
+  }
+  .dSceneHead .iSwitch {
+    width: auto;
+  }
+  .dTimeline {
+    padding: 10px 10px 4px;
+    gap: 6px;
+  }
+  .dTimeline select {
+    width: 100%;
+  }
+  .impact .dCaption {
+    font-size: 11px;
+    margin: 2px 12px 11px;
+  }
+  .dHero {
+    gap: 12px;
+  }
+  .impact .dDecision {
+    padding: 19px;
+  }
+  .dDecision dl {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .dDecision dl > div {
+    display: flex;
+  }
+  .dBox,
+  .dControls,
+  .dTools {
+    padding: 13px;
+  }
+  .dPaper .iPlot {
+    max-height: 260px;
+  }
+  .dPaper article {
+    padding: 13px;
+  }
+  .dReportHead {
+    padding: 13px;
+  }
+  .dTools .iActions {
+    width: 100%;
+  }
+  .dTools button {
+    flex: 1;
+    font-size: 12px;
+    white-space: normal;
+  }
+}
+@media print {
+  .impact:has(.dPaper) .iDeck {
+    display: block !important;
+    width: 100%;
+    margin: 0;
+  }
+  .iDeck:has(.dPaper) > :not(.decision),
+  .decision:has(.dPaper) > :not(.dPaper) {
+    display: none !important;
+  }
+  .decision:has(.dPaper),
+  .dPaper {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: none;
+  }
+  .dPaper article {
+    break-before: page;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+  }
+  .dPaper article:first-child {
+    break-before: auto;
+  }
+  .dPaper .iScroll {
+    overflow: visible;
+    margin: 6px 0;
+  }
+  .dPaper tr,
+  .dReportHead,
+  .dMapReport {
+    break-inside: avoid;
+  }
+  .impact .dPaper :is(td, th, p, li, small, b, .dGood, .dMiss) {
+    font-size: 10.5px;
+    line-height: 1.3;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .impact .dPaper td small {
+    font-size: 9px;
+    margin-top: 1px;
+  }
+  .impact .dPaper td,
+  .impact .dPaper th {
+    padding: 5px 4px;
+  }
+  .dPaper .dReportHead {
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .impact .dPaper h2 {
+    font-size: 20px;
+  }
+  .impact .dPaper h3 {
+    font-size: 13px;
+    margin: 11px 0 5px;
+  }
+  .impact .dPaper .dLead strong {
+    font-size: 15px;
+  }
+  .dPaper .dMapReport {
+    margin: 9px 0;
+  }
+  .dPaper .iPlot {
+    max-height: 260px;
+  }
+  .dPaper p,
+  .dPaper li {
+    margin: 5px 0;
+  }
+  .dPaper .yPrintMonths {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .dPaper .yPrintMonths > div {
+    font-size: 10px;
+    padding: 4px;
+  }
+  .dPaper ul,
+  .dPaper ol {
+    margin: 6px 0;
+  }
+}
+.dFieldPaper {
+  display: none;
+}
+.dValidation .iActions,
+.dValidation .fieldGuide {
+  margin-top: 12px;
+}
+.impact .fieldGuide .iCheck {
+  display: flex;
+  align-items: center;
+}
+@media print {
+  .impact:has(.dFieldPaper) .iDeck,
+  .dFieldPaper {
+    display: block !important;
+    width: 100%;
+  }
+  .iDeck:has(.dFieldPaper) > :not(.iDetails),
+  .iDetails:has(.dFieldPaper) > :not(.dValidation),
+  .dValidation > :not(.dFieldPaper) {
+    display: none !important;
+  }
+  .impact .iDetails:has(.dFieldPaper),
+  .impact .dValidation {
+    display: block !important;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    border: 0;
+  }
+  .impact .dFieldPaper :is(td, th) {
+    font-size: 10px;
+    padding: 12px 5px;
+    white-space: normal;
+    border: 1px solid #b4c0ba;
+  }
+  .dFieldPaper p {
+    margin: 14px 0;
+  }
+  .dFieldPaper tr {
+    break-inside: avoid;
+  }
+}
+
+.dReserve {
+  background: #e6f1eb;
+  border-color: #b2cfc0;
+}
+.dClear {
+  padding: 8px;
+  border-left: 3px solid #a85a10;
+  background: #fff5e5;
+  color: #69390a !important;
+}
+@media print {
+  .impact .dFieldPaper td {
+    height: 47px;
+  }
+  .dPaper .dClear {
+    padding: 5px;
+  }
+  .dFieldPaper p {
+    overflow-wrap: anywhere;
+  }
+}
+
+.dStart progress {
+  width: 100%;
+  height: 10px;
+  margin: 24px 0 8px;
+  accent-color: #f8c66d;
+}
+.impact .dStart .dCaption {
+  margin: 16px 20px;
+}
+.dStart .dCampus {
+  min-height: 170px;
+}

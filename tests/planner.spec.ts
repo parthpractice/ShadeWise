@@ -6,7 +6,7 @@ import { parseProject } from '../src/model/project.ts'
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 const coverage = (page: Page) => page.getByTestId('coverage')
 async function launch(page: Page) {
-  await page.goto('/')
+  await page.goto('/atlas.html')
   await expect(coverage(page)).toHaveText('28.4%')
 }
 test('loads the aerial locally, compares plans and applies a preview with undo and redo', async ({
@@ -18,7 +18,7 @@ test('loads the aerial locally, compares plans and applies a preview with undo a
     if (/^https?:/.test(r.url()) && !r.url().startsWith('http://127.0.0.1:4173/'))
       faults.push('external request')
   })
-  const response = await page.goto('/')
+  const response = await page.goto('/atlas.html')
   expect(response?.headers()['x-content-type-options']).toBe('nosniff')
   await expect(coverage(page)).toHaveText('28.4%')
   await button(page, 'Baseline').click()

@@ -164,3 +164,7 @@ Started an independent edition from verified commit 50b70e3. Retained the origin
 ### Fixed-layout stress tests
 
 Added single-factor and combined cases to the school study. Keep the same positions in every month, account for the worst individual tree loss without an installation refund, isolate care and contingency, and omit inapplicable cases. The two base designs meet both thresholds in four and two of eleven cases respectively. These are deterministic scenarios, not probabilities.
+
+## 22 December 2026 · Decision workflow and print review
+
+Built a map-led opening, moving hourly shadows, routes to Atlas and annual analysis, the risk table and an adjustable investment proposal. The review separates the study budget from a preview limit and identifies the extra funding needed at higher prices. Added numbered locations, clearance warnings, a blank field sheet, coordinate-free results and an optional consent-based feedback download. While reviewing a recording under load, the first screen held only a progress message. Changed it to show the existing site, clock, costs and assumptions as the annual search runs. Retained direct entry to Atlas for the local Pro launcher and atlas.html for hosted users.

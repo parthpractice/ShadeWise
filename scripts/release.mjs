@@ -78,7 +78,7 @@ const offline = withPolicy(
   )
 if (!offline.includes('http-equiv="Content-Security-Policy"') || offline.includes('src="./assets/'))
   throw Error('Missing offline security policy or unresolved assets.')
-writeFileSync('dist/index.html', withPolicy(html, hosted))
+writeFileSync('dist/atlas.html', withPolicy(html, hosted))
 writeFileSync('dist/THIRD-PARTY.txt', notices)
 writeFileSync(
   'dist/_headers',
@@ -107,4 +107,16 @@ function intelligencePage(page) {
 }
 writeFileSync('release/ShadeWise-Intelligence.html', intelligencePage(offline))
 writeFileSync('dist/intelligence.html', intelligencePage(withPolicy(html, hosted)))
-console.log('Packaged Atlas, Impact and Intelligence for hosted and standalone use')
+function decisionPage(page) {
+  return page
+    .replace(/<html\b/i, '<html data-decision')
+    .replace(
+      /<title>.*?<\/title>/,
+      '<title>ShadeWise Decision Intelligence — School investment planner</title>',
+    )
+}
+writeFileSync('release/ShadeWise-Decision-Intelligence.html', decisionPage(offline))
+const home = decisionPage(withPolicy(html, hosted))
+writeFileSync('dist/index.html', home)
+writeFileSync('dist/decision.html', home)
+console.log('Packaged Decision Intelligence, annual, study-day and Atlas workspaces')

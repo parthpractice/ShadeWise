@@ -155,9 +155,9 @@ export function createAtlasServer(apiKey, request) {
           return send(r, 403)
         return await gateway(q.url, r)
       }
-      const path = q.url === '/' ? '/index.html' : q.url
+      const path = q.url === '/' ? '/atlas.html' : q.url
       if (
-        !/^\/(index\.html|impact\.html|intelligence\.html|THIRD-PARTY\.txt|(?:assets|draco)\/[a-zA-Z0-9._-]+)$/.test(
+        !/^\/(index\.html|decision\.html|atlas\.html|impact\.html|intelligence\.html|THIRD-PARTY\.txt|(?:assets|draco)\/[a-zA-Z0-9._-]+)$/.test(
           path,
         ) ||
         !types[extname(path)]

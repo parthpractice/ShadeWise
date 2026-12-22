@@ -37,12 +37,16 @@ import { Costs, Confidence, FieldLog, inr, pct } from './ImpactDetails.tsx'
 import { Annual } from './Annual.tsx'
 import './impact.css'
 import './annual.css'
+import './decision.css'
 const tabs = [
   'Site comparison',
   'Costs & growth',
   'Confidence',
   'Field checks',
   'Annual strategy',
+  'Overview',
+  'Risk & resilience',
+  'Investment proposal',
 ] as const
 const compare = ['Proposed', 'Swipe', 'Side by side'] as const
 type Overlay = 'Plan settings' | 'Study library' | 'Send layout to Atlas?' | 'Executive brief'
@@ -52,15 +56,19 @@ export function Impact({
   send,
 }: {
   atlas: Project
-  leave: () => void
+  leave: (search?: boolean) => void
   send: (p: Project) => void
 }) {
   const [study, setStudy] = useState(school)
   const [page, tab] = useState<(typeof tabs)[number]>(
-      document.documentElement.hasAttribute('data-intelligence') ||
-        location.hash === '#intelligence'
-        ? tabs[4]
-        : tabs[0],
+      location.hash === '#decision' ||
+        ((document.documentElement.hasAttribute('data-decision') || import.meta.env.DEV) &&
+          !location.hash)
+        ? tabs[5]
+        : document.documentElement.hasAttribute('data-intelligence') ||
+            location.hash === '#intelligence'
+          ? tabs[4]
+          : tabs[0],
     ),
     [view, compareAs] = useState<(typeof compare)[number]>(compare[0])
   const [mode, choose] = useState<Mode>('people'),
@@ -70,7 +78,25 @@ export function Impact({
   const [cut, slide] = useState(45),
     [modal, open] = useState<Overlay | null>(null),
     [present, showcase] = useState(false)
-  const annual = page === tabs[4]
+  const decision =
+    page === tabs[5]
+      ? 'overview'
+      : page === tabs[6]
+        ? 'risk'
+        : page === tabs[7]
+          ? 'proposal'
+          : undefined
+  const annual = page === tabs[4] || !!decision
+  const go = (where: 'overview' | 'risk' | 'proposal' | 'annual' | 'field') => {
+    runClock(null)
+    showBrief(false)
+    tab(
+      { overview: tabs[5], risk: tabs[6], proposal: tabs[7], annual: tabs[4], field: tabs[3] }[
+        where
+      ],
+    )
+    window.scrollTo(0, 0)
+  }
   const [revision, refresh] = useState(0)
   const [annualView, remember] = useState<StudyFile['annualView']>()
   const [brief, showBrief] = useState(false)
@@ -247,11 +273,12 @@ export function Impact({
     <div className={'impact' + (present ? ' presenting' : '')}>
       <header className="iHeader">
         <div className="iWrap">
-          <div className="iMark">
+          <div className={decision ? 'iMark dBrand' : 'iMark'}>
             <span className="iSymbol">
               <Sun />
             </span>
-            ShadeWise <b>{annual ? 'Intelligence' : 'Impact'}</b>
+            ShadeWise{' '}
+            <b>{decision ? 'Decision Intelligence' : annual ? 'Intelligence' : 'Impact'}</b>
           </div>
           <div className="iActions">
             {!present && (
@@ -281,11 +308,33 @@ export function Impact({
             )}
             <button
               className="iGold"
-              onClick={() => (annual ? showBrief(true) : dialog('Executive brief'))}
-              aria-label={annual ? 'Annual brief' : 'Executive brief'}
+              onClick={() =>
+                decision
+                  ? go(decision === 'proposal' ? 'overview' : 'proposal')
+                  : annual
+                    ? showBrief(true)
+                    : dialog('Executive brief')
+              }
+              aria-label={
+                decision
+                  ? decision === 'proposal'
+                    ? 'Back to overview'
+                    : 'View proposal'
+                  : annual
+                    ? 'Annual brief'
+                    : 'Executive brief'
+              }
             >
               <ChartColumn />
-              <span>{annual ? 'Annual brief' : 'Executive brief'}</span>
+              <span>
+                {decision
+                  ? decision === 'proposal'
+                    ? 'Back to overview'
+                    : 'View proposal'
+                  : annual
+                    ? 'Annual brief'
+                    : 'Executive brief'}
+              </span>
             </button>
           </div>
         </div>
@@ -293,13 +342,14 @@ export function Impact({
       <div className="iWrap iDeck">
         {!present && (
           <nav aria-label="Impact views" className="iTabs">
-            {[tabs[0], tabs[4], tabs[1], tabs[2], tabs[3]].map((t) => (
+            {[tabs[5], tabs[4], tabs[6], tabs[7], tabs[0], tabs[1], tabs[2], tabs[3]].map((t) => (
               <button
                 key={t}
                 aria-pressed={t === page}
                 onClick={() => {
                   showBrief(false)
                   tab(t)
+                  window.scrollTo(0, 0)
                   runClock(null)
                 }}
               >
@@ -308,29 +358,36 @@ export function Impact({
             ))}
           </nav>
         )}
-        <div className="iTitle">
-          <div>
-            <p className="iEyebrow">
-              <School />
-              {p.place}
-            </p>
-            <h1>{p.title}</h1>
-            <p>
-              {annual ? year + ' solar calendar' : s.date} · {s.zoneId || 'UTC ' + s.offset} ·{' '}
-              {s.width} × {s.depth} m · {c.goal}% shade target · Design year {year + c.horizon}
-            </p>
+        {!decision && (
+          <div className="iTitle">
+            <div>
+              <p className="iEyebrow">
+                <School />
+                {p.place}
+              </p>
+              <h1>{p.title}</h1>
+              <p>
+                {annual ? year + ' solar calendar' : s.date} · {s.zoneId || 'UTC ' + s.offset} ·{' '}
+                {s.width} × {s.depth} m · {c.goal}% shade target · Design year {year + c.horizon}
+              </p>
+            </div>
+            <div className="iActions">
+              <button className="iOutline" onClick={() => dialog('Study library')}>
+                <FolderOpen /> Change site <ChevronDown />
+              </button>
+              <button className="iPrimary" onClick={() => dialog('Plan settings')}>
+                <SlidersHorizontal /> Plan settings
+              </button>
+            </div>
           </div>
-          <div className="iActions">
-            <button className="iOutline" onClick={() => dialog('Study library')}>
-              <FolderOpen /> Change site <ChevronDown />
-            </button>
-            <button className="iPrimary" onClick={() => dialog('Plan settings')}>
-              <SlidersHorizontal /> Plan settings
-            </button>
-          </div>
-        </div>
+        )}
         {annual ? (
           <Annual
+            screen={decision}
+            go={go}
+            checks={checks}
+            settings={() => dialog('Plan settings')}
+            explore={() => leave(true)}
             key={revision}
             initial={annualView}
             remember={remember}

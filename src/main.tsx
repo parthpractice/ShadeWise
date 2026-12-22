@@ -58,6 +58,9 @@ const titles = {
 type Panel = keyof typeof titles
 function App() {
   const [workspace, switchTo] = useState<'atlas' | 'impact' | 'return'>(() =>
+    window.location.hash === '#decision' ||
+    (!window.location.hash &&
+      (document.documentElement.hasAttribute('data-decision') || import.meta.env.DEV)) ||
     window.location.hash === '#intelligence' ||
     window.location.hash === '#impact' ||
     document.documentElement.hasAttribute('data-impact')
@@ -214,7 +217,10 @@ function App() {
         <div hidden={!impact}>
           <Impact
             atlas={p}
-            leave={() => switchView(false)}
+            leave={(find) => {
+              switchView(false)
+              if (find) show('location')
+            }}
             send={(project) => {
               load(project)
               switchView(false)

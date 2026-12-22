@@ -11,7 +11,7 @@ test('standalone landmark study updates inspection, projected shade, undo and ex
     if (r.url().startsWith('https://')) outgoing.push(new URL(r.url()).hostname)
   })
   const button = (name: string) => page.getByRole('button', { name, exact: true })
-  await page.goto('/')
+  await page.goto('/atlas.html')
   await button('Explore India in 3D').click()
   await expect(button('View Qutb Minar')).toBeVisible()
   await page.getByRole('searchbox').fill('28.524416,77.18545')

@@ -281,3 +281,7 @@ Codex used project inspection, PowerShell, Git and SHA-256 checks to preserve th
 ### Model verification · 21 December 2026
 
 Codex wrote the stress and bill-of-quantities calculations in TypeScript. Ran node --test tests/risk.test.ts. Seven focused tests passed, including independent monthly timing and tree-loss replays, exclusion handling, cancellation, expense reconciliation and synthetic field-summary tests. For 25,000 person-hours and a ₹2 lakh study budget the ₹1,99,000 layout had 4 of 11 cases within both limits. The ₹1,84,500 alternative had 2. A 15% installation increase produces a ₹28,850 gap for the first option. No real field measurement is implied.
+
+## 22 December 2026 · Decision release review
+
+Codex used local inspection, TypeScript, React, Vite, Playwright Chromium, print emulation, axe, PowerShell and Git. Model identifier, reasoning setting, service speed, token counts, total elapsed time and cost are not available. The previous local build remains independent. Five focused decision browser checks and seven risk model checks passed. The first complete run passed 84 Node tests and 47 Chromium tests. The opt-in live scripts passed three public Indian address checks, five residential districts and four landmarks. No paid Google Photorealistic 3D Tiles session ran. Earlier Atlas browser fixtures now use atlas.html explicitly while the new tests exercise the root. A second build checks the improved opening during calculation. Only synthetic fixture values were used to exercise feedback and measurements.

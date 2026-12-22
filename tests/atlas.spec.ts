@@ -53,7 +53,7 @@ async function mockServices(page: Page, missingImage = false) {
     }
     return r.abort()
   })
-  await page.goto('/')
+  await page.goto('/atlas.html')
   await button(page, 'Search address').click()
   return requests
 }
