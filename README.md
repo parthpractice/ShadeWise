@@ -1,4 +1,34 @@
-# ShadeWise Intelligence
+# ShadeWise Decision Intelligence
+
+**Where should a school invest ₹2 lakh in shade, and what happens if its assumptions are wrong?**
+
+Compare fixed designs through the seasons. Find underserved activity zones, test the cost of delays or tree loss, then print a proposal for a facilities team.
+
+![Interactive campus shadows and investment decision](docs/images/decision.png)
+
+## Start here
+
+1. **Open the planner.** Use the hosted project root or open **release/ShadeWise-Decision-Intelligence.html** in a built release. For a fresh clone, follow **Run from source** below. The synthetic Bengaluru example works without an account, network, key or upload.
+2. **Watch the shadows.** Switch between **Existing** and **Proposed** and play the clock. Select **Optimise my campus** to change attendance, schedule, prices and growth.
+3. **Stress-test the investment.** Open **Risk & resilience**. Compare the cheaper layout under a shorter calendar. Check what fits with a 15% price reserve.
+4. **Review the plan.** Open **Investment proposal** for numbered locations, quantities, risks and costs. Print a blank observation sheet from **Field checks**.
+
+[Decision guide](docs/DECISION.md) · [Codex evidence](docs/EVIDENCE.md) · [Competition submission](docs/SUBMISSION.md) · [Requirements](docs/PRODUCT.md) · [Engineering plan](docs/PLAN.md)
+
+## What the example demonstrates
+
+| Fixed design            | Installation | Added shaded person-hours per 200 days | At 199 days | Cases meeting both limits |
+| ----------------------- | -----------: | -------------------------------------: | ----------: | ------------------------: |
+| Five trees + one canopy |    ₹1,84,500 |                                 25,058 |      24,933 |                   2 of 11 |
+| Six trees + one canopy  |    ₹1,99,000 |                                 25,477 |      25,350 |                   4 of 11 |
+
+One fewer day takes the lower-cost option below 25,000 hours. A 15% price increase takes the six-tree option ₹28,850 over budget. These are estimates for a fictional site at year five. Scenario counts have no assigned probability. Confirm clearances, measured geometry and quotations before a purchase.
+
+![Budget safeguards and stress analysis](docs/images/resilience.png)
+
+The root and **decision.html** open the decision workspace. **intelligence.html** opens the annual view, **impact.html** opens the study-day comparison, and **atlas.html** opens the editor. The loopback Atlas launcher still opens its map workspace. Select **Impact studio → Overview** there.
+
+## Annual planning companion
 
 **How much shade can ₹2 lakh buy across a school year?** The offline planner evaluates fixed layouts using attendance, the path of the sun, installation costs and a Shade Equity Index. It shows what each choice means for the least-served activity zone.
 
@@ -134,7 +164,7 @@ On macOS or Linux use `npm` and `npx` without `.cmd`, and `export PLAYWRIGHT_BRO
 | `npm run format`                      | Apply Prettier to code and documentation                                                                              |
 | `npm run check`                       | Check formatting, lint with zero warnings allowed, run strict TypeScript, unit tests and build                        |
 | `npm test`                            | Run pure model, project and geographic tests                                                                          |
-| `npm run build`                       | Create dist, all three standalone HTML files and release/ShadeWise-Atlas-Pro.zip                                      |
+| `npm run build`                       | Create dist, four standalone HTML files and release/ShadeWise-Atlas-Pro.zip                                           |
 | `npm run test:residential`            | Live neighbourhood checks on four Indian districts and a typed search, including a phone-sized viewport.              |
 | `npm run test:landmarks`              | Test four live Indian 3D landmark studies, shadows, height controls and project downloads in the standalone release.  |
 | `npm run test:india`                  | Opt-in, low-volume live checks on three public Indian locations using the built HTML. Requires Chromium and internet. |
@@ -146,6 +176,9 @@ On macOS or Linux use `npm` and `npx` without `.cmd`, and `export PLAYWRIGHT_BRO
 The offline file intentionally bundles the photo, city catalogue, Three.js and fonts. Expect a larger build than a network-only web viewer. Use the standalone HTML when opening from disk. Serve dist over HTTP or HTTPS.
 
 ## Model and architecture
+
+- [Decision workspace](src/Decision.tsx) uses the annual pool and selected objective. [Risk calculations](src/model/risk.ts) rebuild the timing and height alternatives, check individual losses and retain the worst annual tree loss. Capital reserve and recurring care are separate.
+- [Field evidence](src/Validation.tsx) exports a coordinate-free summary and printable worksheet. Planner feedback requires consent to export and is excluded from study files and proposals.
 
 - [Annual strategy](src/Annual.tsx) presents a [fixed-layout search, equity calculation and spending curve](src/model/annual.ts). The [daily cross-check](src/model/calendar.ts) replays each active date with independently rebuilt daylight masks. Tests cover the [calculation](tests/annual.test.ts) and [end-to-end interactions](tests/annual.spec.ts).
 
@@ -165,6 +198,8 @@ The offline file intentionally bundles the photo, city catalogue, Three.js and f
 Limits include 64 objects per plan, eight zones, site width 16–300 m, depth 12–300 m, design object heights 0.5–250 m, mapped height overrides 1–900 m above ground and above the building base, dates in 2000–2099 and offsets −12 to +14 in quarter hours. Very small features and low solar angles are less reliable. No surveying, heat prediction, weather, terrain, atmospheric refraction or leaf-transmission analysis is provided. Verify heights, dimensions and field conditions before committing funds.
 
 ## Security and privacy
+
+The decision planner adds no dependencies or remote storage. Proposals include the study title, place and layout. The full field CSV includes coordinates. The anonymous summary omits these but still contains observation times. Only opted-in aggregate field errors enter a proposal. Keep private studies, observations and feedback out of the repository.
 
 Annual analysis runs locally. No new runtime dependencies or network services are required. The three annual CSV files use dates, numbers and fixed headings. The JSON study may contain private geometry, place names and photos. Keep it on a trusted device. No remote service receives the study through annual analysis. The separately opted-in Atlas address and map services have their own data flows.
 
@@ -187,8 +222,8 @@ Publishing exposes all tracked files and history, including source, tests, publi
    ```
 
 3. Set **Settings → Pages → Source** to **GitHub Actions**.
-4. Open **Actions → Check and publish ShadeWise → Run workflow** on main. Pushes and pull requests check the build. A manual main run publishes after checks. The deployment job checks the public page title and the annual planner entry. Download **ShadeWise-offline** from a successful main run for the portable build.
-5. Verify the public repository and deployment in a signed-out browser. Open **intelligence.html** under the published project URL and test the annual case, map, budget and report. Copy the actual public URLs into the submission. For a publicly downloadable offline release, attach ShadeWise-Intelligence.html and ShadeWise-Intelligence-Demo.zip to a GitHub Release. Never upload credentials. GitHub Pages can host the keyless planning workspace only.
+4. Open **Actions → Check and publish ShadeWise → Run workflow** on main. Pushes and pull requests check the build. A manual main run publishes after checks. The deployment job checks the root decision page and the annual entry. Download **ShadeWise-offline** from a successful main run for the portable build.
+5. Verify the public repository and deployment in a signed-out browser. Test the project root, map, annual case, risk tab and proposal. Copy the actual public URLs into the submission. For a publicly downloadable offline release, attach ShadeWise-Decision-Intelligence.html and ShadeWise-Decision-Intelligence-Demo.zip to a GitHub Release. Never upload credentials. GitHub Pages can host the keyless planning workspace only.
 
 ## Challenge evidence
 

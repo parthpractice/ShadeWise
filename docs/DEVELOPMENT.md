@@ -168,3 +168,7 @@ Added single-factor and combined cases to the school study. Keep the same positi
 ## 22 December 2026 · Decision workflow and print review
 
 Built a map-led opening, moving hourly shadows, routes to Atlas and annual analysis, the risk table and an adjustable investment proposal. The review separates the study budget from a preview limit and identifies the extra funding needed at higher prices. Added numbered locations, clearance warnings, a blank field sheet, coordinate-free results and an optional consent-based feedback download. While reviewing a recording under load, the first screen held only a progress message. Changed it to show the existing site, clock, costs and assumptions as the annual search runs. Retained direct entry to Atlas for the local Pro launcher and atlas.html for hosted users.
+
+### Decision Intelligence release · 22 December 2026
+
+Created the decision guide, updated submission text, and packaged the working application, itemised sample proposal, blank field sheet and captioned walkthrough. Print emulation verified three A4 pages for the sample and one for the blank worksheet. Visually reviewed desktop, phone, print and video frames. Reviewed the archive with networking disabled. Verified five static entry points under a local project subdirectory at phone width. A GitHub remote, published site, partner endorsement, measured field observations and contest receipt are not available.

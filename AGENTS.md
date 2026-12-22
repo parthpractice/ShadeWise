@@ -11,3 +11,5 @@
 - Keep Impact available through both the hosted and keyless single-file releases. Maintain separate occupancy and priority scores. Treat costs, growth and school attendance as illustrative. Keep field measurements private and never manufacture validation evidence. Run the Impact browser suite, including the Atlas transfer, after changing either workspace.
 
 - For Intelligence, keep one layout fixed across dates. Preserve daily and annual checks, explicit missing samples, deterministic ties and the separate capital and care figures. Update the Bengaluru guide and tests together when model results change. Check the standalone annual planner, accessibility, exports and 3D transfer.
+
+- Keep Decision Intelligence offline-first. Check thresholds on unrounded values and compare the same coordinates across dates. Report only applicable scenarios. Keep private feedback out of saved studies. Test printed pages, mobile navigation and earlier entry points before release.

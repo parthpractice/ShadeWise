@@ -72,3 +72,14 @@ Retain the earlier version. Match height records with independent geometry check
 6. **Document** the [methods and limitations](INTELLIGENCE.md), recorded results and reproducible case.
 7. **Ship** an offline HTML file, checked demonstration ZIP, local Atlas release and evidence snapshot. Account publication remains separate.
 8. **Automate** all model and browser tests on pushes and pull requests. Verify the annual entry in the manual Pages workflow.
+
+## Decision Intelligence · 21–22 December
+
+1. **Understand** how small changes to school schedules and costs affect the proposed purchase.
+2. **Plan** a map-first introduction, fixed stress cases and an investment proposal.
+3. **Build** cost reserve previews, shadow playback, scenario comparisons, printable quantities and a field evidence workflow.
+4. **Test** invalid inputs, loss of a tree, alternative timetables, cost logic, local exports, print, access and responsive layouts.
+5. **Review** case counts, clearance warnings, data privacy and launch routes.
+6. **Document** the [decision guide](DECISION.md), pilot procedure and limitations.
+7. **Ship** offline HTML, sample proposal, field sheet, recording, portable package and evidence. External publication requires an account.
+8. **Automate** risk and print tests in the push and pull request workflow. Verify the decision entry on manual deployment.
