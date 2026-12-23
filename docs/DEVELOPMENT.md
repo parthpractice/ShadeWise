@@ -210,3 +210,7 @@ Connected the overview, lower-cost preview, dependency explorer, report, five-si
 ### Enterprise packaging and QA · 23 December
 
 Updated the public walkthrough, sample reports and submission guidance. All 95 Node tests passed. Recalculation matched all five school scenarios and the five district option sets. Corrected the mobile portfolio header. A separate 320 px browser check confirmed that the portfolio, overview and dialog now fit. Verified all five static entries in a local subdirectory. Generated and visually inspected the three proposal pages and blank worksheet. The printed plan shows that the installation misses the original target.
+
+### Accessibility follow-up · 23 December
+
+Full browser review found a contrast regression on light panels and a missing keyboard focus return when closing the walkthrough. Isolated the gold colour to the dark card action and restored focus to the original trigger when the dialog unmounts. The timed test exercised all six chapters and replay before finding the focus issue.

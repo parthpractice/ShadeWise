@@ -22,8 +22,12 @@ export function Tour({ p, exit }: { p: InvestmentProps; exit: () => void }) {
   const step = Math.min(5, Math.floor(time / 15))
   useEffect(() => {
     const node = ref.current!
+    const trigger = document.activeElement
     node.showModal()
-    return () => node.close()
+    return () => {
+      node.close()
+      if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus()
+    }
   }, [])
   useEffect(() => {
     if (!running) return

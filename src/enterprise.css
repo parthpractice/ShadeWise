@@ -56,8 +56,6 @@
   line-height: 1.23;
   overflow-wrap: anywhere;
 }
-.impact .eCards p,
-.impact .ePair p,
 .impact .dDecision button.eJump {
   border: 0;
   color: #ffda8a;
@@ -89,6 +87,8 @@
   }
 }
 
+.impact .eCards p,
+.impact .ePair p,
 .impact .eImport p,
 .impact .ePortfolio details p,
 .impact .eShow p {

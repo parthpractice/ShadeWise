@@ -333,3 +333,7 @@ After the service became available, the approved file operation succeeded. Used 
 ### Enterprise package verification · 23 December
 
 `npm.cmd run check` passed Prettier, ESLint, strict TypeScript, all 95 Node tests without skips, and the Vite build. Vite reported a bundle-size warning and two library directive warnings. The build verified 22 Atlas Pro entries and 18 static entries. `node scripts/school.mjs` and `node scripts/district.mjs` matched the saved calculations. `node scripts/sample-decision.mjs` verified three A4 proposal pages and one blank worksheet. Inspected the print-emulated pages and checked the content widths at 795 px. The three report widths were all 795 px. Desktop and 320 px mobile captures confirmed the Enterprise branding. The five static entry points loaded at 390 px under a local subdirectory without remote requests. No personal readings, private site data or third-party map imagery were collected for these checks.
+
+### Accessibility correction · 23 December
+
+The first full Enterprise run flagged light text on white and mint cards through axe. A separate Playwright clock and focus test detected that closing the dialog left the start button unfocused. The narrower mobile header check passed. Corrected the colour selector and explicit focus restoration. Independently, the five-city annual script passed the Atlas handoff and all 60 monthly checks. The first video recorded the earlier styling, so the release needs a fresh capture.
