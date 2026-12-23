@@ -218,3 +218,7 @@ Full browser review found a contrast regression on light panels and a missing ke
 ### Local viewer · 23 December
 
 Made the optional viewer resilient to one transient loopback status failure. Setup still requires the local gateway. The application does not retry billable sessions. Added fault injection to the local artificial-mesh test.
+
+### Release candidate · 23 December
+
+Regenerated the demo materials after the accessibility corrections. Rechecked the four printed pages and all five hosted entry points on loopback. The guided 90-second interaction and the longer captioned recording are separate ways to review the example. The demo ZIP includes both.
