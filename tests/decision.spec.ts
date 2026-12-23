@@ -27,7 +27,7 @@ test('offline opening explains the school decision and moves real calculated sha
   })
   page.on('pageerror', (e) => errors.push(e.name))
   await page.context().setOffline(true)
-  await start(page, pathToFileURL(resolve('release/ShadeWise-Precision.html')).href)
+  await start(page, pathToFileURL(resolve('release/ShadeWise-Enterprise.html')).href)
   await expect(page.locator('.dDecision')).toContainText('₹1,55,500')
   await btn(page, 'Existing').click()
   await expect(page.locator('.dCampus .iPlot')).toHaveAttribute('aria-label', /0 proposed/)

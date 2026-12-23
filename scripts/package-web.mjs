@@ -32,7 +32,7 @@ for (const name of ['index', 'atlas', 'decision', 'impact', 'intelligence']) {
 }
 assert(entries['index.html'].includes('data-decision'))
 assert(entries['_headers'] && entries['THIRD-PARTY.txt'])
-const output = 'release/ShadeWise-Precision-Web.zip'
+const output = 'release/ShadeWise-Enterprise-Web.zip'
 writeFileSync(output, zipSync(entries, { level: 6 }))
 const copy = unzipSync(readFileSync(output))
 assert.deepEqual(Object.keys(copy).sort(), Object.keys(entries).sort())

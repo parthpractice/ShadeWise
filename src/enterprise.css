@@ -1,0 +1,432 @@
+.impact .iTabs {
+  gap: clamp(13px, 1.42vw, 23px);
+}
+.impact .iTabs button {
+  font-size: 13px;
+}
+.impact .eStart {
+  padding-inline: 16px;
+  min-height: 41px;
+}
+.eCards,
+.ePair,
+.ePolicies,
+.eShow {
+  display: grid;
+  gap: 16px;
+  margin: 16px 0;
+}
+.eCards {
+  grid-template-columns: 1.25fr 1fr 0.88fr;
+}
+.eCards article,
+.impact .ePolicies button {
+  border-radius: 15px;
+  background: white;
+  padding: 22px;
+  border: 1px solid #cbdcd6;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.impact .eCards article:first-child {
+  background: #e3f2eb;
+  border-color: #b4d5c7;
+}
+.impact .eCards article:last-child {
+  background: #e7eeef;
+}
+.eLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  color: #126555;
+  font-weight: 780;
+  font-size: 11px;
+  line-height: 1.55;
+  letter-spacing: 1.15px;
+}
+.impact .eCards h2,
+.impact .ePair h2 {
+  font-size: 21px;
+  letter-spacing: -0.65px;
+  line-height: 1.23;
+  overflow-wrap: anywhere;
+}
+.impact .eCards p,
+.impact .ePair p,
+.impact .dDecision button.eJump {
+  border: 0;
+  color: #ffda8a;
+  background: transparent;
+  padding: 0;
+  margin: 0 0 6px;
+  justify-content: flex-start;
+  text-align: left;
+  font-size: 14px;
+  white-space: normal;
+}
+.impact .dDecision button.eJump:hover {
+  text-decoration: underline;
+}
+.impact .dDecision button.eJump:focus-visible {
+  outline-color: #ffda8a;
+}
+.impact .eCards button:focus-visible {
+  scroll-margin: 140px;
+}
+@media (max-width: 370px) {
+  .impact .iHeader .iMark.dBrand b {
+    display: inline;
+    font-size: 12px;
+  }
+  .impact .iHeader button.iMark.dBrand {
+    font-size: 14px;
+    gap: 3px;
+  }
+}
+
+.impact .eImport p,
+.impact .ePortfolio details p,
+.impact .eShow p {
+  color: #405c5b;
+  font-size: 14px;
+  line-height: 1.52;
+  margin: 0;
+}
+.impact .eCards small {
+  color: #3b5752;
+}
+.impact .eCards button {
+  margin-top: auto;
+}
+.eCards dl,
+.eNumbers {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0;
+}
+.eCards dt,
+.eNumbers span {
+  font-size: 12px;
+  color: #34534b;
+}
+.eCards dd,
+.eNumbers b {
+  font-size: 18px;
+  color: #113f36;
+  font-weight: 750;
+  display: block;
+  margin: 3px 0;
+}
+.eNumbers {
+  background: #edf4f1;
+  border-radius: 9px;
+  padding: 12px;
+  margin: 12px 0;
+  gap: 12px;
+}
+.impact .eCards p.eWarn {
+  border-left: 3px solid #b97621;
+  background: #fff3df;
+  color: #633510;
+  padding: 9px 12px;
+  font-size: 13px;
+}
+.ePair,
+.ePolicies {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.eDistrict {
+  grid-template-columns: minmax(0, 1.23fr) minmax(0, 1fr);
+}
+.ePair .dBox,
+.ePortfolio .dBox {
+  margin: 0;
+  min-width: 0;
+}
+.impact .ePair p,
+.impact .eImport p,
+.impact .ePortfolio details p {
+  margin: 9px 0 13px;
+}
+.impact .ePair .eLabel {
+  margin: 0 0 8px;
+}
+.impact .eResult {
+  display: grid;
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  margin: 7px 0;
+  background: #f6f9f7;
+  border: 1.5px solid transparent;
+  gap: 7px;
+  overflow-wrap: anywhere;
+  grid-template-columns: minmax(0, 1fr);
+  color: #123b36;
+}
+.impact .eResult:hover,
+.impact .ePolicies button:hover {
+  background: #e3f0ea;
+}
+.impact .eResult[aria-pressed='true'],
+.impact .ePolicies button[aria-pressed='true'] {
+  background: #e2f1eb;
+  border-color: #117060;
+  box-shadow: inset 3px 0 #117060;
+}
+.eResult > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+.eResult b {
+  font-size: 14px;
+}
+.eResult strong {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.impact .eResult small {
+  font-size: 12px;
+  color: #365753;
+}
+.eTrack {
+  height: 6px;
+  background: #ccddd6;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.eTrack i {
+  display: block;
+  height: 100%;
+  background: #107462;
+}
+.eMap {
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #dbe4d4;
+}
+.impact .eMap .iPlot {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+}
+.impact .ePolicies button {
+  color: #214641;
+  gap: 5px;
+  font-size: 14px;
+  text-align: left;
+  white-space: normal;
+}
+.impact .ePolicies button strong {
+  font-size: clamp(24px, 2.3vw, 36px);
+  letter-spacing: -1.15px;
+}
+.impact .ePortfolio :is(label, input, select) {
+  min-width: 0;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.impact .ePortfolio .dControls {
+  flex-wrap: wrap;
+}
+.impact .ePortfolio input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: #0a6757;
+}
+.impact .ePortfolio details {
+  margin-top: 15px;
+}
+.impact .ePortfolio summary {
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.impact .ePortfolio summary:focus-visible {
+  outline: 3px solid #157aaa;
+  outline-offset: 3px;
+}
+.impact .eTour {
+  color: #183935;
+  max-width: min(1120px, 96%);
+  width: 100%;
+  border: 0;
+  padding: clamp(16px, 2vw, 32px);
+  border-radius: 20px;
+  box-shadow: 0 22px 100px #051b1a55;
+  max-height: 94dvh;
+  overflow: auto;
+}
+.eTour::backdrop {
+  background: #031b22c9;
+}
+body:has(.eTour[open]) {
+  overflow: hidden;
+}
+.eSteps {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  margin: 17px 0;
+}
+.impact .eSteps button {
+  background: #eef3f1;
+  color: #34504c;
+  padding: 7px;
+  font-size: 13px;
+  white-space: normal;
+}
+.impact .eSteps button[aria-current='step'] {
+  color: #fff;
+  background: #125e51;
+}
+.eShow {
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  margin: 22px 0 14px;
+}
+.impact .eShow h2 {
+  font-size: clamp(25px, 2.6vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -1.1px;
+  margin: 11px 0;
+}
+.impact .eShow section p {
+  font-size: clamp(16px, 1.32vw, 20px);
+  margin: 14px 0;
+  line-height: 1.55;
+}
+.impact .eShow > div > p {
+  margin-top: 8px;
+  font-size: 13px;
+}
+.eTour progress {
+  width: 100%;
+  height: 8px;
+  accent-color: #0d705f;
+}
+.ePlayback {
+  margin-top: 13px;
+  flex-wrap: wrap;
+}
+.eMonths {
+  display: flex;
+  gap: 4px;
+  height: 80px;
+  align-items: flex-end;
+}
+.eMonths span {
+  flex: 1;
+  background: #157761;
+  border-radius: 3px;
+}
+@media (max-width: 1070px) {
+  .eCards {
+    grid-template-columns: 1fr 1fr;
+  }
+  .eCards article:last-child {
+    grid-column: 1/-1;
+  }
+  .decision .dTop .iActions {
+    flex-wrap: wrap;
+  }
+  .impact .eCards article {
+    padding: 17px;
+  }
+}
+@media (max-width: 820px) {
+  .ePair,
+  .eCards,
+  .eShow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .eShow {
+    gap: 12px;
+    margin: 12px 0;
+  }
+  .eSteps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 12px 0;
+  }
+  .impact .eTour .eMap .iPlot {
+    max-height: 31vh;
+  }
+  .impact .eShow section p {
+    margin: 8px 0;
+  }
+  .impact .eTour .iActions {
+    gap: 6px;
+  }
+  .impact .eTour button {
+    padding: 8px;
+  }
+  .decision .dTop > .iActions {
+    min-width: 0;
+  }
+  .decision .dTop label {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+}
+@media (max-width: 545px) {
+  .ePolicies {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .impact .ePolicies button {
+    padding: 12px;
+  }
+  .eTour .eLabel {
+    font-size: 10px;
+  }
+  .impact .eResult {
+    padding: 10px;
+  }
+  .impact .ePair .dBox {
+    padding: 14px;
+  }
+  .impact .eSteps button {
+    font-size: 11px;
+    padding: 5px;
+  }
+  .impact .eCards h2 {
+    font-size: 19px;
+  }
+  .eShow .eMap {
+    max-height: 26vh;
+  }
+  .impact .eShow h2 {
+    font-size: 23px;
+  }
+  .impact .eTour .eMap .iPlot {
+    max-height: 26vh;
+  }
+  .impact .eTour .iPair {
+    flex-wrap: nowrap;
+  }
+  .impact .eTour .ePlayback {
+    flex-wrap: wrap;
+  }
+  .impact .eTour .ePlayback button {
+    font-size: 12px;
+    min-height: 39px;
+  }
+  .impact .eTour .ePlayback svg {
+    display: none;
+  }
+}

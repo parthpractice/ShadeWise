@@ -3,7 +3,7 @@ import { chromium, expect } from '@playwright/test'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { mkdir } from 'node:fs/promises'
-const url = pathToFileURL(resolve('release/ShadeWise-Precision.html')).href
+const url = pathToFileURL(resolve('release/ShadeWise-Enterprise.html')).href
 await mkdir('.local/recording', { recursive: true })
 const browser = await chromium.launch()
 const size = { width: 1440, height: 1050 }
@@ -78,6 +78,24 @@ try {
     await page.getByLabel('Overview shadow time').fill(String(minute))
     await wait(320)
   }
+  await click('Dependencies')
+  await expect(page.locator('.eDepend')).toContainText('2,166')
+  await caption(
+    'If the cantilever is ruled out, re-planning cuts the gain by 86.1%. Check the supports first.',
+  )
+  await wait(4600)
+  await page.getByRole('button', { name: /Canopy price/ }).click()
+  await caption('A 50% increase in the canopy price changes the layout to two trees and one roof.')
+  await wait(3900)
+  await click('Portfolio')
+  await caption(
+    'Five fictional schools share ₹10 lakh. Compare maximum hours with the least-served school.',
+  )
+  await wait(4200)
+  await page.getByLabel('Shared budget').fill('500000')
+  await page.getByRole('button', { name: /Lift the lowest/ }).click()
+  await caption('With ₹5 lakh, prioritising access shifts funds and gives up some total hours.')
+  await wait(4400)
   await click('Annual strategy')
   await caption(
     'One design stays fixed across twelve months. Gold marks show the study-day alternative.',
@@ -109,7 +127,9 @@ try {
   await scroll(0)
   await click('Inspect this cost')
   await expect(page.locator('.dRisk .iKpis')).toContainText('₹1,26,500', { timeout: 60000 })
-  await caption('One tree and the roof retain over 99% of the estimated hours and save ₹29,000.')
+  await caption(
+    'One tree and the roof retain over 99% of the hours and save ₹54,000 over ten years.',
+  )
   await wait(4500)
   await click('Restore study budget')
   await caption(
@@ -152,13 +172,13 @@ try {
   await caption('Qutb Minar · A simplified 3D model with a published height of 72.5 metres.')
   await wait(4500)
   await click('ShadeWise home')
-  await caption('ShadeWise Precision · Know when to revise a plan before spending the budget.')
+  await caption('ShadeWise Enterprise · Know when to revise a plan before spending the budget.')
   await wait(4000)
   expect(external).toEqual([])
   expect(errors).toEqual([])
   await ctx.close()
-  await video.saveAs('release/ShadeWise-Precision-Walkthrough.webm')
-  console.log('Recorded the working Precision demo offline without page errors.')
+  await video.saveAs('release/ShadeWise-Enterprise-Walkthrough.webm')
+  console.log('Recorded the working Enterprise demo offline without page errors.')
 } finally {
   await browser.close()
 }

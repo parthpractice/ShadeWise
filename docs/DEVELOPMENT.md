@@ -202,3 +202,7 @@ Preserved Precision at 372fc0f and created an independent local clone with its h
 ## 23 December 2026 · Decisions and allocation
 
 Added the target-aware value comparison, new scenario searches, the care-cost calculation and a multiple-choice budget solver. Generated options locally for five explicitly fictional campuses. The Enterprise UI is being integrated and verified separately.
+
+### Enterprise screens · 23 December
+
+Connected the overview, lower-cost preview, dependency explorer, report, five-site planner, restricted layout comparison and reversible walkthrough. Fixed a clipped mobile header and an old edition label. Packaged the exact example calculations for immediate use and kept edited studies on the live solver. Added script checks for both sample files, import and privacy checks and an accelerated tour test.

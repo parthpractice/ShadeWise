@@ -538,11 +538,7 @@
 }
 @media (max-width: 600px) {
   .impact .dBrand b {
-    font-size: 0;
-  }
-  .impact .dBrand b:after {
-    content: 'Precision';
-    font-size: 15px;
+    font-size: 14px;
   }
   .dTop {
     gap: 12px;

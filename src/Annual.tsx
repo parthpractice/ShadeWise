@@ -45,10 +45,13 @@ type Props = DecisionNav & {
   close: () => void
   apply: (study: StudyFile) => void
 }
+import { isExample, schoolAnalysis } from './samples.ts'
 const cache = new WeakMap<StudyFile, Analysis>()
 export function Annual(props: Props) {
   const { study } = props
-  const [data, loaded] = useState(() => cache.get(study))
+  const [data, loaded] = useState(
+    () => cache.get(study) ?? (isExample(study) ? schoolAnalysis() : undefined),
+  )
   const [progress, report] = useState(0)
   const [failed, fail] = useState(false)
   useEffect(() => {

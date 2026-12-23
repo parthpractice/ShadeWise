@@ -38,6 +38,8 @@ import { Annual } from './Annual.tsx'
 import './impact.css'
 import './annual.css'
 import './decision.css'
+import { Portfolio } from './Portfolio.tsx'
+import './enterprise.css'
 const tabs = [
   'Site comparison',
   'Costs & growth',
@@ -47,6 +49,8 @@ const tabs = [
   'Overview',
   'Risk & resilience',
   'Investment proposal',
+  'Dependencies',
+  'Portfolio',
 ] as const
 const compare = ['Proposed', 'Swipe', 'Side by side'] as const
 type Overlay = 'Plan settings' | 'Study library' | 'Send layout to Atlas?' | 'Executive brief'
@@ -89,15 +93,26 @@ export function Impact({
         ? 'risk'
         : page === tabs[7]
           ? 'proposal'
-          : undefined
-  const annual = page === tabs[4] || !!decision
-  const go = (where: 'overview' | 'risk' | 'proposal' | 'annual' | 'field') => {
+          : page === tabs[8]
+            ? 'dependencies'
+            : undefined
+  const portfolio = page === tabs[9]
+  const annual = page === tabs[4] || !!decision || portfolio
+  const go = (
+    where: 'overview' | 'risk' | 'proposal' | 'annual' | 'field' | 'dependencies' | 'portfolio',
+  ) => {
     runClock(null)
     showBrief(false)
     tab(
-      { overview: tabs[5], risk: tabs[6], proposal: tabs[7], annual: tabs[4], field: tabs[3] }[
-        where
-      ],
+      {
+        overview: tabs[5],
+        risk: tabs[6],
+        proposal: tabs[7],
+        annual: tabs[4],
+        field: tabs[3],
+        dependencies: tabs[8],
+        portfolio: tabs[9],
+      }[where],
     )
     window.scrollTo(0, 0)
   }
@@ -289,9 +304,9 @@ export function Impact({
         <div className="iWrap">
           <button
             type="button"
-            aria-label={`ShadeWise ${decision ? 'Precision' : annual ? 'Intelligence' : 'Impact'} home`}
+            aria-label={`ShadeWise ${decision || portfolio ? 'Enterprise' : annual ? 'Intelligence' : 'Impact'} home`}
             title="Home"
-            className={decision ? 'iMark dBrand' : 'iMark'}
+            className={decision || portfolio ? 'iMark dBrand' : 'iMark'}
             onClick={() => {
               if (present) void fullscreen()
               go('overview')
@@ -300,10 +315,11 @@ export function Impact({
             <span className="iSymbol">
               <Sun />
             </span>
-            ShadeWise <b>{decision ? 'Precision' : annual ? 'Intelligence' : 'Impact'}</b>
+            ShadeWise{' '}
+            <b>{decision || portfolio ? 'Enterprise' : annual ? 'Intelligence' : 'Impact'}</b>
           </button>
           <div className="iActions">
-            {!present && (
+            {!present && !portfolio && (
               <>
                 <button
                   aria-label="Atlas editor"
@@ -328,43 +344,65 @@ export function Impact({
                 <span>{present ? 'Exit' : 'Present'}</span>
               </button>
             )}
-            <button
-              className="iGold"
-              onClick={() =>
-                decision
-                  ? go(decision === 'proposal' ? 'overview' : 'proposal')
-                  : annual
-                    ? showBrief(true)
-                    : dialog('Executive brief')
-              }
-              aria-label={
-                decision
-                  ? decision === 'proposal'
-                    ? 'Back to overview'
-                    : 'View proposal'
-                  : annual
-                    ? 'Annual brief'
-                    : 'Executive brief'
-              }
-            >
-              <ChartColumn />
-              <span>
-                {decision
-                  ? decision === 'proposal'
-                    ? 'Back to overview'
-                    : 'View proposal'
-                  : annual
-                    ? 'Annual brief'
-                    : 'Executive brief'}
-              </span>
-            </button>
+            {portfolio ? (
+              <button
+                className="iGold"
+                aria-label="Return to overview"
+                onClick={() => go('overview')}
+              >
+                <ArrowLeft />
+                <span>Overview</span>
+              </button>
+            ) : (
+              <button
+                className="iGold"
+                onClick={() =>
+                  decision
+                    ? go(decision === 'proposal' ? 'overview' : 'proposal')
+                    : annual
+                      ? showBrief(true)
+                      : dialog('Executive brief')
+                }
+                aria-label={
+                  decision
+                    ? decision === 'proposal'
+                      ? 'Back to overview'
+                      : 'View proposal'
+                    : annual
+                      ? 'Annual brief'
+                      : 'Executive brief'
+                }
+              >
+                <ChartColumn />
+                <span>
+                  {decision
+                    ? decision === 'proposal'
+                      ? 'Back to overview'
+                      : 'View proposal'
+                    : annual
+                      ? 'Annual brief'
+                      : 'Executive brief'}
+                </span>
+              </button>
+            )}
           </div>
         </div>
       </header>
       <div className="iWrap iDeck">
         {!present && (
           <nav aria-label="Impact views" className="iTabs">
-            {[tabs[5], tabs[4], tabs[6], tabs[7], tabs[0], tabs[1], tabs[2], tabs[3]].map((t) => (
+            {[
+              tabs[5],
+              tabs[4],
+              tabs[8],
+              tabs[9],
+              tabs[6],
+              tabs[7],
+              tabs[0],
+              tabs[1],
+              tabs[2],
+              tabs[3],
+            ].map((t) => (
               <button
                 key={t}
                 aria-pressed={t === page}
@@ -380,7 +418,8 @@ export function Impact({
             ))}
           </nav>
         )}
-        {!decision && (
+        <Portfolio active={portfolio} current={study} home={() => go('overview')} />
+        {!decision && !portfolio && (
           <div className="iTitle">
             <div>
               <p className="iEyebrow">
@@ -403,7 +442,7 @@ export function Impact({
             </div>
           </div>
         )}
-        {annual ? (
+        {portfolio ? null : annual ? (
           <Annual
             screen={decision}
             go={go}

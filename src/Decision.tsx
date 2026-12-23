@@ -47,9 +47,13 @@ import { delhi, referenceScenes } from './model/showcase.ts'
 import type { Project } from './model/project.ts'
 import aerial from './data/boston.jpg?inline'
 import { sunAt } from './model/solar.ts'
+import { alternative, ReviewCards, Dependencies, useDependencies } from './Investment.tsx'
+import { Tour } from './Tour.tsx'
 export type DecisionNav = {
-  screen?: 'overview' | 'risk' | 'proposal'
-  go: (v: 'overview' | 'risk' | 'proposal' | 'annual' | 'field') => void
+  screen?: 'overview' | 'risk' | 'proposal' | 'dependencies'
+  go: (
+    v: 'overview' | 'risk' | 'proposal' | 'annual' | 'field' | 'dependencies' | 'portfolio',
+  ) => void
   settings: () => void
   explore: () => void
   example: (project: Project) => void
@@ -103,7 +107,7 @@ function Objective({ p }: { p: Props }) {
     </label>
   )
 }
-function Header({ p, title }: { p: Props; title: string }) {
+function Header({ p, title, tour }: { p: Props; title: string; tour?: () => void }) {
   const c = p.study.settings
   return (
     <div className="dTop">
@@ -115,6 +119,12 @@ function Header({ p, title }: { p: Props; title: string }) {
         <h1>{title}</h1>
       </div>
       <div className="iActions">
+        {tour && (
+          <button className="iPrimary eStart" onClick={tour}>
+            <Play />
+            Start 90-second demo
+          </button>
+        )}
         {p.screen !== 'proposal' && <Objective p={p} />}
         <button className="iOutline" onClick={p.settings}>
           <SlidersHorizontal />
@@ -179,7 +189,9 @@ function PublicSites({ open }: { open: (project: Project) => void }) {
     </section>
   )
 }
-function Overview({ p }: { p: Props }) {
+type Checks = ReturnType<typeof useDependencies>
+function Overview({ p, checks }: { p: Props; checks: Checks }) {
+  const [tour, show] = useState(false)
   const { c, sample, grown } = params(p),
     { plan, data } = p
   const [playing, play] = useState(false),
@@ -194,13 +206,19 @@ function Overview({ p }: { p: Props }) {
     const id = setTimeout(() => set(minute >= 1080 ? 360 : minute + 15), reduced ? 1200 : 300)
     return () => clearTimeout(id)
   }, [minute, playing, set])
+  const cheaper = alternative(p)
   const diff = plan.annual - data.reference.annual
   const selected = plan.monthly[p.month]
   const campus = p.study.project.place === 'Bengaluru, India · Synthetic campus'
   const gap = plan.zones.filter((z) => z.after !== null && z.after * 100 < c.goal).length
   return (
     <div className="dHome">
+      {tour && <Tour p={p} exit={() => show(false)} />}
       <Header
+        tour={() => {
+          play(false)
+          show(true)
+        }}
         p={p}
         title={
           campus ? 'Where should we invest ' + inr(c.budget) + '?' : 'Where will shade help most?'
@@ -340,6 +358,14 @@ function Overview({ p }: { p: Props }) {
               </dd>
             </div>
           </dl>
+          {cheaper && cheaper.ten > 0 && (
+            <button
+              className="eJump"
+              onClick={() => document.querySelector<HTMLButtonElement>('.eCards button')?.focus()}
+            >
+              Compare a {inr(cheaper.ten)} ten-year saving <ArrowRight />
+            </button>
+          )}
           <button className="dCta" onClick={p.settings}>
             Optimise my campus <ArrowRight />
           </button>
@@ -355,6 +381,7 @@ function Overview({ p }: { p: Props }) {
           </p>
         </section>
       </div>
+      <ReviewCards p={p} checks={checks} />
       <div className="dRoutes">
         <button onClick={p.explore}>
           <MapPin />
@@ -399,24 +426,38 @@ type Row = Choice & { run: Exposure }
 const runs = new WeakMap<AnnualPlan, Exposure>()
 export function Decision(p: Props) {
   const { data, study, goal, plan, cheapest, screen } = p
+  const checks = useDependencies(
+    study,
+    plan,
+    p.cap,
+    goal,
+    screen === 'dependencies' ? 'all' : screen === 'risk' ? 'none' : 'structure',
+  )
   const choices = useMemo(() => {
     const list: Choice[] = [{ name: objectives[goal], plan }]
     const add = (name: string, q: AnnualPlan | null) => {
       if (q && !list.some((r) => r.plan.key === q.key)) list.push({ name, plan: q })
     }
     add('Lowest target cost', cheapest)
-    const value = leastCost(data.plans, plan.annual * 0.95)
+    const value = alternative(p)?.option
     if (value && value.cost.upfront < plan.cost.upfront)
       add('At least 95% of selected hours', value)
     add('Most hours · study budget', best(data.plans, study.settings.budget, 'volume'))
     add('Shade equity', best(data.plans, study.settings.budget, 'equity'))
     add('Study day', data.reference)
     return list
-  }, [data, study, plan, goal, cheapest])
+  }, [data, study, plan, goal, cheapest, p.cap, p.valid, p.target])
+  if (screen === 'dependencies')
+    return (
+      <section className="decision">
+        <Header p={p} title="Investment dependencies" />
+        <Dependencies p={p} checks={checks} />
+      </section>
+    )
   if (screen === 'overview')
     return (
       <section className="decision">
-        <Overview p={p} />
+        <Overview p={p} checks={checks} />
       </section>
     )
   return (
@@ -452,12 +493,12 @@ export function Decision(p: Props) {
           <button onClick={() => p.setTarget('25000')}>Use 25,000</button>
         </p>
       ) : (
-        <StressResults p={p} choices={choices} />
+        <StressResults p={p} choices={choices} checks={checks} />
       )}
     </section>
   )
 }
-function StressResults({ p, choices }: { p: Props; choices: Choice[] }) {
+function StressResults({ p, choices, checks }: { p: Props; choices: Choice[]; checks: Checks }) {
   const [progress, update] = useState(0),
     [failed, error] = useState(false)
   const [, refresh] = useState(0)
@@ -503,7 +544,7 @@ function StressResults({ p, choices }: { p: Props; choices: Choice[] }) {
     )
   const rows = choices.map((a) => ({ ...a, run: runs.get(a.plan)! }))
   return p.screen === 'proposal' ? (
-    <Proposal p={p} entry={rows[0]} />
+    <Proposal p={p} entry={rows[0]} checks={checks} />
   ) : (
     <Resilience p={p} rows={rows} />
   )
@@ -561,7 +602,7 @@ function Guidance({ run, p }: { run: Exposure; p: Props }) {
     v = assess(run, c.budget, Number(p.target))
   const safer = leastCost(p.data.plans, (Number(p.target) * c.days) / countDays(c.days))
   const base = v.rows[0]
-  const value = leastCost(p.data.plans, p.plan.annual * 0.95)
+  const value = alternative(p)?.option
   return (
     <div className="dGuidance">
       <h3>Before committing funds</h3>
@@ -795,7 +836,9 @@ function Resilience({ p, rows }: { p: Props; rows: Row[] }) {
     </div>
   )
 }
-function Proposal({ p, entry }: { p: Props; entry: Row }) {
+function Proposal({ p, entry, checks }: { p: Props; entry: Row; checks: Checks }) {
+  const a = alternative(p),
+    r = checks.structure
   const { c, site, sample, grown } = params(p)
   const { plan: q, run } = entry,
     v = assess(run, c.budget, Number(p.target)),
@@ -807,7 +850,7 @@ function Proposal({ p, entry }: { p: Props; entry: Row }) {
   const flagged = q.items.filter((a) => conflicts(a, site, c.clear).length > 0)
   const title = (n: number, name: string) => (
     <div className="dReportHead">
-      <small>SHADEWISE / PRECISION · {n} / 3</small>
+      <small>SHADEWISE / ENTERPRISE · {n} / 3</small>
       <h2>{name}</h2>
       <p>
         {study.project.title} · {study.project.place} · {site.date.slice(0, 4)} solar calendar ·
@@ -842,7 +885,11 @@ function Proposal({ p, entry }: { p: Props; entry: Row }) {
             <Download />
             Quantities CSV
           </button>
-          <button className="iPrimary" onClick={() => window.print()}>
+          <button
+            className="iPrimary"
+            disabled={!!c.cantilever && !r && !checks.error}
+            onClick={() => window.print()}
+          >
             <Printer />
             Print / Save PDF
           </button>
@@ -875,6 +922,29 @@ function Proposal({ p, entry }: { p: Props; entry: Row }) {
               ? 'Lowest proposed mean is ' + pct(now.after!) + ' at ' + now.name + '.'
               : 'No eligible occupied daylight.'}
           </p>
+          {a && (
+            <p>
+              <b>Value option</b> · {assets(a.option)} for {inr(a.option.cost.upfront)} retains{' '}
+              {(a.retained * 100).toFixed(2)}% of the annual gain. Ten-year cost{' '}
+              {inr(a.option.cost.ten)} versus {inr(q.cost.ten)}.{' '}
+              {a.meets ? 'Meets the hours target.' : 'Still short of the hours target.'}
+            </p>
+          )}
+          {c.cantilever && (
+            <p>
+              <b>Without cantilevers</b> ·{' '}
+              {r
+                ? assets(r.plan) +
+                  ' at ' +
+                  inr(r.plan.cost.upfront) +
+                  ' adds ' +
+                  fmt(r.plan.annual) +
+                  ' hours after re-planning under the selected limit.'
+                : checks.error
+                  ? 'Fallback unavailable. Verify before spending.'
+                  : 'Calculating fallback. Wait before printing.'}
+            </p>
+          )}
           <div className="dMapReport">
             <ImpactMap study={sample} minute={p.minute} grown={grown} numbered />
             <small>

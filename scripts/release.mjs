@@ -112,11 +112,11 @@ function decisionPage(page) {
     .replace(/<html\b/i, '<html data-decision')
     .replace(
       /<title>.*?<\/title>/,
-      '<title>ShadeWise Precision — School investment planner</title>',
+      '<title>ShadeWise Enterprise — School investment planner</title>',
     )
 }
-writeFileSync('release/ShadeWise-Precision.html', decisionPage(offline))
+writeFileSync('release/ShadeWise-Enterprise.html', decisionPage(offline))
 const home = decisionPage(withPolicy(html, hosted))
 writeFileSync('dist/index.html', home)
 writeFileSync('dist/decision.html', home)
-console.log('Packaged Precision, annual, study-day and Atlas workspaces')
+console.log('Packaged Enterprise, annual, study-day and Atlas workspaces')

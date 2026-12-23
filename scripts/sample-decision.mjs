@@ -23,10 +23,16 @@ async function print(file, n) {
   console.log(file, n, 'pages verified')
 }
 try {
-  await page.goto(pathToFileURL(resolve('release/ShadeWise-Precision.html')).href)
+  await page.goto(pathToFileURL(resolve('release/ShadeWise-Enterprise.html')).href)
   await expect(page.locator('.dFigure')).toHaveText('+15,601', { timeout: 45000 })
   await page.evaluate(() => globalThis.document.fonts.ready)
   await page.screenshot({ path: 'docs/images/decision.png', fullPage: true })
+  await click('Portfolio')
+  await expect(page.locator('.ePolicies')).toContainText('99,605')
+  await page.screenshot({ path: 'docs/images/portfolio.png', fullPage: true })
+  await click('Dependencies')
+  await expect(page.locator('.eDepend')).toContainText('2,166')
+  await page.screenshot({ path: 'docs/images/dependencies.png', fullPage: true })
   await click('Risk & resilience')
   await expect(page.locator('.dRisk')).toContainText('0 / 11', { timeout: 45000 })
   await page.screenshot({ path: 'docs/images/resilience.png', fullPage: true })
