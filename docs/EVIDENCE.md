@@ -321,3 +321,7 @@ Codex used local code edits, PowerShell, Git, strict TypeScript, Node, Vite, Pla
 ### Enterprise · 22 December 2026
 
 Codex inspected repository instructions, checked Git status and available commands, cloned the clean Precision history without hard links, removed the local clone remote and archived the source and releases within the project. Exact model ID, reasoning setting, speed, token totals, elapsed session time and cost are not available. No GitHub remote, GitHub CLI or deployment CLI was available. No publishing or external validation is claimed.
+
+### 22–23 December 2026 · Enterprise calculations
+
+Restored 143 locked packages offline. No dependencies changed. npm audit reported zero known vulnerabilities. Node ran five new model tests successfully, including comparison against complete enumeration of small portfolios. The first geography scripts started before the standalone build existed and failed. After building the Enterprise copy, all three public sites, five residential areas and four landmarks passed. An optional height network request failed on the landmark run. The mapped fallback remained available. These tests do not establish the accuracy of inferred heights. A first interface write was blocked by the automatic approval service usage limit and did not reach disk. Model and usage settings are not available.

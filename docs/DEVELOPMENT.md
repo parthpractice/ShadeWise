@@ -198,3 +198,7 @@ After addressing the browser regressions, the final local run passed 90 Node tes
 ## 22 December 2026 · Enterprise branch of the product
 
 Preserved Precision at 372fc0f and created an independent local clone with its history, plus a private source bundle and build archive. Plan for Enterprise: verify the financial comparison, re-run the annual search under changed constraints, allocate a shared budget across fictional schools, provide a 90-second walkthrough and retest packaging. Keep the original annual target. No field observations have been supplied.
+
+## 23 December 2026 · Decisions and allocation
+
+Added the target-aware value comparison, new scenario searches, the care-cost calculation and a multiple-choice budget solver. Generated options locally for five explicitly fictional campuses. The Enterprise UI is being integrated and verified separately.
