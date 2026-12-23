@@ -337,3 +337,7 @@ After the service became available, the approved file operation succeeded. Used 
 ### Accessibility correction · 23 December
 
 The first full Enterprise run flagged light text on white and mint cards through axe. A separate Playwright clock and focus test detected that closing the dialog left the start button unfocused. The narrower mobile header check passed. Corrected the colour selector and explicit focus restoration. Independently, the five-city annual script passed the Atlas handoff and all 60 monthly checks. The first video recorded the earlier styling, so the release needs a fresh capture.
+
+### Local viewer reliability · 23 December
+
+The first complete Chromium run passed 51 of 55 tests. In addition to the two contrast checks and the timed tour focus check, the offline 3D gateway fixture timed out while showing setup instructions. The local availability check previously gave up after a single failed request. Added a bounded retry for transport errors on the loopback status route only, plus a test which deliberately interrupts the first request and checks that no provider action precedes consent. A separate focused Chromium run confirmed focus restoration after both Close and Escape and zero automated A/AA violations on Overview, Portfolio and Dependencies.

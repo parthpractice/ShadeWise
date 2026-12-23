@@ -81,11 +81,23 @@ test('real renderer and gateway load an artificial GLB at an Indian camera posit
     const origin = 'http://127.0.0.1:' + address.port
     page.on('request', (r) => requests.push(r.url()))
     page.on('pageerror', (e) => errors.push(e.name))
+    let interrupted = false
+    await page.route(origin + '/atlas-api/status', async (route) => {
+      if (!interrupted) {
+        interrupted = true
+        await route.abort('timedout')
+        return
+      }
+      await route.continue()
+    })
     await page.goto(origin + '/#google')
     const button = (name: string) => page.getByRole('button', { name, exact: true })
     await expect(page.getByLabel('Site to view')).toBeVisible()
     await page.getByLabel('Site to view').selectOption('1')
     await expect(page.getByText('Building mesh coverage unconfirmed here')).toBeVisible()
+    expect(calls).toEqual([])
+    await expect(button('Start Google 3D session')).toBeVisible()
+    expect(interrupted).toBe(true)
     expect(calls).toEqual([])
     await button('Start Google 3D session').click()
     await expect(page.locator('.photoCredits')).toContainText('ShadeWise test geometry', {

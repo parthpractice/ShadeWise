@@ -128,19 +128,29 @@ export function PhotoView({ project }: { project: Project }) {
       return
     }
     const abort = new AbortController()
-    fetch('/atlas-api/status', {
-      headers: { 'X-Atlas-View': '1' },
-      credentials: 'omit',
-      redirect: 'error',
-      signal: AbortSignal.any([abort.signal, AbortSignal.timeout(3500)]),
-    })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((r) => {
-        if (!abort.signal.aborted) setMode(r?.enabled === true ? 'ready' : 'off')
-      })
-      .catch(() => {
-        if (!abort.signal.aborted) setMode('off')
-      })
+    // A busy device can delay the local service during 3D startup. Retry only
+    // this read-only loopback status request. Tile sessions still require a click.
+    async function checkService() {
+      for (let i = 0; i < 2 && !abort.signal.aborted; i++) {
+        try {
+          const r = await fetch('/atlas-api/status', {
+            headers: { 'X-Atlas-View': '1' },
+            credentials: 'omit',
+            redirect: 'error',
+            signal: AbortSignal.any([abort.signal, AbortSignal.timeout(7500)]),
+          })
+          const info =
+            r.ok && r.headers.get('content-type')?.includes('application/json')
+              ? await r.json()
+              : null
+          if (!abort.signal.aborted) setMode(info?.enabled === true ? 'ready' : 'off')
+          return
+        } catch {
+          if (i === 1 && !abort.signal.aborted) setMode('off')
+        }
+      }
+    }
+    void checkService()
     return () => abort.abort()
   }, [])
   useEffect(() => {

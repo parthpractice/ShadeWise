@@ -214,3 +214,7 @@ Updated the public walkthrough, sample reports and submission guidance. All 95 N
 ### Accessibility follow-up · 23 December
 
 Full browser review found a contrast regression on light panels and a missing keyboard focus return when closing the walkthrough. Isolated the gold colour to the dark card action and restored focus to the original trigger when the dialog unmounts. The timed test exercised all six chapters and replay before finding the focus issue.
+
+### Local viewer · 23 December
+
+Made the optional viewer resilient to one transient loopback status failure. Setup still requires the local gateway. The application does not retry billable sessions. Added fault injection to the local artificial-mesh test.
