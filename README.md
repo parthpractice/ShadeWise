@@ -1,19 +1,23 @@
-# ShadeWise Precision
+# ShadeWise Enterprise
 
 **Should a school spend ₹2 lakh on a shade plan that misses its target?**
 
 A fictional Bengaluru school asks for 25,000 additional shaded person-hours over 200 days. The original estimate looked promising. Rechecking the calculation at shorter intervals and excluding the court and paths changes the recommendation. The strongest affordable design tested adds about **15,601** hours. The smaller option saves **₹29,000** while retaining more than 99% of that benefit. Both fall short. The printed proposal explains why the school should revisit its brief before approving a purchase.
 
-![ShadeWise Precision opening view with campus shade, budget and two public examples](docs/images/decision.png)
+![ShadeWise Enterprise opening view with campus shade, budget and two public examples](docs/images/decision.png)
+
+**The biggest dependency is the roof.** Without cantilevers the best tested gain drops 86.1% to 2,166 hours. The smaller design also needs structural approval. Its total saving over ten years is ₹54,000 at constant prices.
 
 ## Start here
 
-1. Extract **ShadeWise-Precision-Demo.zip** and open **ShadeWise-Precision.html**, or use the hosted project root. The synthetic campus, Delhi monument and Boston aerial comparison operate offline. For a fresh clone, follow **Run from source** below.
-2. Compare **Existing** and **Proposed**, turn on **Clearances** and play the clock. Roof edges and planting space matter. Toggle the cantilever assumption under **Plan settings** and add no-build rectangles for a pedestrian route, court or utility.
-3. Open **Risk & resilience**. Change the target to 15,604 to see a decision that flips between five-minute and one-minute sampling. Restore 25,000. **Inspect this cost** compares a less expensive design.
-4. Open **Investment proposal** and print or save the three-page sample with its numbered plan, quantities, care costs, stress cases and remaining checks. The estimate is for planning. Confirm support and foundation feasibility, prices and local clearances with qualified professionals.
-5. Select the **ShadeWise logo** from any workspace to return to your overview without discarding the study. Try **Explore Delhi in 3D** or **Compare Boston in 3D**. Return to the previous Atlas project with Undo.
-6. Open **Field checks** and follow the [field guide](docs/FIELD-GUIDE.md). The sample contains no measured observations. Anonymous summaries are optional. Keep the original CSV and site details private.
+1. Extract **ShadeWise-Enterprise-Demo.zip** and open **ShadeWise-Enterprise.html**, or use the hosted project root. The synthetic campus, Delhi monument and Boston aerial comparison operate offline. For a fresh clone, follow **Run from source** below.
+2. Select **Start 90-second demo**. Pause, jump to any of six chapters or press Escape. On the overview try **Preview lower-cost layout**, restore the budget, then open **Dependencies** to compare five changes.
+3. Open **Portfolio** to allocate ₹10 lakh among five fictional schools. Compare total additional hours with improving the lowest coverage. Change the budget to ₹5 lakh for a sharper trade-off. Select any row to inspect its map, replace a site with your saved study or export the allocation.
+4. Compare **Existing** and **Proposed**, turn on **Clearances** and play the clock. Roof edges and planting space matter. Toggle the cantilever assumption under **Plan settings** and add no-build rectangles for a pedestrian route, court or utility.
+5. Open **Risk & resilience**. Change the target to 15,604 to see a decision that flips between five-minute and one-minute sampling. Restore 25,000. **Inspect this cost** compares a less expensive design.
+6. Open **Investment proposal** and print or save the three-page sample with its numbered plan, quantities, care costs, stress cases and remaining checks. The estimate is for planning. Confirm support and foundation feasibility, prices and local clearances with qualified professionals.
+7. Select the **ShadeWise logo** from any workspace to return to your overview without discarding the study. Try **Explore Delhi in 3D** or **Compare Boston in 3D**. Return to the previous Atlas project with Undo.
+8. Open **Field checks** and follow the [field guide](docs/FIELD-GUIDE.md). The sample contains no measured observations. Anonymous summaries are optional. Keep the original CSV and site details private.
 
 ## What the school comparison reveals
 
@@ -31,7 +35,17 @@ The search compares 41 layouts in the supplied case, of which 33 fall within bud
 
 Read the [numerical review](docs/VERIFICATION.md). Explore the [decision guide](docs/DECISION.md), [annual planning](docs/INTELLIGENCE.md), [study-day workflow](docs/IMPACT.md), [operations](docs/OPERATIONS.md) and [submission checklist](docs/SUBMISSION.md). Run `node scripts/check-annual.mjs` after the production build and browser setup to reproduce the five-city synthetic comparison and Atlas transfer. The offline entry points **ShadeWise-Intelligence.html** and **ShadeWise-Impact.html** open the annual and study-day workspaces directly.
 
-## What Precision checks
+## One school or a whole district
+
+![Re-planning without cantilever supports](docs/images/dependencies.png)
+
+![Fictional five-school network and funding choices](docs/images/portfolio.png)
+
+The [funding guide](docs/DECISION.md) explains the financial threshold, alternative searches and coverage calculation. The [dependency model](src/model/investment.ts) changes one assumption per case. The [portfolio solver](src/model/portfolio.ts) compares combinations under an installation or ten-year limit. The [model tests](tests/enterprise.test.ts) compare both strategies against exhaustive small examples. The [browser suite](tests/enterprise.spec.ts) covers local imports, exports, mobile screens and tour controls.
+
+The exact synthetic opening study and district options are packaged for fast offline playback. Edited studies run the search locally. Run `node scripts/school.mjs` and `node scripts/district.mjs` to verify both datasets against fresh calculations. Only after intentional model changes, rebuild them with the same commands plus `--write`, review the differences and update expected figures. CI runs both verification commands.
+
+## What Enterprise checks
 
 The [integration model](src/model/impact.ts) counts each occupied five-minute interval at its midpoint, applies duration and merges shade overlaps. The [clearance model](src/model/clearance.ts) excludes marked surfaces and checks support pads. Its named routes persist with the study. The [regressions](tests/precision.test.ts) include the earlier seven-asset design. The [browser tests](tests/precision.spec.ts) verify Home, exclusions and sensitive targets. Modelled canopy supports are conceptual. A cantilever may require different pricing and foundations from a four-post roof. The calculator assumes the entered price for either option.
 
@@ -172,6 +186,8 @@ Limits include 64 objects per plan, eight zones, site width 16–300 m, depth 12
 
 ## Security and privacy
 
+A portfolio holds up to five sites in memory. Its CSV uses site numbers. Neither new comparison export includes place names, coordinates or uploaded strings. Numeric assumptions and results may still be sensitive. Files used for comparison do not leave the browser.
+
 The decision planner adds no dependencies or remote storage. Proposals include the study title, place and layout. The full field CSV includes coordinates. The anonymous summary omits these but still contains observation times. Only opted-in aggregate field errors enter a proposal. Keep private studies, observations and feedback out of the repository.
 
 Annual analysis runs locally. No new runtime dependencies or network services are required. The three annual CSV files use dates, numbers and fixed headings. The JSON study may contain private geometry, place names and photos. Keep it on a trusted device. No remote service receives the study through annual analysis. The separately opted-in Atlas address and map services have their own data flows.
@@ -184,7 +200,7 @@ Imported projects are bounded by file size, schema, counts, geometry, image data
 
 ## Publish a reviewed version
 
-The build creates **release/ShadeWise-Precision-Web.zip** for a static host. Its root contains index.html, four other entries, local assets, notices and a headers file for compatible hosts. The build checks every entry against the files in dist. For GitHub Pages the supplied workflow publishes dist directly. The demo ZIP contains the recording and reports and is separate from the website.
+The build creates **release/ShadeWise-Enterprise-Web.zip** for a static host. Its root contains index.html, four other entries, local assets, notices and a headers file for compatible hosts. The build checks every entry against the files in dist. For GitHub Pages the supplied workflow publishes dist directly. The demo ZIP contains the recording and reports and is separate from the website.
 
 Publishing exposes all tracked files and history, including source, tests, public geographic samples, screenshots and evidence. Review these before pushing. The original local commits use a project-only placeholder author. Check whether your competition account must be linked.
 
@@ -198,7 +214,7 @@ Publishing exposes all tracked files and history, including source, tests, publi
 
 3. Set **Settings → Pages → Source** to **GitHub Actions**.
 4. Open **Actions → Check and publish ShadeWise → Run workflow** on main. Pushes and pull requests check the build. A manual main run publishes after checks. The deployment job checks the root decision page and the annual entry. Download **ShadeWise-offline** from a successful main run for the portable build.
-5. Verify the public repository and deployment in a signed-out browser. Test the project root, map, annual case, risk tab and proposal. Copy the actual public URLs into the submission. For a publicly downloadable offline release, attach ShadeWise-Precision.html and ShadeWise-Precision-Demo.zip to a GitHub Release. Never upload credentials. GitHub Pages can host the keyless planning workspace only.
+5. Verify the public repository and deployment in a signed-out browser. Test the project root, map, annual case, risk tab and proposal. Copy the actual public URLs into the submission. For a publicly downloadable offline release, attach ShadeWise-Enterprise.html and ShadeWise-Enterprise-Demo.zip to a GitHub Release. Never upload credentials. GitHub Pages can host the keyless planning workspace only.
 
 ## Challenge evidence
 

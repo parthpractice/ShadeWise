@@ -206,3 +206,7 @@ Added the target-aware value comparison, new scenario searches, the care-cost ca
 ### Enterprise screens · 23 December
 
 Connected the overview, lower-cost preview, dependency explorer, report, five-site planner, restricted layout comparison and reversible walkthrough. Fixed a clipped mobile header and an old edition label. Packaged the exact example calculations for immediate use and kept edited studies on the live solver. Added script checks for both sample files, import and privacy checks and an accelerated tour test.
+
+### Enterprise packaging and QA · 23 December
+
+Updated the public walkthrough, sample reports and submission guidance. All 95 Node tests passed. Recalculation matched all five school scenarios and the five district option sets. Corrected the mobile portfolio header. A separate 320 px browser check confirmed that the portfolio, overview and dialog now fit. Verified all five static entries in a local subdirectory. Generated and visually inspected the three proposal pages and blank worksheet. The printed plan shows that the installation misses the original target.

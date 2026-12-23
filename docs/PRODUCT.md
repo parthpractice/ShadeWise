@@ -1,4 +1,4 @@
-# ShadeWise Precision · Product requirements
+# ShadeWise Enterprise · Product requirements
 
 A facilities manager or landscape planner needs to prioritise where a canopy or planting could improve a courtyard, school or civic space. The planner must be able to explain the trade-off to another stakeholder and keep a version of the assumptions behind the numbers.
 
@@ -43,3 +43,10 @@ Open into a working synthetic example with moving shadows, costs and activity co
 ## Precision requirements
 
 The school keeps the 25,000-hour ambition even if every tested option falls short. An interval comparison must flag changed threshold decisions. The site protects circulation, sports and road space and permits additional named no-build rectangles. Show support locations and identify designs requiring cantilever engineering. The logo restores the study overview from every workspace. Real-location examples identify their source and geometry assumptions. The field workflow starts blank and explains how to collect and report readings safely.
+
+## Enterprise acceptance checks
+
+- Show financial trade-offs using full-precision thresholds. Identify any dependency on the cantilever and re-run the layout search after material changes.
+- Let a planner select one of two objectives and one of two cost periods across one to five sites. Support a zero allocation, local study replacement and a numeric export. Keep the single study intact.
+- Make the original fictional case an optional, self-paced or timed 90-second walkthrough. Keep access by keyboard, reduced motion and a clear way to exit.
+- Keep physical feasibility, field validation and publication status explicit. No claim of professional certification or measured impact.

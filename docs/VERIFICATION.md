@@ -46,3 +46,27 @@ The root and the four named HTML entry points rendered under a local project sub
 ## What remains unverified
 
 No real measurements, administrator endorsement, structural design, public deployment, GitHub Actions execution or billable Google Photorealistic 3D Tiles session was witnessed in this edition. Use the [field test guide](FIELD-GUIDE.md) for measurements. [Submission steps](SUBMISSION.md) explain how the owner can supply public links and verify them before sending.
+
+## Enterprise comparison checks · 23 December 2026
+
+The earlier Precision checks remain relevant. Enterprise adds a recommendation and alternative layout searches using those same units. In the fictional Bengaluru study the 25,000-hour threshold is unchanged.
+
+| Assumption                         | Additional person-hours at year five | Decision effect                                              |
+| ---------------------------------- | -----------------------------------: | ------------------------------------------------------------ |
+| Original search                    |                               15,601 | Three trees and a cantilever cost ₹1,55,500                  |
+| Lower installation option          |                               15,472 | ₹29,000 lower installation and ₹2,500 lower annual care      |
+| No cantilevers                     |                                2,166 | Three trees cost ₹43,500. Check structural feasibility first |
+| Canopy price 50% higher            |                               15,560 | Two trees and one canopy cost ₹1,97,000                      |
+| Attendance at 80%, rounded by zone |                               12,463 | Compare attendance against actual counts                     |
+| Tree growth at 75% of profile      |                               15,247 | Verify growth assumptions with local staff                   |
+| Annual care 50% higher             |                               15,601 | Same shade. Ten-year cost increases to ₹2,65,750             |
+
+The no-cantilever result is a new search. It is not a percentage of annual gain attributed to an individual asset. The 95% value rule operates on the unrounded estimates, and a cheaper design must retain a target already achieved. In this case the lower-cost option saves ₹54,000 over ten years but shares the original roof dependency. Neither meets the target.
+
+**Reproduce the comparisons**
+
+1. Run `node scripts/school.mjs` and `node scripts/district.mjs`. The first verifies the packed example and all four re-planned alternatives. Care uses the fixed plan. The second verifies 33, 91, 72, 41 and 108 eligible layouts for the fictional campuses.
+2. Run `node --test tests/enterprise.test.ts`. Tests check the unrounded boundary and compare the district solver with all combinations of smaller option sets, reverse their order and verify zero or invalid budgets. The ₹10 lakh sample spends ₹9,87,000 with ₹28,000 annual care under the maximum-hours policy. The ₹12,67,000 ten-year total exceeds ₹10 lakh. Select the ten-year limit to constrain that figure instead.
+3. Run `npm run check`, install the test browser as described in the README, then run `npm run test:browser -- tests/enterprise.spec.ts`. Use the full browser command for the other workspaces. Run `node scripts/sample-decision.mjs` to regenerate the sample images and PDFs.
+
+No annual estimate is a measured outcome. The district varies site inputs as well as geography. The earlier five-city solar check varies coordinates alone, so its results differ from the district totals. The 0.09 percentage point change in minimum coverage is small relative to the unknown accuracy of site assumptions. Users should consider materiality as well as the model ranking.

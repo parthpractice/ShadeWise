@@ -1,4 +1,4 @@
-# ShadeWise Precision field test
+# ShadeWise Enterprise field test
 
 **What this test can tell you.** A straight pole lets you check the model’s estimate of shadow direction and length at your location. It does not establish the heights of surrounding buildings, tree growth, usable shade, temperature, attendance or structural safety. The supplied study and field sheet contain no actual measurements.
 

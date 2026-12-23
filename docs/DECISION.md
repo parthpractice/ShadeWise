@@ -1,4 +1,4 @@
-# ShadeWise Precision
+# ShadeWise Enterprise
 
 ## The question for a school committee
 
@@ -14,9 +14,27 @@ A fictional Bengaluru school has ₹2,00,000 for installation. It asks for 25,00
 
 Two more trees cost ₹29,000 initially and ₹2,500 more each year for an estimated 129 additional person-hours per year at age five. The cheaper alternative retains over 99% of the highest estimated benefit. Both need an engineer to check the concept, supports and price. Compare delivery options with the school before changing any target.
 
-## Demonstrate in two minutes
+## Review a funding decision
 
-1. Open **ShadeWise-Precision.html**. Compare **Existing** and **Proposed**, play the clock and select **Clearances**. Red outlines protect the court, paths and road. Small dark squares mark proposed pits and pads.
+1. Select **Start 90-second demo** on the overview. Six 15-second chapters use the original fictional case. Pause, skip, restart or use Escape. Reduced motion starts paused. Closing the tour preserves your study. The final step opens the proposal when the open study matches the demonstration.
+2. Select **Preview lower-cost layout**. At year five, the smaller option delivers 15,472 hours. Installation plus ten years of care falls from ₹2,29,000 to ₹1,75,000. Select **Restore study budget** to compare the original layout again.
+3. Open **Dependencies** and select **No cantilevers**. The best tested gain falls from 15,601 to 2,166 hours. Check canopy prices, attendance, growth and annual care. Export the comparison. **Risk & resilience** instead tests the existing layout under changing conditions.
+4. Select **Portfolio**. With the default ₹10 lakh installation budget the five fictional sites receive ₹9,87,000. Change the budget to ₹5 lakh and select **Lift the lowest coverage** to see a larger trade-off. Select any school to inspect its proposed assets. Use the site controls to replace a sample with a local study or remove it. The portfolio lasts until refresh. Export the numeric allocation before closing.
+5. Check **Investment proposal**. Do not approve an unsuitable design to spend the available budget. Verify loads, support locations, pedestrian routes, local quotations and measured shadows.
+
+## Interpreting the comparisons
+
+The value option minimises installation among tested plans within both budget limits, subject to retaining at least 95% of the selected gain and any already-achieved hours target. It may change zone coverage or the weakest month. No savings are assumed on replacements, inflation or financing. The total is installation plus ten identical care payments.
+
+Re-planning changes one input at a time, keeps the selected objective and applies its preview limit. Cantilevers can be ruled out, roof prices increased 50%, attendance reduced to 80% rounded by zone, or growth reduced to 75% of the selected rate with a floor of 50% of the profile. Annual care +50% holds assets fixed. Unit changes round to whole rupees. The CSV identifies cases that meet both the original budget and the hours threshold.
+
+The district uses fixed synthetic site templates with varying tree counts, attendance, prices and city coordinates. Each site's installation limit still applies. One eligible option per site includes doing nothing. With **Most total hours**, the sample gains 99,605 person-hours per year. **Lift the lowest coverage** raises minimum attended daylight shade from about 18.30% to 18.38% with 98,945 total extra hours. The 0.09 percentage point improvement uses unrounded values. This is a small modelled difference and could be outweighed by site uncertainty.
+
+Coverage weights each zone by attendance and the number of usable daylight intervals. It includes existing shade. Sites without eligible samples are omitted from the minimum. The access strategy finds the highest minimum that the shared budget can buy, then maximises hours. The search retains only allocations that improve benefit over cheaper combinations. It resolves ties by lower spend, then total ten-year cost, installation and coordinate keys. This is exact for the supplied options only. The underlying placement search is bounded. Filtering out cantilever designs in Portfolio does not generate additional layouts. Compare compatible calendars and growth ages, and check that groups and sites are distinct.
+
+## Explore the rest of the planner
+
+1. Open **ShadeWise-Enterprise.html**. Compare **Existing** and **Proposed**, play the clock and select **Clearances**. Red outlines protect the court, paths and road. Small dark squares mark proposed pits and pads.
 2. Open **Risk & resilience**. None of eleven scenarios satisfies both original constraints. Check the separate one-minute estimate. Use **Inspect this cost** for a cheaper alternative. Change the target to 15,000 to explore a different requirement, then restore 25,000. The reserve preview limits capital to allow for a 15% increase.
 3. Open **Investment proposal** for the numbered asset plan, quantities, annual upkeep, reserve, phasing, exclusions and verification needs. The report can be printed locally. The quantities and risk CSVs avoid Earth coordinates. Local metre offsets remain potentially sensitive.
 4. Click the **ShadeWise logo** to return to the overview. Open **Annual strategy → Check every date**. Watch the result change with finer calendar sampling. Switch to **Shade equity** and inspect the least-served zone.

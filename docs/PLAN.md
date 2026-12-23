@@ -94,3 +94,14 @@ Retain the earlier version. Match height records with independent geometry check
 6. **Document** the revised recommendation, decision limits and genuine field-test procedure.
 7. **Ship** standalone HTML, public-host bundle, printable files, walkthrough and evidence. Public GitHub access requires the owner.
 8. **Automate** these regressions in the existing push and pull request checks. Verify the decision page after manual deployment.
+
+## Enterprise · 22–23 December 2026
+
+1. **Understand** the difference between a useful design and one that can be funded or built.
+2. **Plan** an independent copy with original acceptance thresholds and a reproducible demonstration.
+3. **Build** fresh dependency searches, a value comparison, a portfolio budget solver and a guided school case.
+4. **Test** the solver against exhaustive small examples and compare saved fictional results with fresh calculations.
+5. **Review** input bounds, study isolation, release contents, mobile layout, support assumptions and privacy.
+6. **Document** the calculations, counterexamples, field procedure and judge walkthrough.
+7. **Ship** local runnable and static packages. Public links and form submission require the owner's account.
+8. **Automate** the new numerical, browser and sample comparison checks in the GitHub workflow.

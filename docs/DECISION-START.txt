@@ -1,10 +1,10 @@
-SHADEWISE PRECISION
+SHADEWISE ENTERPRISE
 
-1. Extract the ZIP, then open ShadeWise-Precision.html in a current browser. The school and two public examples work offline.
-2. Switch Existing and Proposed. Select Clearances, then play the shadow clock. The school is fictional.
-3. The best tested design within ₹2 lakh falls short of 25,000 extra person-hours. See Risk & resilience for the one-minute check and the lower-cost comparison.
-4. Open Investment proposal for the three-page printout. The roof needs structural review. No investment has been approved.
-5. Click the ShadeWise logo from any workspace to return home. Try the Delhi monument or Boston aerial. Explore a location contacts optional providers only when you initiate an online action.
-6. Print the blank field sheet and read FIELD-GUIDE.md before measuring. DECISION.md explains calculations, assumptions and limitations.
+1. Extract this ZIP. Open ShadeWise-Enterprise.html in a current browser.
+2. Select Start 90-second demo. Use Next, Back, Pause, Restart or Escape. The school and its prices are fictional.
+3. Check Dependencies. Without cantilevers the expected gain falls 86.1%. The cheaper roof option still requires structural review.
+4. Open Portfolio, set the shared budget to 500000 and compare the two strategies. Select a school to see its allocation.
+5. Click the ShadeWise logo to return home. Open Investment proposal. The original 25,000-hour goal is still missed. No investment has been approved.
+6. Read DECISION.md for assumptions. Print the blank field sheet and follow FIELD-GUIDE.md before taking measurements.
 
-The accompanying captioned walkthrough shows the running application. No account, map key or network is required for this demonstration.
+The captioned walkthrough and school case run offline. No account, key or network is required. Keep private studies and field observations out of public submissions.
