@@ -222,3 +222,7 @@ Made the optional viewer resilient to one transient loopback status failure. Set
 ### Release candidate · 23 December
 
 Regenerated the demo materials after the accessibility corrections. Rechecked the four printed pages and all five hosted entry points on loopback. The guided 90-second interaction and the longer captioned recording are separate ways to review the example. The demo ZIP includes both.
+
+### Final local result · 23 December
+
+All 55 Chromium tests passed in 6.3 minutes after the corrections. With 95 passing Node tests the local suite totals 150. Git integrity, release hashes, the extraction checks and the archived Precision comparison succeeded. No public remote, live website or submission receipt was available. The owner steps and paste-ready description are in the submission checklist.
